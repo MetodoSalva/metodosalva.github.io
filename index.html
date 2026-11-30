@@ -713,6 +713,13 @@ body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
 .com-reac .tu{margin-left:auto;font-size:12.5px;color:var(--txt3)}
 .com-pie{display:flex;justify-content:flex-end;padding:0 12px 12px}
 .btn.peligro{border-color:var(--rojo-l);color:var(--rojo)}
+.com-info{padding:0 14px}
+.com-ib{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:8px 0}
+.com-info h3{font-size:15px;margin:14px 0 4px}
+.com-info p,.com-info li{font-size:15px;line-height:1.45;margin:0 0 6px;color:var(--txt2)}
+.com-info ol{margin:0;padding-left:20px}
+.com-info>:last-child{margin-bottom:14px}
+.com-info>.com-ib:last-child{margin-bottom:0}
 .com-yo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer}
 .com-yo .com-q{flex:1;min-width:0;display:flex;flex-direction:column}
 .com-yo .com-q b{font-size:16px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -849,6 +856,15 @@ body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
 .rirayuda .escala button{min-height:44px}
 .rirayuda p{font-size:12px;color:var(--txt3);margin-top:4px;line-height:1.4}
 .rirmal{font-size:12px;color:var(--ambar);background:var(--ambar-s);border-radius:8px;padding:6px 10px;margin:0 0 4px}
+.h-s{border-top:1px solid var(--linea)}.h-s:first-of-type{border-top:0}
+.h-b{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;padding:12px 0;text-align:left;color:var(--txt);font:inherit;cursor:pointer}
+.h-b .n{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.h-d{width:40px;flex:none;text-align:center;line-height:1.1}.h-d b{display:block;font-size:18px}.h-d i{font-style:normal;font-size:12px;color:var(--txt3)}
+.h-e{padding:8px 0 4px;border-top:1px dashed var(--linea)}.h-e .n{font-weight:600;font-size:14.5px;margin-bottom:4px;overflow-wrap:anywhere}
+.h-f{display:flex;gap:6px;align-items:center;padding:3px 0}.h-f>b{width:16px;flex:none;color:var(--txt3);font-size:13px;text-align:right}
+.h-c{flex:1;min-width:0;display:flex;align-items:center;gap:4px}.h-c input{width:100%;min-width:0;font:inherit;font-size:16px;padding:8px 6px;border:1px solid var(--linea2);border-radius:9px;background:var(--sup);color:var(--txt);text-align:center}
+.h-c span{font-size:12px;color:var(--txt3);flex:none}.h-f.sin input{border-style:dashed}
+.h-x{flex:none;min-width:40px;min-height:40px;background:none;border:0;color:var(--txt3);font:inherit;font-size:14px;cursor:pointer}
 .doc p{margin:10px 0;line-height:1.55;font-size:15.5px;overflow-wrap:anywhere}
 @media print{body{background:#fff!important}.top,nav,.vuelta,.nopr,.chat-barra{display:none!important}main{padding:0;max-width:none}.doc{border:0;box-shadow:none;background:#fff;color:#000}.doc h2,.doc p{color:#000}}
 </style>
@@ -867,7 +883,7 @@ body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
 
 const API = 'https://script.google.com/macros/s/AKfycbyfsTcjZeECd0Pj3ClrJUqGulma3RBEMcOksb_CAqGIOlGUhNoNfCKDzY35hU73ItDX/exec';
 
-const VERSION = 'v5.74';   // v5.74 la PREGUNTA DE LA SEMANA se ve en todas las apps, una por línea (Salva, 30 nov, D-324); una sesión con series anuladas en la hoja ya no sale como hecha (Lucila); los seguimientos de después de la última semana ya no se pisan (Juan Pablo, Smi); pantalla de «Terminaste tu plan» y de pausa por salud; enlaces y documentos (cartas) en Mensajes; estaciones escritas en líneas; un mensaje repetido sale una vez; «series,reps,…» en REGISTRO se anota serie por serie (Smi, 24 nov); la Comunidad del Método: 5.ª pestaña, unirse con alias y foto, muro de 30 días con reacciones, compartir desde la celebración (a mano o «Compartir siempre») y desde «Ya hechas» (Salva, 23 nov, D-284); clientas en pausa: pantalla «Tu plan está en pausa» con el mensaje de Salva y sin el plan guardado (D-286); en la vista de uno en uno salen también las filas sin series (avisos, «Hoy hay test», cabeceras de circuito), encima del ejercicio que va detrás (Isidora, 26 nov); en cola, el seguimiento no se ofrece antes de que empiece la primera semana (Lucila, 27 nov); en iPhone, las pestañas de abajo y el descanso ya no se quedan a media pantalla al guardar una serie con el teclado abierto (Isidora, 27 nov); en cola, una semana 00 que no es opcional se enseña sola, con el día en que empieza el plan, y sin la cola ni el seguimiento (Lucila, 27 nov) · v5.73 celebración al «Guardar y enviar»: confeti que explota y cae, la frase del día por perfil, 100 en español y 100 en inglés (revisadas por Salva el 24 nov, sin cambios), récords de la sesión «antes → hoy», series, kilos, semana y racha (Salva, 23 nov); «Tu calendario» con suiche Semanal | Mensual, desde la tira de Hoy y desde Progreso, con racha y días del mes; las fechas que llegan de la hoja ya no se corren un día en América y corregir una serie vieja no la cambia de día; «Fácil de leer» con el celular en modo oscuro ya no deja los títulos en blanco sobre blanco; Mensajes pasa a la barra de abajo en lugar de Registro y, con una sesión empezada, botón «Volver a tu sesión»; desde el calendario «Editar» y «Ponerme al día» (Salva, 24 nov) · v5.72 el ritmo o esfuerzo que ya va dentro de MAIN SET no se repite al lado (Sergio, 16 nov); «cola_desde» en la ficha: la cola empieza en esa semana y lo de antes es historia (Smi, 19 nov); los mensajes que no salieron por falta de cobertura se reenvían al cargar (21 nov); si el primer extra es una fila info, su título y su texto hacen de cabecera de «Si te sobran minutos» (Sebastian, 23 nov); un vídeo o una foto que no se envía deja aviso fijo con el motivo y el tope baja a 35 MB (Mariana, 23 nov); Mensajes como un chat: barra fija abajo para escribir, crece con el texto, sube con el teclado y se abre por lo último (Salva, 23 nov) · v5.71 «Sesión libre» siempre a mano junto a las del plan: running, fuerza con sus series, pádel, tenis y lo que sea, fuera del plan (Salva, 18 nov); «− serie / + serie» y el aviso de mancuernas ya no van pegados al borde de la tarjeta; presentación de dos pantallas al abrir (Salva, 18 nov); lo que Salva anula en la hoja no revive al tocarlo, la libre no manda el seguimiento a medias y quitar un añadido vacía su nota · v5.70 no propone subir si la última vez dejó 2 o más repeticiones menos en la recámara de las que pide hoy (Alexia, 17 nov) · v5.69 el descanso arranca solo al marcar la serie (Salva, 17 nov) y el mapa del cuerpo cuenta «Circuito de abdomen» como core (D-245, 17 nov) · v5.68 pesos de la rutina anterior como «La última vez», sin contar como entreno (Isidora, 17 nov) · v5.67 responder a un mensaje de Salva y al mensaje de la semana, con su cita; en Hoy el mensaje entero (15 nov); la FRASE del día también en «Te quedan» (perfil flexible, Sergio) · v5.66 subida de carga en % según el rango, con peso de ejemplo (14 nov) · v5.65 «+ Añadir ejercicio» al final de la sesión: lo añade y registra sus series; al borrar series el panel vuelve a la que queda libre (14 nov) · v5.64 «Guardar serie N» con aviso verde de guardado, series hechas a la vista, doble toque no duplica y el peso se escribe a mano (14 nov) · hueco renombrado («Movilidad 2») deja grabar vídeo y escribir el nombre no se come el toque (Mariana, 13 nov) · v5.63 en cola: «Ya hechas» en Hoy y todas las semanas se abren en Mi plan (9 nov) · v5.62 en cola, una sesión a medias no sale de la lista (Mariana, 9 nov) · v5.61 v5.61 «vas N semanas por detrás» y mover el plan (fijo y flexible), clientas nuevas con la interfaz nueva, el año de cada semana (dic -> ene) (9 nov) · v5.60 planchas sin panel kg/reps, fechas en hora local, tira y textos en inglés (6 nov) · v5.59 «Cambiar ejercicio» arriba, junto al nombre (6 nov) · D-244 huecos: series, reps y intensidad 1-10 en blanco (v5.57-58) · D-243 previas de la semana 00 en cola · v5.55 tira para todos (6 nov)
+const VERSION = 'v5.75';   // v5.75 «Entrenamientos hechos» en el menú: todo lo anotado, se ve y se corrige aunque cambie el plan (Salva, 30 nov, Carmela) · v5.74 la PREGUNTA DE LA SEMANA se ve en todas las apps, una por línea (Salva, 30 nov, D-324); una sesión con series anuladas en la hoja ya no sale como hecha (Lucila); los seguimientos de después de la última semana ya no se pisan (Juan Pablo, Smi); pantalla de «Terminaste tu plan» y de pausa por salud; enlaces y documentos (cartas) en Mensajes; estaciones escritas en líneas; un mensaje repetido sale una vez; «series,reps,…» en REGISTRO se anota serie por serie (Smi, 24 nov); la Comunidad del Método: 5.ª pestaña, unirse con alias y foto, muro de 30 días con reacciones, compartir desde la celebración (a mano o «Compartir siempre») y desde «Ya hechas» (Salva, 23 nov, D-284); clientas en pausa: pantalla «Tu plan está en pausa» con el mensaje de Salva y sin el plan guardado (D-286); en la vista de uno en uno salen también las filas sin series (avisos, «Hoy hay test», cabeceras de circuito), encima del ejercicio que va detrás (Isidora, 26 nov); en cola, el seguimiento no se ofrece antes de que empiece la primera semana (Lucila, 27 nov); en iPhone, las pestañas de abajo y el descanso ya no se quedan a media pantalla al guardar una serie con el teclado abierto (Isidora, 27 nov); en cola, una semana 00 que no es opcional se enseña sola, con el día en que empieza el plan, y sin la cola ni el seguimiento (Lucila, 27 nov) · v5.73 celebración al «Guardar y enviar»: confeti que explota y cae, la frase del día por perfil, 100 en español y 100 en inglés (revisadas por Salva el 24 nov, sin cambios), récords de la sesión «antes → hoy», series, kilos, semana y racha (Salva, 23 nov); «Tu calendario» con suiche Semanal | Mensual, desde la tira de Hoy y desde Progreso, con racha y días del mes; las fechas que llegan de la hoja ya no se corren un día en América y corregir una serie vieja no la cambia de día; «Fácil de leer» con el celular en modo oscuro ya no deja los títulos en blanco sobre blanco; Mensajes pasa a la barra de abajo en lugar de Registro y, con una sesión empezada, botón «Volver a tu sesión»; desde el calendario «Editar» y «Ponerme al día» (Salva, 24 nov) · v5.72 el ritmo o esfuerzo que ya va dentro de MAIN SET no se repite al lado (Sergio, 16 nov); «cola_desde» en la ficha: la cola empieza en esa semana y lo de antes es historia (Smi, 19 nov); los mensajes que no salieron por falta de cobertura se reenvían al cargar (21 nov); si el primer extra es una fila info, su título y su texto hacen de cabecera de «Si te sobran minutos» (Sebastian, 23 nov); un vídeo o una foto que no se envía deja aviso fijo con el motivo y el tope baja a 35 MB (Mariana, 23 nov); Mensajes como un chat: barra fija abajo para escribir, crece con el texto, sube con el teclado y se abre por lo último (Salva, 23 nov) · v5.71 «Sesión libre» siempre a mano junto a las del plan: running, fuerza con sus series, pádel, tenis y lo que sea, fuera del plan (Salva, 18 nov); «− serie / + serie» y el aviso de mancuernas ya no van pegados al borde de la tarjeta; presentación de dos pantallas al abrir (Salva, 18 nov); lo que Salva anula en la hoja no revive al tocarlo, la libre no manda el seguimiento a medias y quitar un añadido vacía su nota · v5.70 no propone subir si la última vez dejó 2 o más repeticiones menos en la recámara de las que pide hoy (Alexia, 17 nov) · v5.69 el descanso arranca solo al marcar la serie (Salva, 17 nov) y el mapa del cuerpo cuenta «Circuito de abdomen» como core (D-245, 17 nov) · v5.68 pesos de la rutina anterior como «La última vez», sin contar como entreno (Isidora, 17 nov) · v5.67 responder a un mensaje de Salva y al mensaje de la semana, con su cita; en Hoy el mensaje entero (15 nov); la FRASE del día también en «Te quedan» (perfil flexible, Sergio) · v5.66 subida de carga en % según el rango, con peso de ejemplo (14 nov) · v5.65 «+ Añadir ejercicio» al final de la sesión: lo añade y registra sus series; al borrar series el panel vuelve a la que queda libre (14 nov) · v5.64 «Guardar serie N» con aviso verde de guardado, series hechas a la vista, doble toque no duplica y el peso se escribe a mano (14 nov) · hueco renombrado («Movilidad 2») deja grabar vídeo y escribir el nombre no se come el toque (Mariana, 13 nov) · v5.63 en cola: «Ya hechas» en Hoy y todas las semanas se abren en Mi plan (9 nov) · v5.62 en cola, una sesión a medias no sale de la lista (Mariana, 9 nov) · v5.61 v5.61 «vas N semanas por detrás» y mover el plan (fijo y flexible), clientas nuevas con la interfaz nueva, el año de cada semana (dic -> ene) (9 nov) · v5.60 planchas sin panel kg/reps, fechas en hora local, tira y textos en inglés (6 nov) · v5.59 «Cambiar ejercicio» arriba, junto al nombre (6 nov) · D-244 huecos: series, reps y intensidad 1-10 en blanco (v5.57-58) · D-243 previas de la semana 00 en cola · v5.55 tira para todos (6 nov)
 /* v5.39 (22 oct, D-213): a una mano, unilateral o "con mancuerna" (una sola) no se anota la suma: una mancuerna, y el salto es de 1 kg. */
 const UNA_MANO = /una mano|un brazo|unilateral|\/ ?lado|por lado|single arm|one arm/;
 const UNA_MANC = x => UNA_MANO.test(x) || (/\bmancuerna\b/.test(x) && !/mancuernas/.test(x));   // "con mancuerna": una sola
@@ -883,13 +899,21 @@ const S = { d:null, vista:'hoy', dia:null, semana:null, mirando:null, err:null, 
 const K = k => 'salva_' + CID + '_' + k;
 const LS = {
   get(k,f){ try{ return JSON.parse(localStorage.getItem(K(k))) ?? f; }catch(e){ return f; } },
-  set(k,v){ try{ localStorage.setItem(K(k),JSON.stringify(v)); }catch(e){}
+  mal:false,
+  set(k,v){ const t = JSON.stringify(v);
+    try{ localStorage.setItem(K(k), t); if(k === 'log') LS.mal = false; }
+    catch(e){ if(k === 'log'){   // lo anotado manda sobre las copias que se vuelven a bajar
+        try{ const cop = Object.keys(localStorage).filter(x=>/^salva_.*_(comunidad|plan)$/.test(x) && x !== K('plan')).concat(K('plan')); let hecho = false;
+            for(const x of cop){ localStorage.removeItem(x); try{ localStorage.setItem(K(k), t); hecho = true; break; }catch(e3){} }
+            if(!hecho) throw e; LS.mal = false; }
+        catch(e2){ if(!LS.mal){ LS.mal = true; setTimeout(()=>{ toast(tr('Tu teléfono no está guardando lo que anotas. Deja la app abierta y con datos: lo estoy enviando.')); enviar({auto:true}); }, 0); } } } }
     // v5.12: todo lo que se anota pasa por aqui; la barra de la sesion se pone al dia sola
     if(k === 'log' && typeof requestAnimationFrame === 'function') requestAnimationFrame(actualizaBarra); }
 };
 let LOG = LS.get('log', {});          // { id: {r,c,rir,ok,sent,...} }
 let CHK = LS.get('checkin', {});
 let VID = LS.get('videos', {});
+Object.keys(VID).forEach(k=>{ if((VID[k]||{}).estado === 'enviando') VID[k] = {estado:'error', motivo:'red', fecha: VID[k].fecha || '', otra: !!VID[k].otra}; });   // al arrancar no hay ninguna subida viva
 let ENVIADO = LS.get('semanas_enviadas', []);   // semanas cuyo check-in ya mandó
 
 /* ---------- utilidades ---------- */
@@ -940,12 +964,12 @@ function partir(txt){
 /* v5.11: el aviso vive fuera de #app y no redibuja la pantalla. Antes cada
    aviso repintaba todo y, con el autoenvio, se llevaba por delante el foco de
    la casilla en la que se estaba escribiendo. */
-function toast(msg){
+function toast(msg, ms){
   let t = document.getElementById('toast');
   if(!t){ t = document.createElement('div'); t.id = 'toast'; t.className = 'toast';
           t.setAttribute('role','status'); document.body.appendChild(t); }
   t.textContent = msg; t.style.display = '';
-  clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.style.display = 'none'; }, 3000);
+  clearTimeout(toast.t); toast.t = setTimeout(()=>{ t.style.display = 'none'; }, ms || Math.max(3000, Math.min(7000, String(msg||'').length * 60)));
 }
 
 function diaMes(txt){
@@ -968,9 +992,11 @@ function anioDe(txt){
   const ss = (S.d && S.d.SEMANAS) || [];
   if(anioDe.d !== ss){
     anioDe.d = ss; anioDe.m = {};
+    const h = new Date(), lista = a => { let y = a, m = -1; return ss.map(w=>diaMes(w.FECHAS)).filter(Boolean).map(p=>{ if(p.m < m) y++; m = p.m; return new Date(y, p.m, p.d); }); };
+    const lejos = a => { const l = lista(a); return !l.length ? 0 : h < l[0] ? 3 * (l[0] - h) : Math.max(0, h - l[l.length-1] - 7*864e5); };   // 0 = hoy cae dentro del plan
     let y = null, mAnt = -1;
     ss.forEach(w=>{ const p = diaMes(w.FECHAS); if(!p) return;
-      if(y === null) y = anioCercano(p.d, p.m); else if(p.m < mAnt) y++;
+      if(y === null) y = [h.getFullYear(), h.getFullYear()-1, h.getFullYear()+1].reduce((a,b)=>lejos(b) < lejos(a) ? b : a); else if(p.m < mAnt) y++;
       mAnt = p.m; if(!(String(w.FECHAS) in anioDe.m)) anioDe.m[String(w.FECHAS)] = y; });
   }
   if(String(txt) in anioDe.m) return anioDe.m[String(txt)];
@@ -1077,6 +1103,59 @@ function anadeHueco(bl, dia){
 /* Idioma. La clave es el texto en espanol: si falta la traduccion,
    se ve en espanol en vez de romperse o quedarse en blanco. */
 const EN = {
+  "Nuevo: la Comunidad": "New: the Community",
+  "Tú decides qué se ve": "You decide what people see",
+  "Un muro dentro de la app, sólo para quienes entrenan con Salva. Comparte los entrenamientos que quieras y anima al resto con 💪 🔥 👏.": "A wall inside the app, only for people who train with Salva. Share the workouts you want and cheer others on with 💪 🔥 👏.",
+  "La tienes abajo, entre Mensajes y Progreso.": "You'll find it at the bottom, between Messages and Progress.",
+  "Es opcional. Si no te unes, nadie ve nada tuyo y tu plan sigue igual.": "It's optional. If you don't join, nobody sees anything of yours and your plan stays the same.",
+  "Sólo se ve lo que compartes: el entrenamiento. Nunca tus notas, tu seguimiento, tu peso corporal ni tus fotos de progreso.": "People only see what you share: the workout. Never your notes, your check-ins, your body weight or your progress photos.",
+  "Lo que compartes lo puedes borrar, y puedes salir cuando quieras.": "You can delete what you share, and leave whenever you want.",
+  "Ver la Comunidad": "See the Community",
+  "Qué es la Comunidad y cómo funciona": "What the Community is and how it works",
+  "Qué es": "What it is",
+  "Un muro dentro de la app, sólo para quienes entrenan con Salva y se unen. Cada quien comparte los entrenamientos que quiere y el resto reacciona con 💪 🔥 👏.": "A wall inside the app, only for people who train with Salva and join. Everyone shares the workouts they want, and the rest react with 💪 🔥 👏.",
+  "No hay comentarios ni mensajes entre ustedes. Es para animarse: ver que el resto también entrena ayuda a no fallar.": "There are no comments or messages between members. It's for motivation: seeing others train helps you stay consistent.",
+  "Cómo te unes": "How to join",
+  "Más abajo, en «Te verán como», deja tu nombre o el que prefieras y, si quieres, una foto. Toca «Unirme».": "Further down, under “Others will see you as”, leave your name or any name you like and, if you want, a photo. Tap “Join”.",
+  "Es opcional y no cambia nada de tu plan.": "It's optional and changes nothing in your plan.",
+  "Cómo compartes": "How to share",
+  "Termina tu sesión y toca «Guardar y enviar».": "Finish your session and tap “Save and send”.",
+  "En la celebración, toca «Compartir» o «Con foto», elige qué ejercicios se ven y publica.": "On the celebration screen, tap “Share” or “With photo”, choose which exercises show, and post.",
+  "¿Se te pasó? En Hoy, en la sesión que ya hiciste, toca ⋯ y compártela después.": "Missed it? In Today, on the session you already did, tap ⋯ and share it later.",
+  "Si marcas «Compartir siempre mis sesiones», se publican solas al enviarlas. Lo quitas cuando quieras.": "If you tick “Always share my sessions”, they are posted automatically when you send them. Turn it off whenever you want.",
+  "Qué se ve": "What people see",
+  "El título del entrenamiento, los ejercicios con sus series, peso y RIR, tu racha de semanas, la fecha, tu nombre y la foto que pongas.": "The workout title, the exercises with sets, weight and RIR, your week streak, the date, your name and any photo you add.",
+  "En una carrera, la distancia, el tiempo y el ritmo. En una sesión libre, la actividad y los minutos.": "For a run, the distance, time and pace. For a free session, the activity and minutes.",
+  "Qué no se ve nunca": "What people never see",
+  "Tus notas, lo que le escribes a Salva, tu seguimiento, tu peso corporal, tus medidas, tus molestias y tus fotos de progreso.": "Your notes, what you write to Salva, your check-ins, your body weight, your measurements, your niggles and your progress photos.",
+  "Las fotos": "Photos",
+  "Sube sólo fotos que no te importe que vean otras personas. Si sale alguien más, pídele permiso antes.": "Only upload photos you don't mind other people seeing. If someone else is in it, ask them first.",
+  "Puede fijar arriba un mensaje o un reto, y ocultar algo que no encaje.": "Salva can pin a message or a challenge at the top, and hide something that doesn't fit.",
+  "Borrar y salir": "Delete and leave",
+  "En «Lo mío» borras lo que compartiste, con su foto. Desaparece para todo el mundo.": "Under “Mine” you delete what you shared, with its photo. It disappears for everyone.",
+  "En «Editar perfil» puedes salir y, si quieres, borrar todo lo tuyo.": "Under “Edit profile” you can leave and, if you want, delete everything of yours.",
+  "El muro enseña los últimos 30 días. A los 90 se borra solo.": "The wall shows the last 30 days. After 90 days it's deleted automatically.",
+  "Comunidad: un muro para compartir tus entrenamientos con quienes también entrenan con Salva. Está abajo; dentro tienes cómo funciona.": "Community: a wall to share your workouts with others who train with Salva. It's at the bottom; inside you'll find how it works.",
+  "Entrenamientos hechos: en el menú ☰ tienes la lista de todo lo que anotaste. Toca uno para verlo y corregirlo.": "Workouts done: in the ☰ menu you'll find everything you logged. Tap one to see it and correct it.",
+  "Guardar y enviar: si te quedan ejercicios sin anotar, te avisa antes de cerrar la sesión. Si ya terminaste, toca otra vez.": "Save and send: if exercises are still not logged, it warns you before closing the session. If you're done, tap again.",
+  "Cada serie se guarda al tocar «Guardar serie», y la app ya no pasa sola de ejercicio: cuando acabes uno, toca «Siguiente».": "Each set is saved when you tap “Save set”, and the app no longer jumps to the next exercise: when you finish one, tap “Next”.",
+  "Salva": "Salva",
+  "Tienes el seguimiento a medias.": "You have a half-finished check-in.",
+  "Lo que escribiste está guardado en tu móvil. Termínalo y toca «Enviar a Salva».": "What you wrote is saved on your phone. Finish it and tap “Send to Salva”.",
+  "Guardado. Te queda 1 ejercicio sin anotar. Si ya terminaste, toca otra vez.": "Saved. 1 exercise still has nothing logged. If you're done, tap again.",
+  "Guardado. Te quedan": "Saved. You still have",
+  "ejercicios sin anotar. Si ya terminaste, toca otra vez.": "exercises with nothing logged. If you're done, tap again.",
+  "No guardaste la serie": "You did not save set",
+  "Si no la hiciste, toca otra vez y termino.": "If you skipped it, tap again and I'll finish.",
+  "Escribe sólo un número. Se guarda": "Type a single number. Saving",
+  "Esta sesión ya tiene cosas anotadas: no se marca como omitida.": "This session already has things logged: it won't be marked as skipped.",
+  "Ese ejercicio ya tiene series anotadas. Si no las hiciste, vacíalas con ✕.": "That exercise already has sets logged. If you did not do them, clear them with ✕.",
+  "No has guardado ninguna serie de": "You have not saved any set of",
+  "Si la hiciste, toca «Guardar serie». Si no, toca «Siguiente» otra vez.": "If you did it, tap “Save set”. If not, tap “Next” again.",
+  "Tu teléfono no está guardando lo que anotas. Deja la app abierta y con datos: lo estoy enviando.": "Your phone is not saving what you log. Keep the app open and online: I'm sending it.",
+  "Cada serie se guarda al tocar «Guardar serie». Al terminar la sesión entera, «Guardar y enviar» abajo del todo.": "Each set is saved when you tap “Save set”. When the whole session is done, “Save and send” at the very bottom.",
+  "piernas": "legs",
+  "+ serie": "+ set",
   "Cargando tu plan…": "Loading your plan…",
   "No se ha podido cargar tu plan.": "Your plan could not be loaded.",
   "El plan está tardando más de lo normal.": "Your plan is taking longer than usual.",
@@ -1088,6 +1167,12 @@ const EN = {
   "¿Seguimos? Escríbeme y preparamos tu próximo plan.": "Shall we keep going? Write to me and we'll prepare your next plan.",
   "lo primero es tu salud. Tu plan te espera entero: cuando vuelvas, empezamos desde la semana 1 y con calma.": "your health comes first. Your whole plan is waiting: when you are back, we start from week 1, with no rush.",
   "Cuando tengas el visto bueno de tu médico, escríbele a Salva.": "When your doctor gives you the OK, write to Salva.",
+  "Entrenamientos hechos": "Completed workouts", "Todo lo que anotaste, del más nuevo al más viejo. Toca uno para verlo y corregirlo.": "Everything you logged, newest first. Tap one to see it and fix it.", "Todavía no anotaste ningún entrenamiento.": "You haven't logged any workouts yet.", "de un plan anterior": "from an earlier plan", "sin guardar": "not saved", "Guardar cambios": "Save changes", "Abrir la sesión": "Open the session", "anotación": "entry", "anotaciones": "entries", "Sin fecha": "No date", "Quitar esta serie": "Remove this set", "¿Quitar?": "Remove?", "metros de la cinta": "treadmill metres",
+  "Ojo: esta es la de la SEMANA PASADA. La de esta semana está más abajo. Si quieres apuntar la vieja, toca otra vez.": "Careful: this is LAST WEEK's session. This week's is further down. To log the old one, tap again.",
+  "Apuntar la que hice": "Log the one I did", "Lo que llevas anotado está en la semana": "What you have logged is in week", "No se borró. Toca para seguir donde lo dejaste.": "Nothing was deleted. Tap to pick up where you left off.",
+  "Antes de cambiar anotaste": "Before the change you logged",
+  "Tu plan se actualizó. Lo que anotaste hoy sigue aquí.": "Your plan was updated. What you logged today is still here.",
+  "Toca ↻ arriba para actualizar la app y poder abrirlo.": "Tap ↻ at the top to update the app so you can open it.",
   "Abrir el documento": "Open the document", "Guardar en PDF": "Save as PDF", "Copiado.": "Copied.", "No se ha podido copiar.": "Couldn't copy it.",
   "te extrañamos.": "we miss you.",
   "Te extrañamos.": "We miss you.",
@@ -1700,12 +1785,23 @@ const enCola = () => ajuste('perfil') === 'secuencia';
    Semana 1 del maraton. «cola_desde» en la FICHA dice desde que semana cuenta la cola; las de
    antes son historia: no entran en Hoy y en Mi plan caducan como en un plan de dias.
    Sin el campo entran todas, como hasta ahora (Belen, Mariana, Juan Pablo, Sebastian). */
-const desdeCola = () => parseInt(ajuste('cola_desde'), 10) || 0;
+/* v5.75 (Sergio L, Salva 30 nov): «8 · 2027-01-11:14 · 2027-02-01:17» = desde la 8 y, llegado ese día, desde la 14, la 17…
+   (el ensayo y la carrera tienen fecha: si va tarde, la cola salta sola a lo que toca; lo no hecho queda como historia) */
+const desdeCola = () => { const t = String(ajuste('cola_desde') || ''); let n = parseInt(t, 10) || 0;
+  (t.match(/\d{4}-\d\d-\d\d:\d+/g) || []).forEach(x=>{ const [f, w] = x.split(':'); if(hoyISO() >= f) n = Math.max(n, parseInt(w, 10) || 0); });
+  return n; };
 const enLaCola = w => !desdeCola() || (parseInt(String(w.SEMANA), 10) || 0) >= desdeCola();
 /* v5.62 (9 nov, Mariana): «parcial» NO es hecha. Una sesion a medias salia de la cola en
    cuanto se salia de ella (a Mensajes, por ejemplo) y no habia forma de volver a terminarla.
    Al cerrarla con «Guardar y enviar», lo no anotado se marca como saltado y pasa a «hecha». */
 const HECHA_COLA = ['hecha','sindatos','omitida','nohecha'];
+/* v5.75 (Carmela, Salva 30 nov): quien pasa a la cola desde un plan de días conserva por dentro Lunes, Martes…
+   (son parte del ID de lo anotado). En pantalla se llaman Sesión 1, 2… en las semanas que están en la cola. */
+function diaCola(w, bl, dia){
+  if(!enCola() || (w && !enLaCola(w)) || !/^(lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(norm(dia))) return dia;
+  const i = diasDeBloque(bl).filter(x=>!esDescanso(x) && !esOpcional(x) && sesionDe(bl, x['DÍA']).length).findIndex(x=>x['DÍA'] === dia);
+  return i < 0 ? dia : tr('Sesión') + ' ' + (i + 1);
+}
 function cola(){
   const out = [];
   semanasReales().filter(enLaCola).forEach(w=>{
@@ -1721,9 +1817,8 @@ function cola(){
 }
 function abrirCola(sem, dia){
   const w = semanaPorNum(sem);
-  S.mirando = (w && S.semana && w.SEMANA !== S.semana.SEMANA) ? w : null;
   S.desdeCola = true;
-  abrir(dia);
+  abrir(dia, (w && S.semana && w.SEMANA !== S.semana.SEMANA) ? w : null);
 }
 /* v5.56 (D-243, Mariana 6 nov): la semana 00 en cola. Mientras no empiece la S01,
    Hoy ensena delante sus sesiones, como opcionales. No cuentan para nada; lo que se
@@ -1740,14 +1835,14 @@ function previasCola(){
   return out;
 }
 function vHoyCola(){
-  const c = cola(), pend = c.filter(s=>!HECHA_COLA.includes(s.est)), hechas = c.length - pend.length;
+  const enC = sesionEnCurso(), c = cola(), pend = c.filter(s=>!HECHA_COLA.includes(s.est) || (enC && s.w === enC.w && s.dia === enC.dia)), hechas = c.length - pend.length;
   const prev = previasCola();
-  const ver = pend.slice(0, 4), sinEnviar = pendientes();
+  const ver = pend.slice(0, Math.min(8, 4 + pend.filter(s=>s.est === 'parcial').length)), sinEnviar = pendientes();   // v5.75: las a medias no tapan las siguientes
   const tarjeta = (s, i) => { const p = partir(s.x['SESIÓN']); const pri = i === 0;
     const A = `'${esc(String(s.w.SEMANA))}','${esc(s.dia)}'`;
     return `<div class="diarow"><button class="dia${pri?' hoy':''}" onclick="abrirCola(${A})">
       <span style="flex:1">${pri?`<span class="lbl">${tr('Te toca')}</span><br>`:''}
-        <span class="sm">${tr('Semana')} ${esc(numSem(s.w))} · ${esc(s.dia)}</span><br>
+        <span class="sm">${tr('Semana')} ${esc(numSem(s.w))} · ${esc(diaCola(s.w, s.bl, s.dia))}</span><br>
         <span class="n">${esc(p.t)}</span>${p.sub?`<div class="sm" style="margin-top:2px">${esc(p.sub)}</div>`:''}
         <div class="row wrap" style="gap:6px;margin-top:5px">
           <span class="sem ${semColor(s.x['SEMÁFORO'])}"><i>${semForma(s.x['SEMÁFORO'])}</i>${esc(s.x['SEMÁFORO']||'—')}</span>
@@ -1781,11 +1876,11 @@ function vHoyCola(){
   <div class="card">${ver.length ? ver.map(tarjeta).join('')
     : `<p class="mut">${tr('Has hecho todas las sesiones del plan.')}</p>`}${filaLibre()}</div>`}
   ${(function(){   /* v5.62 (Salvador 9 nov): las ya hechas se pueden abrir, para verlas o corregirlas */
-    const ya = c.filter(s=>HECHA_COLA.includes(s.est)).slice(-3).reverse(); if(!ya.length) return '';
+    const ya = c.filter(s=>HECHA_COLA.includes(s.est) && pend.indexOf(s) < 0).slice(-3).reverse(); if(!ya.length) return '';
     return `<div class="card"><div class="lbl">${tr('Ya hechas')}</div>
       <p class="sm" style="margin:4px 0 8px">${tr('Tócala para verla o corregir lo que anotaste. Las demás, en Mi plan.')}</p>
       ${ya.map(s=>{ const p = partir(s.x['SESIÓN']); return `<div class="diarow"><button class="dia hecha" onclick="abrirCola('${esc(String(s.w.SEMANA))}','${esc(s.dia)}')">
-        <span style="flex:1"><span class="sm">${tr('Semana')} ${esc(numSem(s.w))} · ${esc(s.dia)}</span><br><span class="n">${esc(p.t)}</span>
+        <span style="flex:1"><span class="sm">${tr('Semana')} ${esc(numSem(s.w))} · ${esc(diaCola(s.w, s.bl, s.dia))}</span><br><span class="n">${esc(p.t)}</span>
         <div class="row wrap" style="gap:6px;margin-top:5px">${chipEstado(s.est)}</div></span></button>${botonCom(s.w, s.bl, s.dia)}</div>`; }).join('')}</div>`;
   })()}
   ${(function(){   /* 27 nov (Lucila, D-302): antes de la primera semana del plan no se ofrece. Lo que
@@ -2362,12 +2457,12 @@ function anotaC(id){
 }
 function confirmarC(id){
   const v = LOG[id] || {};
-  if(v.ok){ LOG[id] = Object.assign({}, v, {ok:false}); }
+  if(v.ok && veHecha('fila_'+id)){ LOG[id] = Object.assign({}, v, {ok:false}); }
   else {
     anotaC(id);
     if(!LOG[id].t && !LOG[id].e && !LOG[id].m){ toast(tr('Anota al menos un dato antes de confirmar.')); return; }
     if(LOG[id].borrada){ delete LOG[id].borrada; delete LOG[id].ts0; delete LOG[id].ts; }   // v5.74: anulada en la hoja y hecha de verdad ahora: cuenta, con el dia de hoy
-    LOG[id].ok = true;
+    LOG[id].ok = true; delete LOG[id].solo;
     LOG[id].ts0 = LOG[id].ts0 || LOG[id].ts || new Date().toISOString();   // v5.73: el dia en que se hizo no cambia al corregir
     LOG[id].ts = new Date().toISOString();
   }
@@ -2563,7 +2658,10 @@ function semLibreDe(f){
   return 's' + slug(String((e || S.semana || ss[0] || {}).SEMANA || '0'));
 }
 const FILA_RUN_LIBRE = {BLOQUE:BL_LIBRE, TIPO:'running', ORDEN:'1', 'EJERCICIO / ELEMENTO':'Running', REGISTRO:'km,tiempo,rpe', _libre:true};
-const saltado = (b,d,n) => { const v = LOG[idSalto(b,d,n)]; return !!(v && v.ok); };
+const hayAnotado = pre => Object.keys(LOG).some(k=>k.indexOf(pre) === 0 && /~(s\d+|reg|e\d+)$/.test(k) && LOG[k] && LOG[k].ok && !LOG[k].borrada);
+// el ejercicio, el que puso en su lugar y cada mitad de una biserie («A + B»: la marca va al nombre junto, las series a cada parte)
+const anotadoDe = (b,d,n) => [n, cambioDe(b,d,n)].concat(partesBusqueda(n)).some(x=>x && hayAnotado(idSalto(b,d,x).replace(/salto$/, '')));
+const saltado = (b,d,n) => { const v = LOG[idSalto(b,d,n)]; return !!(v && v.ok && !v.borrada) && !anotadoDe(b,d,n); };
 const hoyISO  = () => fLocal(new Date());   // v5.60: hora local (antes Londres: lo de medianoche caia en otro dia)
 
 /* ---------- biblioteca de ejercicios ---------- */
@@ -2593,10 +2691,17 @@ function partesBiserie(bl, dia, f){
 const idsSerie = (bl, dia, f, i) => { const p = partesBiserie(bl, dia, f);
   return p ? p.map(x=>idSerie(bl,dia,x,i)) : [idSerie(bl,dia,nombreEf(bl,dia,f),i)]; };
 
+// con hora en los dos manda la hora; lo que vino de la hoja sólo trae el día: en el mismo día mandan los datos
+const trasDe = (a, b) => /T\d/.test(String(a||'')) && /T\d/.test(String(b||'')) ? String(a) > String(b) : diaDe(a) >= diaDe(b);
+const hayDespues = (pre, ts) => Object.keys(LOG).some(k=>k.indexOf(pre) === 0 && /~(s\d+|reg|e\d+)$/.test(k) && LOG[k] && LOG[k].ok && !LOG[k].borrada && trasDe(LOG[k].ts, ts));
+// la marca «La hice» / «No la hice» que sigue valiendo. «La hice» no la deshace una serie suelta (en la cola volvería a salir); «No la hice» y la de las estrellas, sí
+const cierreVivo = (pre, cz) => !!(cz && cz.ok && !cz.borrada) && ((cz.tipo === 'hecha' && !cz.auto) || !hayDespues(pre, cz.ts));
+const omitidaYa = (b,d) => { const v = LOG[idOmit(b,d)]; return !!(v && v.ok && !v.borrada) && !hayAnotado(`${SEM()}~${slug(b)}~${slug(d)}~`); };
 function estadoSesion(b,d){
-  if(LOG[idOmit(b,d)]) return 'omitida';
+  const pre = `${SEM()}~${slug(b)}~${slug(d)}~`;
+  if(omitidaYa(b,d)) return 'omitida';
   const cz = LOG[idCierre(b,d)];
-  if(cz && cz.ok && !cz.borrada) return cz.tipo === 'hecha' ? 'sindatos' : 'nohecha';
+  if(cierreVivo(pre, cz)) return cz.tipo !== 'hecha' ? 'nohecha' : hayAnotado(pre) ? 'hecha' : 'sindatos';
   const todas = sesionDe(b,d).filter(f=>parseInt(f.ORDEN)>0 && !esExtra(f)
                                         && !saltado(b,d,f['EJERCICIO / ELEMENTO'])
                                         && !(cardioOpciones(f) && !cardioElegido(b,d,f)));   // v5.27: opcional
@@ -2641,7 +2746,7 @@ function estadoSesion(b,d){
      «Parcial» hasta que se toque Guardar y enviar. */
   const ult = usados.map(id=>diaDe(LOG[id].ts0 || LOG[id].ts)).sort().pop() || '';   // v5.73: diaDe (la FECHA de la hoja, tal cual)
   const pasada = !/^\d{4}-\d\d-\d\d$/.test(ult) || ult < hoyISO();
-  if(pasada && usados.every(id=>LOG[id].sent && !LOG[id].corregido)) return 'hecha';
+  if(pasada && !(enCola() && conAlgo * 2 < ejercicios && ult >= '2026-12-01') && usados.every(id=>LOG[id].sent && !LOG[id].corregido)) return 'hecha';
   return 'parcial';
 }
 /* v5.42 (D-217, Salvador 23 oct): «Guardar y enviar» CIERRA la sesion. Lo que no
@@ -2649,8 +2754,13 @@ function estadoSesion(b,d){
    ejercicio») y sale a la hoja como omitido, asi la sesion queda Registrada aunque
    no se marcara cada cosa. Se puede corregir despues: «Deshacer» en el ejercicio.
    Si no hay NADA anotado, no se cierra (un toque sin querer no la da por hecha). */
-function cierraSesion(bl, dia){
-  if(!bl || !dia || LOG[idOmit(bl,dia)] || (LOG[idCierre(bl,dia)] && LOG[idCierre(bl,dia)].ok)) return 0;
+function cierraSesion(bl, dia, solo){
+  const cz = LOG[idCierre(bl,dia)];
+  if(!bl || !dia || omitidaYa(bl,dia) || cierreVivo(`${SEM()}~${slug(bl)}~${slug(dia)}~`, cz)) return 0;
+  if(!solo && hayAnotado(`${SEM()}~${slug(bl)}~${slug(dia)}~`)){      // la marca que los datos ya desmienten se retira también de la hoja
+    [idOmit(bl,dia), idCierre(bl,dia)].forEach(k=>{ const v = LOG[k]; if(!v || !v.ok || v.borrada) return;
+      if(v.sent) LOG[k] = Object.assign({}, v, {ok:false, borrada:true, corregido:true}); else delete LOG[k]; });
+    LS.set('log', LOG); }
   const fs = sesionDe(bl,dia).filter(f=>parseInt(f.ORDEN)>0 && !esExtra(f) && !(cardioOpciones(f) && !cardioElegido(bl,dia,f)));
   const vale = v => v && v.ok && !v.borrada;
   let hay = vale(LOG[idVal(bl,dia)]) || !!(LOG[idObs(bl,dia)] && LOG[idObs(bl,dia)].obs);
@@ -2668,6 +2778,11 @@ function cierraSesion(bl, dia){
     if(hecho) hay = true; else faltan.push(orig);
   });
   if(!hay || !faltan.length) return 0;
+  if(solo) return faltan.length;
+  if(!hayAnotado(`${SEM()}~${slug(bl)}~${slug(dia)}~`)){      // ni una serie: sólo estrellas u observaciones
+    if(vale(LOG[idVal(bl,dia)])){ const c = idCierre(bl,dia), p = LOG[c] || {}; LOG[c] = {tipo:'hecha', motivo:'', texto:'', ok:true, auto:true, ts:new Date().toISOString(), ts0:new Date().toISOString()};
+      if(p.sent) LOG[c].corregido = true; recordarNombre(c, dia); LS.set('log', LOG); }
+    return 0; }
   const ts = new Date().toISOString();
   faltan.forEach(n=>{ const id = idSalto(bl,dia,n); recordarNombre(id, n); LOG[id] = {salto:true, ok:true, ts:ts, auto:true}; });
   marcaFecha(bl, dia);
@@ -2720,14 +2835,17 @@ const vamCompleta = s => {
   return t.replace(/\D/g,'').length >= 4;       // metros: cuatro cifras
 };
 
-function confirmaLoEscrito(){
-  let n = 0, aMedias = 0;
+function confirmaLoEscrito(auto){
+  let n = 0, aMedias = 0, ses = '';
+  if(auto && S.d && S.vista === 'sesion'){ const bS = bloqueDe(semanaVista()), dS = S.dia || (diaDeHoy(bS)||{})['DÍA']; if(dS) ses = SEM() + '~' + slug(bS) + '~' + slug(dS) + '~'; }
   Object.keys(LOG).forEach(id=>{
     const v = LOG[id];
+    if(!auto && v && v.ok && v.solo){ delete v.solo; n++; }      // «Guardar y enviar»: ya lo dio por bueno ella
     if(!v || v.ok || v.borrada || id.endsWith('~fecha')) return;
     if(!tieneAlgo(v)) return;
     if(v.d && String(v.d.vam||'').trim() && !vamCompleta(v.d.vam)){ aMedias++; return; }
-    v.ok = true;
+    if(ses && id.indexOf(ses) === 0 && /~s\d+$/.test(id) && ![v.r,v.t,v.e,v.m].some(x=>String(x||'').trim())){ if(!v.ts0){ v.ts0 = new Date().toISOString(); n++; } return; }   // sólo peso en la sesión que está haciendo: aún no es una serie
+    v.ok = true; if(auto) v.solo = true; else delete v.solo;   // la dio por hecha la app, no ella
     if(!v.ts) v.ts = new Date().toISOString();
     n++;
   });
@@ -2740,14 +2858,20 @@ function confirmaLoEscrito(){
 /* v5.74 (Juan Pablo y Smi, 30 nov): pasada la ultima semana del plan, la semana «de hoy» seguia siendo la
    ultima y cada seguimiento pisaba al anterior en la hoja. Contestada la ultima, los siguientes van
    como «06+1», «06+2»… (semanas desde que acabo). */
+const nSem = x => String(x).replace(/^0+(?=\d)/, '');
+const chkVivo = x => !!x && !!(String(x.v||'').trim() || x.n);
+function semBorrador(){ const k = Object.keys(CHK).find(k=>/^p/.test(k) && CHK[k] && CHK[k].sem && (String(CHK[k].v||'').trim() || CHK[k].n)); const s = k ? String(CHK[k].sem) : ''; if(!s) return '';
+  const ss = S.d && S.d.SEMANAS || [], i = ss.findIndex(w=>S.semana && w.SEMANA === S.semana.SEMANA), b = nSem(s.split('+')[0]);
+  return i < 0 || [ss[i], ss[i-1]].some(w=>w && nSem(w.SEMANA) === b) ? s : ''; }
 function semChk(){
+  const sb = semBorrador(); if(sb) return sb;
   const ant = faltaCheckin(); if(ant) return String(ant.SEMANA);
   const s = S.semana; if(!s) return '0';
   const ss = S.d.SEMANAS||[], base = String(s.SEMANA), ini = fechaIni(s.FECHAS);
   if(!ini || ss[ss.length-1] !== s) return base;
   const h = new Date(); h.setHours(0,0,0,0);
   const k = Math.floor((Math.round((h - ini)/86400000) - 7) / 7) + 1;
-  const ya = ENVIADO.includes(base) || (S.d.MIS_SEMANAS_CHECKIN||[]).map(String).includes(base);
+  const ya = ENVIADO.includes(base) || (S.d.MIS_SEMANAS_CHECKIN||[]).map(nSem).includes(nSem(base));
   return k > 0 && ya ? base + '+' + k : base;
 }
 function faltaCheckin(){
@@ -2759,7 +2883,7 @@ function faltaCheckin(){
   // Si ya está respondida en la hoja, tampoco avisamos: así el aviso no
   // reaparece por cambiar de móvil o vaciar el navegador.
   const enHoja = (S.d.MIS_SEMANAS_CHECKIN||[]).map(String);
-  if(enHoja.includes(String(ant.SEMANA))){
+  if(enHoja.map(nSem).includes(nSem(ant.SEMANA))){
     if(!ENVIADO.includes(String(ant.SEMANA))){ ENVIADO.push(String(ant.SEMANA)); LS.set('semanas_enviadas', ENVIADO); }
     return null;
   }
@@ -2797,11 +2921,11 @@ async function cargar(){
   if(!CID || !KEY){ S.err=tr('Te falta parte del enlace. Abre entero el que te mandó Salva.'); pinta(); return; }
   if(!S.d){
     const c = LS.get('plan', null);
-    if(c && c.d){ S.d=c.d; S.semana=semanaActual(); migrarSemana(); S.cache=c.ts; pinta(); }
+    if(c && c.d){ S.d=c.d; S.diaPlan=hoyISO(); S.semana=semanaActual(); migrarSemana(); S.cache=c.ts; pinta(); }
   }
   // Sin límite de espera, una petición que no responde deja la pantalla
   // en "Cargando..." para siempre. 25 s y se avisa con un botón.
-  const ctrl = new AbortController();
+  const ctrl = new AbortController(), t0Plan = Date.now();
   const reloj = setTimeout(()=>ctrl.abort(), 25000);
   try{
     // El parametro NO puede llamarse "c": Google devuelve error 400 en
@@ -2813,11 +2937,14 @@ async function cargar(){
     const d = await r.json();
     if(d.pausada){ enPausa(d); return; }   // v5.74 (D-286): pausada o finalizada
     if(d.error) throw new Error(d.error);
+    const viejo = S.d, semV = S.semana, mirV = S.mirando;
     S.d=d; S.semana=semanaActual(); migrarSemana(); S.err=null; S.cache=null; S.pausada=null;
+    S.tsPlan = Date.now(); S.diaPlan = hoyISO();
     interfazInicial();
     LS.set('idioma', ajuste('idioma') || 'es');   // para la pantalla de carga de la proxima vez
     LS.set('plan', {d:d, ts:Date.now()});
-    fusionarRegistros(d.MIS_REGISTROS||[]);
+    fusionarRegistros(d.MIS_REGISTROS||[], t0Plan);
+    if(viejo && viejo !== d){ reancla(semV, mirV); pasaLoDeHoy(viejo, semV); }
     reenviaMensajes();
     setTimeout(reintentaPendientes, 2500);   // v5.73: lo que se quedó sin enviar la última vez
     comArranque();   // v5.73: lo compartido sin red sale ahora y la comunidad se pone al día
@@ -2827,8 +2954,86 @@ async function cargar(){
     if(!S.d) S.err = tardo ? tr('El plan está tardando más de lo normal.')
                            : (e.message || 'No se ha podido cargar el plan');
   }
-  pinta();
+  pintaSuave();
 }
+/* v5.75: llega el plan mientras escribe: se repinta al salir de la casilla, no encima (cerraba el teclado) */
+const escribiendo = () => { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest && a.closest('#app')); };
+function pintaSuave(){
+  if(!escribiendo()){ pinta(); return; }
+  document.addEventListener('focusout', ()=>setTimeout(pintaSuave, 600), {once:true});
+}
+
+/* ---------- v5.75: EL PLAN CAMBIA BAJO LOS PIES (Carmela, 30 nov) ---------- */
+const semExacta = n => (S.d.SEMANAS||[]).find(w=>String(w.SEMANA) === String(n)) || null;
+/* en cola, la semana nueva que es la de antes: mismo número y bloque; si no, la única con ese bloque; si no, la de esas fechas */
+function semNueva(wV, b){ const ws = S.d.SEMANAS||[], n = semExacta(wV.SEMANA); if(n && slug(bloqueDe(n)) === b) return n;
+  const mb = ws.filter(w=>slug(bloqueDe(w)) === b); return mb.length === 1 ? mb[0] : (ws.find(w=>w.FECHAS && String(w.FECHAS) === String(wV.FECHAS)) || n); }
+function reancla(semV, mirV){
+  if(!S.semana) return;                                  // la hoja a medio escribir
+  if(mirV){ const w = (!enCola() && (S.d.SEMANAS||[]).find(x=>x.FECHAS && String(x.FECHAS) === String(mirV.FECHAS))) || (enCola() ? semNueva(mirV, slug(bloqueDe(mirV))) : semExacta(mirV.SEMANA)); S.mirando = w && w.SEMANA !== S.semana.SEMANA ? w : null; return; }
+  if(enCola()){ const w = semV && semNueva(semV, slug(bloqueDe(semV))); S.mirando = S.vista === 'sesion' && w && S.semana && w.SEMANA !== S.semana.SEMANA ? w : null; return; }   // en cola manda el número, no la fecha
+  if(!semV || !S.semana || semV.SEMANA === S.semana.SEMANA || S.vista !== 'sesion') return;
+  const w = semExacta(semV.SEMANA); if(!w || String(w.FECHAS) !== String(semV.FECHAS)) return;   // renumerado: manda la fecha
+  if(sesionEnCurso()) S.mirando = w;                                                  // solo paso el domingo: la sesion abierta sigue en su semana
+}
+function pasaLoDeHoy(viejo, semV){
+  const hoy = hoyISO(), pre = {};
+  Object.keys(LOG).forEach(k=>{ const v = LOG[k], p = k.split('~'); if(!v || v.borrada || p.length < 4 || esLibreId(k) || esRef(k)) return;
+    if(diaDe(v.ts0 || v.ts) === hoy) pre[p.slice(0,3).join('~')] = 1; });
+  const anioMem = (w)=>String(w.FECHAS||''); let n = 0;
+  Object.keys(pre).forEach(x=>{
+    const [s, b, dd] = x.split('~'), wV = (viejo.SEMANAS||[]).find(w=>'s'+slug(String(w.SEMANA)) === s); if(!wV || slug(bloqueDe(wV)) !== b) return;
+    const wN = enCola() ? semNueva(wV, b) : (semV && wV.SEMANA === semV.SEMANA) ? (fechaIni(semV.FECHAS) && semExacta(semV.SEMANA) && String(semExacta(semV.SEMANA).FECHAS) === String(semV.FECHAS) ? semExacta(semV.SEMANA) : S.semana)
+             : (S.d.SEMANAS||[]).find(w=>anioMem(w) === anioMem(wV)); if(!wN) return;
+    const fV = (viejo.SEMANA||[]).find(r=>slug(r.BLOQUE) === b && slug(r['DÍA']) === dd), blN = bloqueDe(wN), ds = diasDeBloque(blN);
+    const fN = ds.find(r=>slug(r['DÍA']) === dd) || (fV && ds.find(r=>norm(r['SESIÓN']) === norm(fV['SESIÓN']))); if(!fN) return;
+    const pN = 's'+slug(String(wN.SEMANA))+'~'+slug(blN)+'~'+slug(fN['DÍA']);
+    if(pN === x) return;
+    Object.keys(LOG).filter(k=>k.indexOf(x+'~') === 0).forEach(k=>{
+      const nk = pN + '~' + k.split('~').slice(3).join('~');
+      const v = LOG[k], y = LOG[nk];
+      if(y && !y.borrada && (y.ok || tieneAlgo(y))) return;      // el destino ya tiene datos: lo viejo se queda donde está
+      const c = Object.assign({}, v); delete c.sent; delete c.corregido; if(y && y.sent) c.sent = c.corregido = true;
+      LOG[nk] = c; recordarNombre(nk, nombreDe(k)); n++;
+      if(v.sent) LOG[k] = {ok:false, sent:true, corregido:true, borrada:true, movida:true, ts0: v.ts0 || v.ts}; else delete LOG[k];
+    });
+  });
+  if(!n) return;
+  LS.set('log', LOG); toast(tr('Tu plan se actualizó. Lo que anotaste hoy sigue aquí.'));
+}
+/* al volver a la app: el dia y la semana de hoy, y el plan si tiene mas de 30 min o es otro dia */
+let REFRESCA = false;
+/* a mitad de una sesion = algo anotado en ELLA en las ultimas 3 h, este como este su estado (lo ya enviado de ayer sale «hecha») */
+function sesionViva(){
+  if(S.vista !== 'sesion' || !S.dia) return false;
+  const w = semanaVista(), bl = bloqueDe(w), pre = 's' + slug(String((w||{}).SEMANA||'0')) + '~' + slug(bl) + '~' + slug(S.dia) + '~', ah = Date.now();
+  return Object.keys(LOG).some(k=>{ const v = LOG[k]; if(k.indexOf(pre) !== 0 || !v || v.borrada || !/T\d/.test(String(v.ts||''))) return false; const x = ah - Date.parse(v.ts); return x >= 0 && x < 3*3600e3; });
+}
+/* el dia cambio con la app abierta: la semana de hoy, aunque no haya red. La sesion a mitad sigue en SU semana. */
+function cambiaDia(){
+  if(!S.d || !S.diaPlan || S.diaPlan === hoyISO()) return false;
+  const viva = sesionViva(), semV = S.semana; S.diaPlan = hoyISO(); S.semana = semanaActual();
+  const otra = !!semV && !!S.semana && semV.SEMANA !== S.semana.SEMANA;
+  if(viva){ if(otra && !S.mirando) S.mirando = semV; return true; }
+  if(S.mirando && S.semana && S.mirando.SEMANA === S.semana.SEMANA && !enCola()) S.mirando = null;
+  if(['sesion','semana'].indexOf(S.vista) > -1){ S.vista = 'hoy'; S.dia = null; S.mirando = null; S.pila = []; S.soloVer = false; }
+  return true;
+}
+async function alVolver(){
+  if(!S.d || !CID || !KEY || S.pausada || S.actualizando || REFRESCA) return;
+  const otroDia = !!S.diaPlan && S.diaPlan !== hoyISO(); if(!otroDia && Date.now() - (S.tsPlan||0) < 30*60000) return;
+  if(otroDia){ cambiaDia(); if(['hoy','plan','progreso','calendario'].indexOf(S.vista) > -1) pinta(); }
+  if(sesionViva()) return;
+  if(['hoy','plan','progreso','calendario','semana','sesion'].indexOf(S.vista) < 0) return;
+  const a = document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  REFRESCA = true;
+  try{ for(let i = 0; i < 40 && S.enviando; i++) await new Promise(r=>setTimeout(r, 500)); await cargar(); } finally { REFRESCA = false; }
+}
+/* otra pestaña (o la app y el navegador en Android) pudo escribir: manda el disco, que lo lleva todo */
+function releeLOG(){ if(LS.mal) return; const d = LS.get('log', null); if(!d || JSON.stringify(d) === JSON.stringify(LOG)) return; LOG = d; if(S.d) pintaSuave(); }
+window.addEventListener('storage', e=>{ if(e.key === K('log')) releeLOG(); });
+window.addEventListener('pageshow', releeLOG);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') setTimeout(alVolver, 400); });
 
 /* v3.14: lo anotado antes de esta version no llevaba la semana delante.
    Se le pone la semana en la que esta hoy: es de donde viene, porque
@@ -2867,8 +3072,10 @@ function migrarSemana(){
 /* v5.21: una fila anulada en la hoja. El puente v4.5 solo deja pasar
    "realizada" y "omitida" en ESTADO, asi que tambien vale una NOTA que empiece
    por "Anulada" (la de Alexia, 3 oct). */
+const lapida = (id, f) => Object.assign(/~reg$/.test(id) ? {d:{}} : {r:'', c:'', rir:'', t:'', e:''}, {ok:false, sent:true, borrada:true});
+const filaVacia = (id, f) => /~(s\d+|reg|e\d+)$/.test(id) && !String(f.ESTADO||'').trim() && !['REPS','CARGA','RIR','TIEMPO','RPE','KM','RITMO','PIERNAS','NOTAS'].some(c=>String(f[c]||'').trim());
 const anulada = f => String(f.ESTADO||'').toLowerCase() === 'anulada' || /^\s*anulada\b/i.test(String(f.NOTAS||''));
-function fusionarRegistros(filas){
+function fusionarRegistros(filas, t0){
   let cambios = false;
   filas.forEach(f=>{
     const id = f.ID; if(!id) return;
@@ -2896,11 +3103,11 @@ function fusionarRegistros(filas){
       } else if(id.endsWith('~salto')){
         if(String(f.ESTADO||'').toLowerCase() === 'omitida') LOG[id] = {salto:true, ok:true, sent:true};
       } else if(id.endsWith('~cambio')){
-        if(String(f.NOTAS||'').trim())      // el puente no devuelve el ESTADO «cambio»: manda NOTAS
+        if(String(f.NOTAS||'').trim() && !anulada(f))      // el puente no devuelve el ESTADO «cambio»: manda NOTAS
           LOG[id] = {nom:String(f.NOTAS).trim(), orig:String(f.EJERCICIO||'').replace(/^CAMBIO\s*·\s*/,'').split(' → ')[0], ok:true, sent:true, ts:f.FECHA||''};
       } else if(id.endsWith('~nser')){
         const m = /→\s*(\d+)/.exec(String(f.NOTAS||'')), b0 = /Series:\s*(\d+)/.exec(String(f.NOTAS||''));
-        if(parseInt(f.REPS)) LOG[id] = {n:parseInt(f.REPS)||0, base: b0 ? parseInt(b0[1]) : 0, ok:true, sent:true};
+        if(parseInt(f.REPS) && !anulada(f)) LOG[id] = {n:parseInt(f.REPS)||0, base: b0 ? parseInt(b0[1]) : 0, ok:true, sent:true};
       } else if(id.endsWith('~reg')){
         // v5.0: el test de VAM viaja en REPS, con "VAM" en RITMO para reconocerlo
         const esVAM = /^VAM\b/.test(String(f.RITMO||''));
@@ -2909,6 +3116,7 @@ function fusionarRegistros(filas){
                    ok:true, sent:true, ts:f.FECHA||''};
       } else if(id.endsWith('~valoracion')){
         if(String(f.ESTADO||'').toLowerCase() !== 'anulada') LOG[id] = {val:parseInt(f.VALORACION)||0, ok:true, sent:true};   // v5.74
+      } else if(/~(nota|obs)$/.test(id) && String(f.ESTADO||'').toLowerCase() === 'anulada'){ return;   // v5.75
       } else {
         LOG[id] = {r:f.REPS||'', c:f.CARGA||'', rir:f.RIR||'', t:f.TIEMPO||'', e:f.RPE||'', ok:true, sent:true, ts:f.FECHA||'',
                    est:f.ESTADO||'', obs:f.NOTAS||'', nota:f.NOTAS||''};
@@ -2916,7 +3124,10 @@ function fusionarRegistros(filas){
         const lb = /^\s*(\d+(?:[.,]\d+)?)\s*lb\s*$/i.exec(String(f.NOTAS||''));
         if(lb) Object.assign(LOG[id], {c:lb[1], u:'lb', obs:'', nota:''});
       }
-      if(LOG[id] && anulada(f) && /~(s\d+|reg|e\d+)$/.test(id)){ LOG[id].borrada = true; LOG[id].ok = false; }   // v5.74: ni cuenta ni se ve hecha
+      if(LOG[id] && f.KM && /~s\d+$/.test(id)) LOG[id].m = String(Math.round(num(f.KM) * 1000));
+      const av = id.endsWith('~reg') && /^(?:Avituallamiento|Fuelling)\s*:\s*(.+)$/i.exec(String(f.NOTAS||'')); if(av && LOG[id] && LOG[id].d) LOG[id].d.fuel = av[1];
+      if(LOG[id] && filaVacia(id, f)) LOG[id] = {ok:false, sent:true, ts0:f.FECHA||''};
+      if(LOG[id] && anulada(f) && /~(s\d+|reg|e\d+)$/.test(id)) LOG[id] = lapida(id);   // v5.74: ni cuenta ni se ve hecha
       cambios = true;
     } else {
       /* v5.20: lo que ya estaba enviado y no se ha tocado en el movil lo manda
@@ -2926,12 +3137,15 @@ function fusionarRegistros(filas){
          ESTADO "anulada" en la hoja quita la fila del movil (la serie de
          Alexia que paso a la prensa). */
       const v = LOG[id];
+      if(t0 && (v.te||0) > t0) return;   // la hoja se leyó antes de este envío
       /* v5.74 (Lucila y Carmen, 29 nov): una sesion que Salva paso a otra semana deja sus filas viejas
          «anulada». Las series ya se quitaban; las estrellas, los saltos y las notas se quedaban. */
-      if(v.sent && !v.corregido && /~(salto|valoracion|obs|nota)$/.test(id) && String(f.ESTADO||'').toLowerCase() === 'anulada'){
+      if(v.sent && !v.corregido && /~(salto|valoracion|obs|nota|cambio|nser|cierre|anadido)$/.test(id) && (String(f.ESTADO||'').toLowerCase() === 'anulada' || (id.endsWith('~cambio') && !String(f.NOTAS||'').trim()))){
         delete LOG[id]; cambios = true; return; }
       if(!v.sent || v.corregido || !/~(s\d+|reg|e\d+)$/.test(id)) return;
       const anu = anulada(f);
+      if(anu){ if(JSON.stringify(v) !== JSON.stringify(lapida(id))){ LOG[id] = lapida(id); cambios = true; } return; }
+      if(filaVacia(id, f)){ if(v.ok || tieneAlgo(v)){ LOG[id] = {ok:false, sent:true, ts0: v.ts0 || f.FECHA || ''}; cambios = true; } return; }   // vaciada en la hoja: tampoco cuenta en el movil que ya la tenia
       const nuevo = id.endsWith('~reg')
         ? Object.assign({}, v, {d:Object.assign({}, v.d, {km:f.KM||'', tiempo:f.TIEMPO||'', rpe:f.RPE||'', piernas:f.PIERNAS||'',
                                 carga:f.CARGA||'', nseries:String(f.SERIE||'') || (v.d||{}).nseries || ''})})
@@ -2939,6 +3153,8 @@ function fusionarRegistros(filas){
         : (/\blb\s*$/i.test(String(f.NOTAS||'')) ? v : Object.assign({}, v, {r:f.REPS||'', c:f.CARGA||'', rir:f.RIR||'', t:f.TIEMPO||'', e:f.RPE||''}));
       if(anu){ nuevo.borrada = true; nuevo.ok = false; }
       else { if(nuevo.borrada && String(f.ESTADO||'').toLowerCase() === 'realizada') nuevo.ok = true; delete nuevo.borrada; }
+      if(/~s\d+$/.test(id) && f.KM && !nuevo.m) nuevo.m = String(Math.round(num(f.KM) * 1000));   // el movil que la trajo sin metros: si no, corregirla los borra
+      if(id.endsWith('~reg') && nuevo.d && !nuevo.d.fuel){ const av = /^(?:Avituallamiento|Fuelling)\s*:\s*(.+)$/i.exec(String(f.NOTAS||'')); if(av) nuevo.d.fuel = av[1]; }
       if(JSON.stringify(nuevo) !== JSON.stringify(v)){ LOG[id] = nuevo; cambios = true; }
     }
   });
@@ -2946,15 +3162,15 @@ function fusionarRegistros(filas){
 }
 /* ============ pintado ============ */
 function pinta(){
-  const app = document.getElementById('app');
+  const app = document.getElementById('app'); cambiaDia();   // sin visibilitychange (pantalla encendida, pestaña a la vista)
   // Si la pagina se declara en espanol, Chrome le ofrece "traducir del
   // espanol" a quien la tiene en ingles y estropea el texto.
   try { document.documentElement.lang = enIngles() ? 'en' : 'es'; } catch(e){}
   if(S.pausada){ app.innerHTML = vPausa(); return; }   // v5.74 (D-286)
   if(S.err && !S.d){ app.innerHTML = vErr(); return; }
   if(!S.d){ app.innerHTML = '<div class="load"><div class="spin"></div>'+tr("Cargando tu plan…")+'</div>'; return; }
-  const v = {hoy:vHoy, mensajes:vMensajes, novedades:vNovedades, resumen:vResumen, plan:vPlan, semana:vSemana, sesion:vSesion, libre:vLibre, progreso:vProgreso, seguimiento:vSeg, guias:vGuias, fotos:vFotos, comparar:vComparar, calendario:vCalendario, comunidad:vComunidad, documento:vDocumento}[S.vista] || vHoy;
-  app.innerHTML = cabecera() + '<main>' + v() + '</main>' + (S.vista === 'mensajes' ? barraChat() : '') + barraVuelta() + nav() + (S.menu ? vMenu() : '') + (S.listaSem ? vListaSem() : '') + introNueva() + presentaLibre();
+  const v = {hoy:vHoy, mensajes:vMensajes, novedades:vNovedades, resumen:vResumen, plan:vPlan, semana:vSemana, sesion:vSesion, libre:vLibre, progreso:vProgreso, seguimiento:vSeg, guias:vGuias, fotos:vFotos, comparar:vComparar, calendario:vCalendario, comunidad:vComunidad, documento:vDocumento, hechos:vHechos}[S.vista] || vHoy;
+  app.innerHTML = cabecera() + '<main>' + v() + '</main>' + (S.vista === 'mensajes' ? barraChat() : '') + barraVuelta() + nav() + (S.menu ? vMenu() : '') + (S.listaSem ? vListaSem() : '') + introNueva() + presentaLibre() + presentaCom();
   if(S.vista === 'mensajes'){ creceChat(document.getElementById('msj_txt'));       // v5.72: la barra, justo encima de las pestañas
     const b = document.querySelector('.chat-barra'), n = document.querySelector('nav'); if(b && n) b.style.setProperty('--sobre-nav', n.offsetHeight + 'px'); }
   colocaVuelta();
@@ -2969,25 +3185,20 @@ function enPausa(d){
   S.pausada = {nombre: String(d.nombre || d.NOMBRE || '').trim(), motivo: String(d.motivo || '')};
   S.d = null; S.err = null; S.cache = null;
   try{ localStorage.removeItem(K('plan')); localStorage.removeItem(K('comunidad')); }catch(e){}
-  pinta();
+  pinta(); setTimeout(reintentaPendientes, 800);
 }
 function vPausa(){
   const n = (S.pausada.nombre || '').split(/\s+/)[0], m = S.pausada.motivo;
-  /* v5.74 (Salva, 30 nov, D-324): «fin» = terminó su plan (Carlos); «salud» = en pausa hasta que la vea el médico (Ruth) */
-  const propio = m === 'fin' ? [tr('Terminaste tu plan'),
+  /* v5.74 (Salva, 30 nov, D-324): «fin» = terminó su plan (Carlos); «salud» = en pausa hasta que la vea el médico (Ruth); si no, en pausa */
+  // 30 nov (Salva): «está perfecto, así para todos los que terminen o estén en pausa»; la de salud (Ruth) es aparte
+  const propio = m !== 'salud' ? [tr(m === 'fin' ? 'Terminaste tu plan' : 'Tu plan está en pausa'),
       (n ? esc(n) + ', ' : '') + tr('gracias por todo el trabajo de estos meses. Lo que construiste no se pierde, y conmigo puedes seguir construyendo encima.'),
       tr('¿Seguimos? Escríbeme y preparamos tu próximo plan.')]
-    : m === 'salud' ? [tr('Tu plan está en pausa'),
+    : [tr('Tu plan está en pausa'),
       (n ? esc(n) + ', ' : '') + tr('lo primero es tu salud. Tu plan te espera entero: cuando vuelvas, empezamos desde la semana 1 y con calma.'),
-      tr('Cuando tengas el visto bueno de tu médico, escríbele a Salva.')] : null;
-  if(propio) return `<div class="top"><div class="rowt"><div class="wm">SALVA</div></div></div>
-  <main><div class="card pausa"><div class="lbl">${tr('Método SALVA')}</div><h2>${propio[0]}</h2><p>${propio[1]}</p><p><b>${propio[2]}</b></p>
-  <button class="btn big" style="margin-top:6px" onclick="S.pausada=null;cargar()">${tr('Ya hablé con Salva: volver a cargar')}</button></div></main>`;
+      tr('Cuando tengas el visto bueno de tu médico, escríbele a Salva.')];
   return `<div class="top"><div class="rowt"><div class="wm">SALVA</div></div></div>
-  <main><div class="card pausa"><div class="lbl">${tr('Método SALVA')}</div>
-  <h2>${tr('Tu plan está en pausa')}</h2>
-  <p>${n ? esc(n) + ', ' + tr('te extrañamos.') : tr('Te extrañamos.')} ${tr('Esperamos con ansias volver a verte y seguir acompañándote en este camino. Recuerda por qué empezaste y lo que te hizo tomar la decisión.')}</p>
-  <p><b>${tr('Para reactivar tu plan, escríbele a Salva.')}</b></p>
+  <main><div class="card pausa"><div class="lbl">${tr('Método SALVA')}</div><h2>${propio[0]}</h2><p>${propio[1]}</p><p><b>${propio[2]}</b></p>
   <button class="btn big" style="margin-top:6px" onclick="S.pausada=null;cargar()">${tr('Ya hablé con Salva: volver a cargar')}</button></div></main>`;
 }
 function vErr(){
@@ -3042,12 +3253,14 @@ function sesionEnCurso(){
     const p = k.split('~'); if(p.length < 4 || p[1] === 'sesion-libre' || !/^s/.test(p[0])) return;
     if(!m || t > m.ts) m = {ts: t, sem: p[0], bl: p[1], dia: p[2]};
   });
-  if(!m || LOG[m.sem + '~' + m.bl + '~' + m.dia + '~cierre']) return null;
+  if(!m || cierreVivo(m.sem + '~' + m.bl + '~' + m.dia + '~', LOG[m.sem + '~' + m.bl + '~' + m.dia + '~cierre'])) return null;
   const w = (S.d.SEMANAS || []).find(x=>'s' + slug(String(x.SEMANA)) === m.sem); if(!w) return null;
   const bl = bloqueDe(w); if(slug(bl) !== m.bl) return null;
   const fila = diasDeBloque(bl).find(x=>slug(x['DÍA']) === m.dia); if(!fila) return null;
   const est = enSemana(w, ()=>estadoSesion(bl, fila['DÍA']));
-  if(['hecha','sindatos','omitida','nohecha'].indexOf(est) > -1) return null;
+  const abierta = est === 'hecha' && ahora - m.ts < 3 * 3600e3 && !LS.get('cerradas', {})[m.sem + '~' + m.bl + '~' + m.dia]
+    && enSemana(w, ()=>sesionDe(bl, fila['DÍA']).some(f=>parseInt(f.ORDEN) > 0 && !esExtra(f) && hechoEj(bl, fila['DÍA'], f) === 'medio'));
+  if(!abierta && ['hecha','sindatos','omitida','nohecha'].indexOf(est) > -1) return null;
   return {w, bl, dia: fila['DÍA'], nombre: partir(fila['SESIÓN'] || '').t, p: enSemana(w, ()=>progresoSesion(bl, fila['DÍA']))};
 }
 function barraVuelta(){
@@ -3055,14 +3268,13 @@ function barraVuelta(){
   const e = sesionEnCurso(); if(!e) return '';
   if(S.vista === 'sesion' && S.dia === e.dia && (semanaVista() || {}).SEMANA === e.w.SEMANA) return '';
   return `<button class="vuelta" onclick="volverSesion()"><span class="ic">▶</span><span class="tx"><b>${tr('Volver a tu sesión')}</b>
-    <span>${esc(e.nombre)}${e.p && e.p.total ? ' · ' + textoBarra(e.p) : ''}</span></span></button>`;
+    <span>${!enCola() && S.semana && e.w.SEMANA !== S.semana.SEMANA ? tr('Semana') + ' ' + esc(numSem(e.w)) + ' · ' : ''}${esc(e.nombre)}${e.p && e.p.total ? ' · ' + textoBarra(e.p) : ''}</span></span></button>`;
 }
 function volverSesion(){
   const e = sesionEnCurso(); if(!e) { pinta(); return; }
   S.pila = []; S.menu = false; S.listaSem = false; S.soloVer = false;
   if(enCola()) return abrirCola(e.w.SEMANA, e.dia);
-  S.mirando = (S.semana && e.w.SEMANA !== S.semana.SEMANA) ? e.w : null;
-  abrir(e.dia);
+  abrir(e.dia, (S.semana && e.w.SEMANA !== S.semana.SEMANA) ? e.w : null);
 }
 /* ---------- v5.28 (8 oct, Salvador): moverse con el dedo y volver a donde estabas ----------
    «Dentro de un entreno, para volver a la semana tengo que ir a Hoy y bajar otra vez
@@ -3082,7 +3294,7 @@ function entra(){
 }
 function deshaz(){
   const e = S.pila.pop(); if(!e) return false;
-  S.vista = e.vista; S.mirando = e.mirando; S.dia = e.dia; S.video = null; S.listaSem = false; S.menu = false; S.soloVer = !!e.soloVer;
+  S.vista = e.vista; S.mirando = ['semana','sesion'].indexOf(e.vista) > -1 ? e.mirando : null; S.dia = e.dia; S.video = null; S.listaSem = false; S.menu = false; S.soloVer = !!e.soloVer;
   pinta(); anima('der'); window.scrollTo(0, e.y); requestAnimationFrame(()=>window.scrollTo(0, e.y));
   return true;
 }
@@ -3151,7 +3363,7 @@ function ir(v){
 function verSemana(num){
   const w = (S.d.SEMANAS||[]).find(x=>String(x.SEMANA)===String(num));
   if(!w) return;
-  if(S.semana && String(w.SEMANA)===String(S.semana.SEMANA) && !enCola()){ ir('hoy'); return; }   // v5.62: en cola, Hoy solo ensena lo pendiente
+  if(S.semana && String(w.SEMANA)===String(S.semana.SEMANA) && !enCola() && !finBloque()){ ir('hoy'); return; }   // v5.62: en cola, Hoy solo ensena lo pendiente
   if(S.vista !== 'semana') entra();                     // las flechas entre semanas no apilan
   S.mirando = w; S.dia = null; S.vista = 'semana'; S.video = null;
   window.scrollTo(0,0); pinta();
@@ -3331,6 +3543,14 @@ function guardaDeporteAbierto(){   // un deporte con minutos, intensidad o nota 
   const v = id => ((document.getElementById(id) || {}).value || '').trim();
   if(v('ex_t') && (v('ex_m') || v('ex_n') || (S.extraTmp || {}).int)) guardaExtra(bl, dia);
 }
+/* el formulario abierto en la sesión: aquí el nombre lo pone ella (en la libre viene puesto), así que con el nombre basta, igual que su
+   botón «Guardar». Con minutos o nota y sin nombre lo pide y no envía todavía. false = falta el nombre */
+function guardaExtraAbierto(bl, dia){ const v = id => ((document.getElementById(id) || {}).value || '').trim();
+  if(S.extraAbre !== bl+'~'+dia || !document.getElementById('ex_t')) return true;
+  if(!v('ex_t') && !(v('ex_m') || v('ex_n') || (S.extraTmp || {}).int)) return true;
+  if(!v('ex_t') && S.extraAviso === bl+'~'+dia) return true;      // ya se lo pidió una vez: no la frena
+  S.extraAviso = v('ex_t') ? null : bl+'~'+dia;
+  const ok = !!v('ex_t'); guardaExtra(bl, dia); return ok; }
 function enviarLibre(){ guardaDeporteAbierto(); enviar({sinChk:true}); }   // el seguimiento a medias no sale desde aqui
 function fechaLibreSel(f){
   guardaDeporteAbierto();
@@ -3439,6 +3659,11 @@ function avisoVisto(clave){ LS.set('aviso_visto~'+clave, true); pinta(); }
 
 /* ---------- aviso de seguimiento pendiente ---------- */
 function avisoCheckin(){
+  if(semBorrador()) return `<div class="aviso">
+    <b>${tr('Tienes el seguimiento a medias.')}</b>
+    <p class="mut" style="margin-top:6px;font-size:14px">${tr('Lo que escribiste está guardado en tu móvil. Termínalo y toca «Enviar a Salva».')}</p>
+    <button class="btn sm2" style="margin-top:10px" onclick="ir('seguimiento')">${tr('Seguir')}</button>
+  </div>`;      // v5.75: ya no sale con «Guardar y enviar» de la sesión
   const ant = faltaCheckin();
   if(!ant) return '';
   return `<div class="aviso">
@@ -3487,7 +3712,9 @@ function planDeCarrera(){
 }
 function atraso(){
   if(!S.d || !S.semana || S.cache || S.mirando || !KEY) return null;
-  const pm = ajuste('mover semanas');
+  const pm = ajuste('mover semanas'), preH = 's' + slug(String(S.semana.SEMANA)) + '~';
+  // ya hay algo suyo en esta semana (series, carrera, extras, estrellas o escrito sin guardar): mover el plan lo dejaria en una semana futura
+  if(Object.keys(LOG).some(k=>{ const v = LOG[k]; return k.indexOf(preH) === 0 && k.split('~')[1] !== 'sesion-libre' && v && !v.borrada && !/~(fecha|alt|omitida|salto|nser|cambio|hueco)$/.test(k) && (/~cierre$/.test(k) ? v.ok && v.tipo === 'hecha' : v.ok || tieneAlgo(v)); })) return null;
   if(pm === 'no' || (planDeCarrera() && pm !== 'si')) return null;
   const ss = semanasReales(), i = ss.findIndex(w=>w.SEMANA === S.semana.SEMANA);
   if(i < 1) return null;
@@ -3532,9 +3759,11 @@ const ss_ant = a => { const ss = semanasReales(), i = ss.findIndex(w=>w.SEMANA =
 /* v5.65 (14 nov, Salva): sin confirm() del navegador, que en algunos moviles no sale y se
    da por cancelado. Las acciones delicadas se confirman tocando dos veces: el primer toque
    avisa con un mensaje y el segundo (en 4 s) lo hace. */
-function dobleToque(clave, aviso){
-  if(S.dt && S.dt.k === clave && Date.now() - S.dt.t < 4000){ S.dt = null; return true; }
-  S.dt = {k: clave, t: Date.now()}; toast(aviso); return false;
+function dobleToque(clave, aviso, ms){
+  const dt = S.dt && S.dt.k === clave ? Date.now() - S.dt.t : -1;
+  if(dt >= 0 && dt < 500) return false;      // v5.75: un doble toque nervioso no confirma; hay que haber leído el aviso
+  if(dt >= 0 && dt < (ms || Math.max(4000, Math.min(9000, String(aviso||'').length * 80)))){ S.dt = null; return true; }
+  S.dt = {k: clave, t: Date.now()}; toast(aviso, ms ? 7000 : 0); return false;
 }
 async function moverPlan(){
   const a = atraso(); if(!a || S.moviendo) return;
@@ -3600,7 +3829,8 @@ function vFinBloque(){
   <div class="card">${filaLibre()}</div>`;   // v5.71: entre bloques tambien se apunta lo que haga
 }
 function vHoy(){
-  if(finBloque()) return avisoMensajes() + vFinBloque();
+  if(finBloque()){ const i0 = fechaIni((S.semana||{}).FECHAS), hace = i0 ? (Date.now() - i0.getTime()) / 864e5 : 99;   // dos semanas desde que acabo; luego ya no se pregunta
+    return avisoMensajes() + (enCola() || hace > 21 ? '' : avisoCheckin() + avisoPendientes()) + vFinBloque(); }
   const bl = bloqueDe(S.semana), d = diaDeHoy(bl);
   const hoyTxt = (enIngles() ? DIAS_EN : DIAS)[new Date().getDay()];
   const fase = S.semana ? (S.semana['FASE / TÍTULO']||'') : '';
@@ -3853,9 +4083,10 @@ function vSemana(){
   <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>${tr("Sus sesiones")}</h3>
     <button class="btn sm2" onclick="atras('plan')">${tr("← Mi plan")}</button></div>
     ${dias.map(x=>{
-      const vacio = esDescanso(x) || !sesionDe(bl,x['DÍA']).length;
+      const vacio = esDescanso(x) || !sesionDe(bl,x['DÍA']).length, dc = diaCola(w, bl, x['DÍA']);
+      if(vacio && dc === x['DÍA'] && enCola() && enLaCola(w) && esDescanso(x)) return '';   // en cola no hay días de descanso
       return `<button class="dia" onclick="abrir('${esc(x['DÍA'])}')">
-        <span class="d">${esc(String(x['DÍA']).slice(0,3))}</span>
+        <span class="d">${esc(dc !== x['DÍA'] ? 'S' + dc.replace(/\D/g,'') : String(x['DÍA']).slice(0,3))}</span>
         <span style="flex:1"><span class="n">${esc(partir(x['SESIÓN']).t)}</span>
           <div class="row wrap" style="gap:6px;margin-top:5px">
             <span class="sem ${semColor(x['SEMÁFORO'])}"><i>${semForma(x['SEMÁFORO'])}</i>${esc(x['SEMÁFORO']||'—')}</span>
@@ -4228,7 +4459,7 @@ function calDetalle(f, D){
     h += `<div class="cal-dr"><div class="n">${esc(x.nom)}</div>
       <div class="row wrap" style="gap:6px;margin:6px 0 4px">${sem ? `<span class="sem ${semColor(sem)}"><i>${semForma(sem)}</i>${esc(sem)}</span>` : ''}${chipEstado(x.est)}</div>
       ${info ? `<div class="sm">${esc(info)}</div>` : ''}
-      ${x.w && x.r ? `<span class="cal-lnks"><button type="button" class="cal-lnk" onclick="verDesdeCal('${esc(String(x.w.SEMANA))}','${esc(x.r['DÍA'])}')">${tr('Ver la sesión ›')}</button>
+      ${x.w && x.r && slug(bloqueDe(x.w)) === x.p[1] ? `<span class="cal-lnks"><button type="button" class="cal-lnk" onclick="verDesdeCal('${esc(String(x.w.SEMANA))}','${esc(x.r['DÍA'])}')">${tr('Ver la sesión ›')}</button>
         <button type="button" class="cal-lnk" onclick="editarDesdeCal('${esc(String(x.w.SEMANA))}','${esc(x.r['DÍA'])}')">${tr('Editar ›')}</button></span>` : ''}</div>`;
   });
   else if(f === D.hoy){ const fl = calFaltan(D);
@@ -4426,7 +4657,7 @@ function sesionFoco(bl, dia, ejs){
   if(!lista.length) return ejerciciosConCambios(bl, dia, ejs);
   const clave = bl + '~' + dia; S.foco = S.foco || {};
   let i = S.foco[clave];
-  if(typeof i !== 'number' || i >= lista.length){ i = lista.findIndex(f=>hechoEj(bl,dia,f) === 'no' || hechoEj(bl,dia,f) === 'medio'); if(i < 0) i = 0; }
+  if(typeof i !== 'number' || i >= lista.length){ i = lista.findIndex(f=>hechoEj(bl,dia,f) === 'no' || hechoEj(bl,dia,f) === 'medio'); if(i < 0) i = 0; S.foco[clave] = i; }
   const est = lista.map(f=>hechoEj(bl, dia, f)), hechos = est.filter(x=>x === 'hecho' || x === 'salto').length;
   const f = lista[i];
   /* 26 nov (Isidora): las filas que no se anotan (info, movilidad sin series) salen encima del
@@ -4448,15 +4679,16 @@ function sesionFoco(bl, dia, ejs){
       ${i === lista.length-1 ? sueltas(pos[i] + 1, ejs.length) : ''}
       <div class="row sp" style="margin:10px 0 18px;gap:8px">
         <button class="btn" style="flex:1" ${i === 0 ? 'disabled' : ''} onclick="S.foco['${esc(clave)}']=${i-1}; pinta(); document.getElementById('foco').scrollIntoView()">← ${tr('Anterior')}</button>
-        <button class="btn pri" style="flex:1" ${i === lista.length-1 ? 'disabled' : ''} onclick="S.foco['${esc(clave)}']=${i+1}; pinta(); document.getElementById('foco').scrollIntoView()">${tr('Siguiente')} →</button></div></div>`;
+        <button class="btn pri" style="flex:1" ${i === lista.length-1 ? 'disabled' : ''} onclick="pasaEj('${esc(clave)}', ${i+1})">${tr('Siguiente')} →</button></div></div>`;
 }
 /* el panel grande: solo en fuerza con series (no carrera, no biserie, no registro por campos) */
 function panelSerie(bl, dia, f){
   if(soloLectura() || camposDe(f).length || aguantePorTiempo(f) || esCorrer(f) || !(parseInt(f.SERIES) > 0) || partesBiserie(bl, dia, f) || cardioOpciones(f)) return '';
   const orig = f['EJERCICIO / ELEMENTO'] || '', nom = nombreEf(bl, dia, f);
   if(saltado(bl, dia, orig) || saltado(bl, dia, nom)) return '';
+  f = Object.assign({}, f, {'EJERCICIO / ELEMENTO': nom}); if(camposDe(f).length || aguantePorTiempo(f)) return '';
   const n = (parseInt(f.SERIES)||0) + masSeries(bl, dia, orig);
-  let k = -1; for(let i=0;i<n;i++){ const v = LOG[idSerie(bl,dia,nom,i)]; if(!(v && v.ok && !v.borrada)){ k = i; break; } }
+  let k = -1; for(let i=0;i<n;i++){ const v = LOG[idSerie(bl,dia,nom,i)]; if(!(v && v.ok && !v.borrada && !(v.solo && diaDe(v.ts) === hoyISO()))){ k = i; break; } }
   if(k < 0) return `<div class="panelf hecho"><b>✓ ${tr('Todas las series hechas')}</b></div>`;
   const id = idSerie(bl, dia, nom, k), v = (LOG[id] || {}).borrada ? {} : LOG[id] || {}, ant = k ? (LOG[idSerie(bl,dia,nom,k-1)] || {}) : {}, u = ultimaVez(bl, dia, nom) || {};
   const sgt = sugerencia(bl, dia, f) || '';
@@ -4482,9 +4714,16 @@ function panelSerie(bl, dia, f){
     <button class="btn pri big" style="margin-top:10px" onclick="serieHechaF()">${tr('Guardar serie')} ${k+1}</button>
     ${hechas.length ? `<div class="pfhechas">${hechas.join('')}</div>` : ''}</div>`;
 }
+function pasaEj(clave, j){
+  const p = S.pf, hay = document.querySelector('.panelf:not(.hecho)');
+  if(hay && p && p.k === 0 && !dobleToque('sinser~' + p.id, tr('No has guardado ninguna serie de') + ' ' + p.nom + '. ' + tr('Si la hiciste, toca «Guardar serie». Si no, toca «Siguiente» otra vez.'))) return;
+  S.foco[clave] = j; pinta(); document.getElementById('foco').scrollIntoView();
+}
 function escribeF(k, val){
   const p = S.pf; if(!p) return;
-  p[k] = String(val||'').replace(/[^0-9.,]/g,'').replace(',','.');
+  const t0 = String(val||'').trim(), n0 = (t0.match(/\d+(?:[.,]\d*)?|[.,]\d+/)||[''])[0];
+  p[k] = n0.replace(',','.');
+  if(t0 && t0 !== n0) toast(tr('Escribe sólo un número. Se guarda') + ' ' + (p[k] || '—') + '.');   // «8-10» se guardaba como 810
   const inp = document.getElementById((k === 'c' ? 'c_' : 'r_') + p.id); if(inp){ inp.value = p[k]; anota(p.id); }
 }
 function pasoF(k, d){
@@ -4501,13 +4740,14 @@ function rirF(x){
 }
 function serieHechaF(){
   const p = S.pf; if(!p) return;
-  if(S.pfOk && Date.now() - S.pfOk.t < 1500) return;   // un doble toque no guarda dos series
+  const ya = Date.now(), seguido = S.pfOk && ya - Math.max(S.pfOk.t, S.pfTap || 0) < 700; S.pfTap = ya;
+  if(seguido){ toast('✓ ' + tr('Serie') + ' ' + (S.pfOk.k + 1) + ' ' + tr('guardada')); return; }   // ni un doble toque ni una ráfaga guardan dos series, y se dice
   const r = document.getElementById('r_' + p.id), c = document.getElementById('c_' + p.id);
   if(r && !r.value.trim() && p.r) r.value = p.r;
   if(c && !c.value.trim() && p.c) c.value = p.c;
   const ir = document.getElementById('i_' + p.id); if(ir && !ir.value.trim() && p.rir !== '') ir.value = p.rir;
   if(!r || !r.value.trim()){ toast(tr('Pon las repeticiones con el + o en la casilla.')); return; }
-  confirmar(p.id);
+  confirmar(p.id, true);   // este botón nunca desmarca
   S.pfOk = {nom: p.nom, k: p.k, t: Date.now(), txt: (c && c.value.trim() ? c.value.trim() + ' × ' : '') + r.value.trim()};
   try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
   const a = document.activeElement; if(a && /^pf_/.test(a.id || '')) a.blur();   // Isidora, 27 nov: el teclado se cierra antes de repintar
@@ -4629,7 +4869,7 @@ const textoDoc = k => (S.d && S.d.TEXTOS || []).find(x=>norm(x.CLAVE) === 'doc_'
 function conEnlaces(t){
   return esc(t||'').replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)»]/g, u=>{
     const d = /[?&](?:amp;)?doc=([a-z0-9_]+)/i.exec(u);
-    return d ? (textoDoc(d[1]) ? `<button class="btn sm2 pri" style="display:block;margin:8px 0" onclick="abreDoc('${d[1]}')">📄 ${esc(textoDoc(d[1])['TÍTULO'] || tr('Abrir el documento'))}</button>` : '')
+    return d ? (!textoDoc(d[1]) ? `<span class="sm">${tr('Toca ↻ arriba para actualizar la app y poder abrirlo.')}</span>` : textoDoc(d[1]) ? `<button class="btn sm2 pri" style="display:block;margin:8px 0" onclick="abreDoc('${d[1]}')">📄 ${esc(textoDoc(d[1])['TÍTULO'] || tr('Abrir el documento'))}</button>` : '')
       : `<a href="${u}" target="_blank" rel="noopener">${u}</a>`; }).replace(/\n/g,'<br>');
 }
 function abreDoc(k){ S.doc = k; ir('documento'); }
@@ -4813,6 +5053,123 @@ async function reenviaMensajes(){
   }catch(e){}
 }
 
+/* ================= v5.75 · ENTRENAMIENTOS HECHOS (Salva, 30 nov; lo pidió por Carmela) =================
+   «En el menú, una lista de entrenamientos hechos, que al meterse sea como una lista donde puedas ver los
+   entrenamientos hechos y modificarlos». Sale de LO ANOTADO (LOG), no del plan: lo que se anotó sale siempre,
+   aunque después cambie el nombre de la semana, del día o del ejercicio (a Carmela se le renumeró la semana con
+   la sesión empezada y parecía borrada). Las series se corrigen aquí mismo, por su ID; se guardan al escribir y
+   «Guardar cambios» las manda. También sale lo escrito que no llegó a guardarse. */
+function hechosLista(){
+  const nom = {}; ((S.d && S.d.MIS_REGISTROS) || []).forEach(r=>{ if(r.ID && r.EJERCICIO) nom[r.ID] = r.EJERCICIO; });
+  const delPlan = {};   // slug(ejercicio) -> nombre, para lo que aún no está en la hoja
+  ((S.d && S.d.SESIONES) || []).forEach(f=>{ const n = f['EJERCICIO / ELEMENTO']; if(n && !delPlan[slug(n)]) delPlan[slug(n)] = n; });
+  const ses = {};
+  Object.keys(LOG).forEach(k=>{
+    const v = LOG[k]; if(!v || v.borrada || esRef(k)) return;
+    const p = k.split('~'); if(p.length < 4 || p[0][0] !== 's') return;
+    const fin = p[p.length-1], serie = /^(s\d+|reg|e\d+)$/.test(fin) && p.length > 4;
+    const a = serie ? (v.ok ? 'ok' : tieneAlgo(v) ? 'borr' : '') : (v.ok && (fin === 'extra' || (fin === 'cierre' && v.tipo === 'hecha') || fin === 'valoracion') ? fin : '');
+    if(!a) return;
+    const c = p.slice(0,3).join('~'), x = ses[c] = ses[c] || {c:c, p:p, t:'', ej:{}, extras:[], borr:0, n:0, val:0};
+    const t = String((esLibreId(k) ? fechaLibre(p) : '') || v.ts0 || v.ts || '');
+    if(t && (!x.t || t < x.t)) x.t = t;
+    if(fin === 'valoracion') x.val = v.val || 0;
+    else if(fin === 'extra') x.extras.push(k);
+    else if(serie){
+      const e = x.ej[p[3]] = x.ej[p[3]] || {slug:p[3], nom: nombreDe(k) || nom[k] || delPlan[p[3]] || may(p[3].replace(/-/g,' ')), ids:[]};
+      recordarNombre(k, e.nom); e.ids.push(k);
+      if(a === 'borr') x.borr++; else x.n++;
+    }
+  });
+  const num2 = k => { const f = k.split('~').pop(); return f === 'reg' ? 0 : parseInt(f.slice(1)) || 0; };
+  return Object.keys(ses).map(c=>ses[c]).filter(x=>Object.keys(x.ej).length || x.extras.length || x.t).map(x=>{
+    Object.keys(x.ej).forEach(e=>x.ej[e].ids.sort((a,b)=>num2(a) - num2(b)));
+    x.dia = diaDe(x.t);
+    x.r = (S.d.SEMANA||[]).find(r=>slug(r.BLOQUE) === x.p[1] && slug(r['DÍA']) === x.p[2]) || null;
+    x.w = (S.d.SEMANAS||[]).find(w=>'s' + slug(String(w.SEMANA)) === x.p[0]) || null;
+    x.libre = x.p[1] === 'sesion-libre';
+    x.nom = x.libre ? tr('Sesión libre') : x.r && !esDescanso(x.r) ? partir(x.r['SESIÓN']).t : x.r ? x.r['DÍA'] : may(x.p[2].replace(/-/g,' '));
+    const t1 = e => e.ids.map(i=>String(LOG[i].ts0 || LOG[i].ts || '')).filter(Boolean).sort()[0] || '';   // en el orden en que los hizo
+    x.orden = Object.keys(x.ej).map(e=>x.ej[e]).sort((a,b)=>t1(a) < t1(b) ? -1 : t1(a) > t1(b) ? 1 : 0);
+    return x;
+  }).sort((a,b)=>String(b.t).localeCompare(String(a.t)));
+}
+function hInput(id, k, val, et, modo){
+  return `<label class="h-c"><input type="text" inputmode="${modo || 'decimal'}" value="${esc(val == null ? '' : val)}" aria-label="${esc(et)}"
+    oninput="hEdita('${esc(id)}','${k}',this.value)"><span>${esc(et)}</span></label>`;
+}
+function hFila(id){
+  const v = LOG[id] || {}, f = id.split('~').pop(), es = f[0] === 'e' && f !== 'extra';
+  let c = '';
+  if(f === 'reg'){ const d = v.d || {}, C = [['km','km'],['tiempo',tr('tiempo'),'text'],['rpe',tr('esfuerzo')],['piernas',tr('piernas')],['carga','kg'],['metros','m'],['vam',tr('metros de la cinta')]];
+    const vis = C.filter(x=>String(d[x[0]]||'').trim()); (vis.length ? vis : C.slice(0,3)).forEach(x=>{ c += hInput(id, 'd.' + x[0], d[x[0]], x[1], x[2]); }); }
+  else if(es || (v.t && !v.r && !v.c)) c = hInput(id, 't', v.t, tr('tiempo'), 'text') + (es ? hInput(id, 'c', v.c, 'kg') : hInput(id, 'e', v.e, tr('esfuerzo')));
+  else c = hInput(id, 'c', v.c, v.u || 'kg') + hInput(id, 'r', v.r, 'reps', 'numeric') + hInput(id, 'rir', v.rir, 'RIR');
+  return `<div class="h-f${v.ok ? '' : ' sin'}" id="h_${esc(id)}"><b>${f === 'reg' ? '' : esc(f.slice(1))}</b>${c}
+    <button type="button" class="h-x" onclick="hBorra('${esc(id)}')" aria-label="${tr('Quitar esta serie')}">${S.hBorra === id ? tr('¿Quitar?') : '✕'}</button></div>`;
+}
+function vHechos(){
+  const L = hechosLista(), tope = S.hTodos ? L.length : 40;
+  let mes = '', h = '';
+  L.slice(0, tope).forEach(x=>{
+    const m = x.dia ? x.dia.slice(0,7) : 'sin';
+    if(m !== mes){ h += (mes ? '</div>' : '') + `<div class="card"><h3 style="margin-bottom:4px">${m === 'sin' ? tr('Sin fecha') : esc(may(calFecha(x.dia, {month:'long'})) + ' ' + x.dia.slice(0,4))}</h3>`; mes = m; }
+    const ab = S.hAbre === x.c, run = Object.keys(x.ej).map(e=>x.ej[e].ids.find(i=>/~reg$/.test(i))).filter(Boolean).map(i=>calCarrera(LOG[i].d || {})).filter(Boolean)[0] || '';
+    const sub = [x.w && !x.libre ? tr('Semana') + ' ' + numSem(x.w) : '', run, x.n ? x.n + ' ' + tr(x.n === 1 ? 'anotación' : 'anotaciones') : ''].filter(Boolean).join(' · ');
+    h += `<div class="h-s${ab ? ' on' : ''}"><button type="button" class="h-b" aria-expanded="${ab}" onclick="S.hAbre = ${ab ? 'null' : `'${esc(x.c)}'`}; S.hBorra = null; pinta()">
+      <span class="h-d">${x.dia ? `<b>${calD(x.dia).getDate()}</b><i>${esc(calFecha(x.dia, {weekday:'short'}).replace('.',''))}</i>` : '—'}</span>
+      <span style="flex:1;min-width:0"><span class="n">${esc(x.nom)}</span><br><span class="sm">${esc(sub)}</span>
+        ${x.borr ? `<br><span class="tag">${x.borr} ${tr('sin guardar')}</span>` : ''}${!x.libre && !(x.r && x.w && slug(bloqueDe(x.w)) === x.p[1]) ? `<br><span class="tag">${tr('de un plan anterior')}</span>` : ''}</span>
+      <span aria-hidden="true">${ab ? '▴' : '▾'}</span></button>`;
+    if(ab){
+      h += x.orden.map(E=>{
+        return `<div class="h-e"><div class="n">${esc(E.nom)}</div>${E.ids.map(hFila).join('')}
+          ${E.ids.some(i=>/~s\d+$/.test(i)) ? `<button type="button" class="cal-lnk" onclick="hMas('${esc(E.ids[E.ids.length-1])}')">${tr('+ serie')}</button>` : ''}</div>`; }).join('');
+      h += x.extras.map(k=>{ const E = LOG[k].extra || {}; return `<div class="h-e"><div class="n">${esc(E.titulo||'')}</div><p class="sm">${esc([E.min ? E.min + ' min' : '', E.nota || ''].filter(Boolean).join(' · '))}</p></div>`; }).join('');
+      h += `<div class="row wrap" style="gap:8px;margin:10px 0 6px"><button class="btn pri" onclick="hGuarda()">${tr('Guardar cambios')}</button>
+        ${x.libre && x.dia ? `<button class="btn" onclick="abrirLibre('${x.dia}')">${tr('Abrir la sesión')}</button>`
+          : x.r && x.w && slug(bloqueDe(x.w)) === x.p[1] ? `<button class="btn" onclick="editarDesdeCal('${esc(String(x.w.SEMANA))}','${esc(x.r['DÍA'])}')">${tr('Abrir la sesión')}</button>` : ''}</div>`;
+    }
+    h += '</div>';
+  });
+  if(mes) h += '</div>';
+  return `<div class="card flat"><button class="btn sm2" onclick="atras('hoy')">${tr("← Volver")}</button>
+    <h2 style="font-size:21px;margin-top:10px">${tr('Entrenamientos hechos')}</h2>
+    <p class="sm" style="margin-top:4px">${tr('Todo lo que anotaste, del más nuevo al más viejo. Toca uno para verlo y corregirlo.')}</p></div>
+  ${L.length ? h : `<div class="card"><p class="mut">${tr('Todavía no anotaste ningún entrenamiento.')}</p></div>`}
+  ${L.length > tope ? `<button class="btn big" onclick="S.hTodos=true; pinta()">${tr('Ver todos')} (${L.length})</button>` : ''}`;
+}
+/* se guarda al escribir, sin repintar */
+function hEdita(id, k, val){
+  const v = LOG[id] || {}, n = Object.assign({}, v);
+  if(k.indexOf('d.') === 0) n.d = Object.assign({}, v.d, {[k.slice(2)]: val.trim()}); else n[k] = val.trim();
+  if(v.sent) n.corregido = true;
+  delete n.solo;
+  if(!n.ok && tieneAlgo(n)){ n.ok = true; n.ts0 = n.ts0 || n.ts; n.ts = new Date().toISOString(); n.ts0 = n.ts0 || n.ts; }
+  LOG[id] = n; LS.set('log', LOG);
+  const f = document.getElementById('h_' + id); if(f) f.classList.toggle('sin', !n.ok);
+}
+function hBorra(id){
+  if(S.hBorra !== id){ S.hBorra = id; pinta(); return; }
+  const v = LOG[id] || {}; S.hBorra = null;
+  if(v.sent) LOG[id] = /~reg$/.test(id) ? Object.assign({}, v, {d:{}, ok:false, borrada:true, corregido:true})
+    : {r:'', c:'', rir:'', t:'', e:'', ok:false, sent:true, corregido:true, borrada:true, ts0: v.ts0 || v.ts};
+  else delete LOG[id];
+  LS.set('log', LOG); pinta();
+}
+function hMas(ult){
+  const p = ult.split('~'), pre = p.slice(0,4).join('~') + '~s'; let n = parseInt(p[4].slice(1)) || 0;
+  do{ n++; } while(LOG[pre + n] && !LOG[pre + n].borrada && (LOG[pre + n].ok || tieneAlgo(LOG[pre + n])));
+  const u = LOG[ult] || {};
+  LOG[pre + n] = Object.assign(LOG[pre + n] && LOG[pre + n].sent ? {sent:true, corregido:true} : {}, {r:u.r||'', c:u.c||'', rir:u.rir||'', u:u.u||'kg', ok:true, ts0:u.ts0 || u.ts || new Date().toISOString(), ts:new Date().toISOString()});
+  recordarNombre(pre + n, nombreDe(ult)); LS.set('log', LOG); pinta();
+}
+async function hGuarda(){
+  if(!pendientes()){ toast(tr('No hay nada nuevo que enviar.')); return; }
+  toast(tr('Enviando…')); await enviar({auto:true});
+  if(S.vista === 'hechos'){ const y = window.scrollY; pinta(); window.scrollTo(0, y); }
+}
+
 /* ---------- menu de la esquina (v5.13) ----------
    Un sitio fijo para el aspecto y para lo que vayamos anadiendo. */
 function abreMenu(){ S.listaSem = false; S.menu = !S.menu; pinta(); if(S.menu) setTimeout(()=>{ const b=document.querySelector('.menu button'); if(b) b.focus(); }, 30); }
@@ -4829,6 +5186,7 @@ function vMenu(){
         `<button class="${t===k?'on':''}" aria-pressed="${t===k}" onclick="ponTema('${k}')">${tr(n)}</button>`).join('')}</div>
       <p class="sm" style="margin-top:8px">${tr("Automático sigue a tu móvil: claro de día, oscuro si lo tienes en oscuro.")}</p></div>`}
     <div class="sec">
+      <button class="op" onclick="irMenu('hechos')">${tr("Entrenamientos hechos")}</button>
       <button class="op" onclick="irMenu('mensajes')">${tr("Mensajes")}${noLeidos().length ? `<span class="cuenta">${noLeidos().length}</span>` : ''}</button>
       <button class="op" onclick="irMenu('novedades')">${tr("Novedades")}</button>
       <button class="op" onclick="irMenu('seguimiento')">${tr("Seguimiento semanal")}</button>
@@ -4841,8 +5199,12 @@ function vMenu(){
 /* ---------- novedades (v5.13) ----------
    Sale UNA vez en Hoy a quien ya usaba la app. Quien la estrena ve la
    bienvenida y no esto. Para el proximo aviso, cambiar NOVEDADES y el texto. */
-const NOVEDADES = '2026-10-02';
+const NOVEDADES = '2026-11-30';
 const TEXTO_NOVEDADES = [
+  "Comunidad: un muro para compartir tus entrenamientos con quienes también entrenan con Salva. Está abajo; dentro tienes cómo funciona.",   // v5.75
+  "Entrenamientos hechos: en el menú ☰ tienes la lista de todo lo que anotaste. Toca uno para verlo y corregirlo.",
+  "Guardar y enviar: si te quedan ejercicios sin anotar, te avisa antes de cerrar la sesión. Si ya terminaste, toca otra vez.",
+  "Cada serie se guarda al tocar «Guardar serie», y la app ya no pasa sola de ejercicio: cuando acabes uno, toca «Siguiente».",
   "Sesión libre: si entrenas por tu cuenta (una carrera, pádel, tenis, pesas…), apúntalo en Hoy, al final de tus sesiones.",   // v5.71
   "Elige cómo quieres verla: clara, oscura o automática (sigue a tu móvil). Lo tienes aquí abajo y en el menú ☰ de arriba a la derecha.",
   "En cada sesión, una barra arriba te dice cuánto llevas, y un dibujo te enseña qué músculos trabajas.",
@@ -4900,6 +5262,38 @@ function presentaLibre(){
       ${i === 0 ? `<button class="btn pri big" onclick="S.libreIntro = 1; pinta()">${tr('Siguiente')}</button>`
         : `<button class="btn pri big" onclick="LS.set('visto_libre', true); S.libreIntro = 0; pinta(); window.scrollTo(0,0)">${tr('Entendido')}</button>
         <button class="btn big" onclick="S.libreIntro = 0; pinta()">${tr('Atrás')}</button>`}
+    </div></div>`;
+}
+
+/* ---------- v5.75 · presentación de la Comunidad (Salva, 30 nov) ----------
+   «Que al abrir la app avise que se ha creado un apartado de comunidad y que, si se meten, tengan las
+   instrucciones.» Sale una vez, en Hoy, después de las otras presentaciones. No sale a quien ya se unió, a
+   quien está fuera, ni con un puente sin comunidad. El detalle vive en la pestaña (comInfo). */
+function presentaCom(){
+  if(!S.d || S.vista !== 'hoy' || soloLectura() || S.cache || LS.get('visto_com', false)) return '';
+  if(!comPuenteVale()) return '';
+  const C = comCache(); if(!C || C.excluida || C.noDisponible || C.yo) return '';
+  if(enPiloto() && (S.introNueva || !LS.get('intro_d239', false))) return '';
+  if(!LS.get('bienvenida_vista', false) && !Object.keys(LOG).some(k=>LOG[k] && LOG[k].ok && !esRef(k))) return '';   // la estrena: primero la bienvenida
+  if(presentaLibre() || sesionEnCurso()) return '';   // a mitad de una sesión no se interrumpe
+  const i = S.comIntro === 1 ? 1 : 0, quieto = 'tabindex="-1" aria-hidden="true" style="pointer-events:none"';
+  const li = (ic, x) => `<li style="display:flex;gap:10px;margin-bottom:10px"><span aria-hidden="true">${ic}</span><span>${tr(x)}</span></li>`;
+  return `<div class="intro-nueva" role="dialog" aria-modal="true" aria-label="${tr('Comunidad')}">
+    <div class="pasos"><span class="${i===0?'on':''}"></span><span class="${i===1?'on':''}"></span></div>
+    <h2 style="font-size:24px;margin:10px 0 8px">${tr(i === 0 ? 'Nuevo: la Comunidad' : 'Tú decides qué se ve')}</h2>
+    ${i === 0 ? `<p class="mut" style="font-size:16px;margin-bottom:8px">${tr('Un muro dentro de la app, sólo para quienes entrenan con Salva. Comparte los entrenamientos que quieras y anima al resto con 💪 🔥 👏.')}</p>
+      <p class="mut" style="font-size:16px;margin-bottom:14px">${tr('La tienes abajo, entre Mensajes y Progreso.')}</p>
+      <div class="card" style="display:flex;justify-content:space-around;padding:10px 6px">${[['mensajes','Mensajes'],['comunidad','Comunidad'],['progreso','Progreso']].map(x=>
+        `<div style="text-align:center;font-size:12px;${x[0] === 'comunidad' ? 'color:var(--verde);font-weight:700' : 'opacity:.45'}"><span style="display:block;width:26px;height:26px;margin:0 auto 3px">${icono(x[0])}</span>${tr(x[1])}</div>`).join('')}</div>`
+    : `<ul style="list-style:none;margin:6px 0 0;padding:0;font-size:16px;line-height:1.45">
+        ${li('🙋', 'Es opcional. Si no te unes, nadie ve nada tuyo y tu plan sigue igual.')}
+        ${li('🏋️', 'Sólo se ve lo que compartes: el entrenamiento. Nunca tus notas, tu seguimiento, tu peso corporal ni tus fotos de progreso.')}
+        ${li('🗑️', 'Lo que compartes lo puedes borrar, y puedes salir cuando quieras.')}</ul>`}
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px">
+      ${i === 0 ? `<button class="btn pri big" onclick="S.comIntro = 1; pinta()">${tr('Siguiente')}</button>`
+        : `<button class="btn pri big" onclick="LS.set('visto_com', true); S.comIntro = 0; S.com.info = true; irTab('comunidad'); window.scrollTo(0,0)">${tr('Ver la Comunidad')}</button>
+        <button class="btn big" onclick="S.comIntro = 0; pinta()">${tr('Atrás')}</button>`}
+      <button class="btn big" style="background:none" onclick="LS.set('visto_com', true); S.comIntro = 0; pinta(); window.scrollTo(0,0)">${tr('Ahora no')}</button>
     </div></div>`;
 }
 
@@ -5187,10 +5581,12 @@ function actualizaBarra(){
    Se guarda al teclear y la pantalla no se redibuja al confirmar una
    serie, para no arrastrar lo escrito en las demás.
    ===================================================== */
-function abrir(dia){
+function abrir(dia, mir){   // mir = semana que se va a mirar (null = la de hoy); sin él, la que ya se mira. Se pone DESPUÉS de entra()
   entra();
+  if(mir !== undefined) S.mirando = mir;
   S.dia=dia; S.vista='sesion'; S.video=null;
   const bl=bloqueDe(semanaVista());
+  if(S.foco) delete S.foco[bl + '~' + dia];
   // En modo lectura no se marca nada: mirar una semana futura no es hacerla.
   if((!S.mirando || S.desdeCola) && modoLibre(bl)) marcaFecha(bl,dia);
   S.desdeCola = false;
@@ -5221,7 +5617,7 @@ function vSesion(){
   const extras = todos.filter(esExtra);
   const est = estadoSesion(bl,dia);
   const obs = LOG[idObs(bl,dia)];
-  const omitida = !!LOG[idOmit(bl,dia)];
+  const omitida = omitidaYa(bl,dia);
 
   /* Modo lectura: se ve la sesión entera (ejercicios, dosis e indicaciones)
      y no se pinta nada que escriba. Es la misma tarjeta de ejercicio de
@@ -5230,7 +5626,7 @@ function vSesion(){
     const w = semanaVista();
     return `${botonAtras()}
     <div class="card" style="border-color:var(--verde-s)">${cabeceraSesion(bl, dia)}
-      <div class="row sp"><div class="lbl">${esc(dia)} · ${tr('Semana')} ${esc(w.SEMANA)}</div>
+      <div class="row sp"><div class="lbl">${esc(diaCola(w, bl, dia))} · ${tr('Semana')} ${esc(w.SEMANA)}</div>
         ${S.soloVer ? chipEstado(est) : `<span class="sem verde"><i>◔</i>${tr("solo lectura")}</span>`}</div>
       <h2 style="margin-top:5px;font-size:19px">${esc(partir(meta['SESIÓN']||'').t)}</h2>
       ${meta.MIN?`<p class="sm" style="margin-top:4px">${tr("Duración")} · ${esc(meta.MIN)} min</p>`:''}
@@ -5245,11 +5641,14 @@ function vSesion(){
       : `<button class="btn big" onclick="atras('semana')">${tr("← Volver a la semana")}</button>`}</div>`;
   }
 
-  return `${botonAtras()}${corrigiendo() && enCola() ? `<div class="aviso corrige"><b>${tr('Semana')} ${esc(numSem(S.mirando))} ${tr('de tu plan')}</b>
+  const otra = (!S.mirando && est === 'sin') ? sesionEnCurso() : null;
+  const avisoOtra = otra && otra.dia === dia && otra.w.SEMANA !== (S.semana||{}).SEMANA ? `<div class="aviso"><b>${tr('Lo que llevas anotado está en la semana')} ${esc(numSem(otra.w))}.</b>
+    <p class="sm" style="margin-top:4px">${tr('No se borró. Toca para seguir donde lo dejaste.')}</p><button class="btn sm2 pri" style="margin-top:8px" onclick="volverSesion()">${tr('Volver a tu sesión')}</button></div>` : '';
+  return `${botonAtras()}${avisoOtra}${corrigiendo() && enCola() ? `<div class="aviso corrige"><b>${tr('Semana')} ${esc(numSem(S.mirando))} ${tr('de tu plan')}</b>
     <p class="sm" style="margin-top:4px">${tr('Lo que anotes aquí se guarda en esa semana del plan.')}</p></div>` : corrigiendo() ? `<div class="aviso corrige"><b>${tr('Estás en la semana')} ${esc(numSem(S.mirando))}, ${tr('que ya pasó.')}</b>
     <p class="sm" style="margin-top:4px">${tr('Lo que cambies aquí se corrige en esa semana. Toca Guardar y enviar al terminar.')}</p></div>` : ''}
   <div class="card">${cabeceraSesion(bl, dia)}<div class="row sp">
-      <div><div class="lbl">${esc(dia)}${modoLibre(bl)&&fechaDe(bl,dia)?' · '+esc(fechaDe(bl,dia)):''}</div>
+      <div><div class="lbl">${esc(diaCola(semanaVista(), bl, dia))}${modoLibre(bl)&&fechaDe(bl,dia)?' · '+esc(fechaDe(bl,dia)):''}</div>
         <h2 style="margin-top:5px;font-size:19px">${esc(partir(meta['SESIÓN']||'').t)}</h2>
         ${partir(meta['SESIÓN']||'').sub?`<p class="sm" style="margin-top:3px">${esc(partir(meta['SESIÓN']||'').sub)}</p>`:''}</div>
       ${chipEstado(est)}</div>
@@ -5259,7 +5658,7 @@ function vSesion(){
       <button class="btn sm2" style="margin-top:8px" onclick="quitaCierre('${esc(bl)}','${esc(dia)}')">${tr('Quitar la marca')}</button></div>` : ''}
     ${meta['SEMÁFORO']?`<div class="row" style="margin-top:10px"><span class="sem ${semColor(meta['SEMÁFORO'])}"><i>${semForma(meta['SEMÁFORO'])}</i>${esc(meta['SEMÁFORO'])}</span>${fmtMin(meta.MIN)?`<span class="sm">${tr('unos')} ${esc(fmtMin(meta.MIN))}</span>`:''}</div>`:''}
     ${mapaCuerpo(bl, dia, interfazNueva())}
-    ${interfazNueva() ? `<p class="sm" style="margin-top:10px">${tr('Se guarda solo. Al terminar, «Guardar y enviar» abajo del todo.')}</p>` : ejs.some(f=>(parseInt(f.SERIES)||0)>0 || camposDe(f).length)
+    ${interfazNueva() ? `<p class="sm" style="margin-top:10px">${tr('Cada serie se guarda al tocar «Guardar serie». Al terminar la sesión entera, «Guardar y enviar» abajo del todo.')}</p>` : ejs.some(f=>(parseInt(f.SERIES)||0)>0 || camposDe(f).length)
       ? `<p class="sm" style="margin-top:12px">${tr("Se guarda solo mientras escribes. Al terminar, ")}<b>${tr("Guardar y enviar")}</b>${tr(" lo manda todo, hayas tocado «Anotar» o no, y da la sesión por terminada: lo que no hayas anotado queda como no hecho. Si te equivocas, puedes corregirlo después.")}</p>`
       : `<p class="sm" style="margin-top:12px">${tr("Esta sesión no tiene series que anotar. Cuando termines, cuéntame cómo ha ido y valórala: con eso ya cuenta como hecha.")}</p>`}
   </div>
@@ -5286,8 +5685,8 @@ function vSesion(){
              aria-label="Valorar con ${i} de 5">★</button>`).join('')}</div></div>`;
     })()}
     <div class="stack" style="margin-top:14px">
-      <button class="btn pri big" onclick="enviar()">${tr("Guardar y enviar")}</button>
-      ${omitida?'':`<button class="btn" onclick="omitir('${esc(bl)}','${esc(dia)}')">${tr("Marcar como omitida")}</button>`}
+      <button class="btn pri big" onclick="if(guardaExtraAbierto('${esc(bl)}','${esc(dia)}')) enviar()">${tr("Guardar y enviar")}</button>
+      ${omitida || hayAnotado(`${SEM()}~${slug(bl)}~${slug(dia)}~`)?'':`<button class="btn" onclick="omitir('${esc(bl)}','${esc(dia)}')">${tr("Marcar como omitida")}</button>`}
     </div>
   </div>
   ${bloqueExtra(bl, dia)}`;
@@ -5369,7 +5768,7 @@ function cardioSiNo(bl, dia, id0, orig, si){
    los gyms». Todo arrastre de trineo que va solo (no «1 km + sled pull», no un
    tramo) ofrece «Trineo / Con TRX». Lo de TRX se guarda como su propio ejercicio
    y «Ver como se hace» busca el sled pull con TRX. Sin tocar ninguna hoja. */
-const SLED_PULL = /sled pull|arrastre|trineo[^+]*arrastr/i;
+const SLED_PULL = /sled pull|arrastre(?!.*(mancuerna|dumbbell|plancha|disco|saco|sandbag))|trineo[^+]*arrastr/i;   // v5.75: el «Arrastre de mancuerna en plancha» de Carmela no es un trineo
 function altTRX(f, n){
   if(!f || !SLED_PULL.test(n) || /\+|\(\s*(o|or)\s|trx|^tramo/i.test(n)) return null;
   if(['running','descanso','info','cardio','evento'].indexOf(norm(f.TIPO)) > -1) return null;   // el dia de la carrera hay trineo
@@ -5474,6 +5873,9 @@ function cambiaEj(i){ if(CB && CB.vista && CB.vista[i]) aplicaCambio(CB.vista[i]
 function cambiaLibre(){ const v = ((document.getElementById('cb_q')||{}).value||'').trim(); if(v) aplicaCambio(v.charAt(0).toUpperCase() + v.slice(1)); }
 function aplicaCambio(nuevo){
   const c = CB; if(!c) return;
+  const sN = slug(nuevo), otros = sesionDe(c.bl, c.dia).filter(f=>parseInt(f.ORDEN) > 0 && (f['EJERCICIO / ELEMENTO']||'') !== c.orig);
+  // el que se ve, el del plan (aunque hoy lo cambiara: sus series siguen ahi), cada mitad de una biserie, cada alternativa y los anadidos
+  if(otros.some(f=>[nombreEf(c.bl, c.dia, f), f['EJERCICIO / ELEMENTO']||''].concat(partesBusqueda(f['EJERCICIO / ELEMENTO']||''), (alternativasDe(f)||[]).map(a=>a.id)).some(n=>slug(n) === sN))){ toast(tr('Ese ejercicio ya está en tu sesión.')); return; }
   LOG[idCambio(c.bl,c.dia,c.orig)] = {nom:nuevo, orig:c.orig, ok:true, ts:new Date().toISOString()};
   recordarNombre(idCambio(c.bl,c.dia,c.orig), c.orig);
   LS.set('log', LOG); cierraCierre(); CB = null;
@@ -5504,6 +5906,20 @@ function ajustaSeries(bl, dia, orig, nombre, base, d){
 }
 function eligeAlt(bl, dia, n, i){ LOG[idAlt(bl,dia,n)] = {alt:i}; LS.set('log', LOG); pinta(); }
 
+function antesDelCambio(bl, dia, orig){
+  const f0 = sesionDe(bl, dia).find(x=>(x['EJERCICIO / ELEMENTO']||'') === orig) || {}, ps = partesBusqueda(orig);
+  const noms = [...new Set([orig].concat((alternativasDe(f0) || []).map(a=>a.id), ps.length > 1 ? ps : []))], act = slug(cambioDe(bl, dia, orig));
+  const l = [];
+  noms.filter(n=>slug(n) !== act).forEach(n=>{
+    const pre = idSerie(bl,dia,n,0).replace(/s1$/, ''), vale = k => LOG[k] && LOG[k].ok && !LOG[k].borrada, et = n !== orig ? n + ': ' : '';
+    const ss = Object.keys(LOG).filter(k=>k.indexOf(pre) === 0 && /^s\d+$/.test(k.slice(pre.length)) && vale(k)).sort((a,b)=>parseInt(a.slice(pre.length+1)) - parseInt(b.slice(pre.length+1)))
+      .map(k=>{ const v = LOG[k]; return (v.c ? v.c + ' ' + (v.u || 'kg') + (v.r ? ' × ' : '') : '') + (v.r || v.t || ''); });
+    if(ss.length) l.push(et + ss.join(' · '));
+    const rg = LOG[idReg(bl,dia,n)]; if(vale(idReg(bl,dia,n))){ const d = rg.d || {}; l.push(et + ([calCarrera(d), d.metros ? d.metros + ' m' : '', d.carga ? d.carga + ' kg' : ''].filter(Boolean).join(' · ') || '✓')); }
+  });
+  const nt = textoNota(idNota(bl,dia,orig)), vd = (VID[idVideo(bl,dia,orig)] || {}).estado === 'enviado';
+  return (l.length ? `<p class="sm" style="margin:4px 0 0">✓ ${tr('Antes de cambiar anotaste')}: ${esc(l.join(' · '))}</p>` : '') + (nt ? `<p class="sm">💬 ${esc(nt)}</p>` : '') + (vd ? `<p class="sm">✅ ${tr('Vídeo enviado')}</p>` : '');
+}
 function ejercicio(bl,dia,f,panel){   // v5.59: panel = el de «Serie hecha» de la interfaz nueva, va bajo la cabecera
   const ops = cardioOpciones(f), origNom = f['EJERCICIO / ELEMENTO'] || '';
   if(ops && !soloLectura()){
@@ -5675,7 +6091,7 @@ function ejercicio(bl,dia,f,panel){   // v5.59: panel = el de «Serie hecha» de
   return `<div class="ej">
     <div class="h"><div><div class="nm">${esc(edit ? ejOrig : (alts ? alts[elegida].txt : nombre))}</div>${edit && !soloLectura() ? `<input class="nomhueco" value="${esc(camb)}" placeholder="${tr('¿Cómo se llama? Escríbelo si lo sabes')}"
         onchange="nombraHuecoTxt('${esc(bl)}','${esc(dia)}','${esc(ejOrig)}',this.value)" aria-label="${tr('Nombre del ejercicio')} · ${esc(ejOrig)}">` : camb ? `<div class="cambiado">⇄ ${tr('En lugar de')} ${esc(ejOrig)}
-        <button onclick="deshazCambio('${esc(bl)}','${esc(dia)}','${esc(ejOrig)}')">${tr('Deshacer')}</button></div>` : ''}${filaAlt}${nMas && serBase ? `<div class="cambiado">${nMas > 0 ? '+' : '−'}${Math.abs(nMas)} ${tr(Math.abs(nMas) === 1 ? 'serie' : 'series')} ${tr('sobre el plan')} (${serBase})</div>` : ''}${dg}${ds?`<div class="ds">${esc(conLb(conVAM(ds),uni))}</div>`:''}
+        <button onclick="deshazCambio('${esc(bl)}','${esc(dia)}','${esc(ejOrig)}')">${tr('Deshacer')}</button></div>${edit ? '' : antesDelCambio(bl, dia, ejOrig)}` : ''}${filaAlt}${nMas && serBase ? `<div class="cambiado">${nMas > 0 ? '+' : '−'}${Math.abs(nMas)} ${tr(Math.abs(nMas) === 1 ? 'serie' : 'series')} ${tr('sobre el plan')} (${serBase})</div>` : ''}${dg}${ds?`<div class="ds">${esc(conLb(conVAM(ds),uni))}</div>`:''}
       ${extra?`<div class="ds">${esc(conLb(extra,uni))}</div>`:''}</div></div>${panel || ''}
     ${(function(){ const sg = (!campos.length && series>0 && !aguantePorTiempo(f)) ? sugerencia(bl,dia,f) : '';
         return sg || lineaUltima(campos.length ? ultimaVezReg(bl,dia,nombre) : (series>0 ? ultimaVez(bl,dia,nombre) : null), uni); })()}
@@ -5727,6 +6143,7 @@ function verVideo(id){ S.video = id; pinta(); }
 /* Marcar un ejercicio como no hecho. Va a la hoja como "omitida" con el
    nombre del ejercicio, asi Salvador ve exactamente cual se salto. */
 function salta(bl, dia, ej){
+  if(anotadoDe(bl,dia,ej)){ toast(tr('Ese ejercicio ya tiene series anotadas. Si no las hiciste, vacíalas con ✕.')); return; }
   LOG[idSalto(bl,dia,ej)] = {salto:true, ok:true, ts:new Date().toISOString()};
   LS.set('log', LOG); toast(tr("Anotado: este no lo has hecho.")); pinta();
 }
@@ -5857,7 +6274,7 @@ function bloqueFoto(bl, dia, nombre, f){
       : `<button class="abrir" onclick="document.getElementById('vf_${id}').click()">📸 ${
           hecha ? tr("Mandar otra foto") : tr("Hazle una foto a tu reloj al terminar y mándamela")}</button>`}
     ${hecha && v.estado !== 'enviando' ? `<p class="pista">✅ ${tr("Foto enviada")}${v.fecha?' · '+esc(v.fecha):''}</p>` : ''}
-    ${hecha ? '' : avisoFallo(v, true)}
+    ${hecha && !v.otra ? '' : avisoFallo(v, true)}
     ${serv.RESPUESTA ? `<div class="calent" style="margin:6px 0"><b>${tr("Lo que te dice Salva")}.</b> ${esc(serv.RESPUESTA)}</div>` : ''}`;
 }
 
@@ -5888,7 +6305,7 @@ function bloqueVideo(bl, dia, nombre, f){
              <button class="btn sm2 pri" onclick="document.getElementById('vf_${id}').click()">${tr("Grabar o elegir vídeo")}</button>
              <button class="btn sm2" onclick="avisoVideo('${id}')">${tr("Ahora no")}</button></div>` : ''}`}
     ${enviado && v.estado !== 'enviando' ? `<p class="pista">✅ ${tr("Vídeo enviado")}${v.fecha?' · '+esc(v.fecha):''}</p>` : ''}
-    ${enviado ? '' : avisoFallo(v, false)}
+    ${enviado && !v.otra ? '' : avisoFallo(v, false)}
     ${serv.RESPUESTA ? `<div class="calent" style="margin:6px 0"><b>${tr("Lo que te dice Salva")}.</b> ${esc(serv.RESPUESTA)}</div>` : ''}
   </div>`;
 }
@@ -5911,7 +6328,9 @@ async function subirVideo(id, bl, dia, input){
     if(dur && dur > 30){ falloVideo(id, 'largo'); toast(tr("Ese vídeo es muy largo. Recórtalo a 20 segundos o menos.")); return; }
   }
   const nombre = nombreDe(id.replace(/~(vid|foto)$/,'')) || (id.split('~')[3]||'').replace(/-/g,' ');
-  VID[id] = {estado:'enviando'}; LS.set('videos', VID); pinta();
+  const otra = (VID[id]||{}).estado === 'enviado' || (S.d.MIS_VIDEOS||[]).some(x=>String(x.ID) === id);   // ya habia una y manda otra
+  VID[id] = {estado:'enviando', fecha: hoyISO(), otra}; LS.set('videos', VID); pinta();
+  const ctrlV = new AbortController(), relojV = setTimeout(()=>ctrlV.abort(), 15*60000);   // una subida que no responde no se queda en «Enviando…»
   try{
     const datos = await new Promise((ok, fail)=>{
       const r = new FileReader();
@@ -5922,7 +6341,7 @@ async function subirVideo(id, bl, dia, input){
     const meta = diasDeBloque(bl).find(x=>norm(x['DÍA'])===norm(dia)) || {};
     const r = await fetch(API, {method:'POST', redirect:'follow',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({cliente:CID, token:KEY, video:{
+      signal: ctrlV.signal, body: JSON.stringify({cliente:CID, token:KEY, video:{
         id: id, fecha: hoyISO(), semana: (S.semana&&S.semana.SEMANA)||'', dia: dia,
         sesion: meta['SESIÓN']||'', ejercicio: nombre, nota: textoNota(idNota(bl,dia,nombre))||'',
         mime: f.type || (esFoto?'image/jpeg':'video/mp4'),
@@ -5931,7 +6350,7 @@ async function subirVideo(id, bl, dia, input){
     if(d.error) throw new Error(d.error);
     VID[id] = {estado:'enviado', fecha: hoyISO()};
   }catch(e){
-    VID[id] = {estado:'error', motivo:'red', fecha: hoyISO()};
+    VID[id] = {estado:'error', motivo:'red', fecha: hoyISO(), otra};
     toast(esFoto ? tr("No se ha podido enviar la foto. Inténtalo otra vez con cobertura.")
                  : tr("No se ha podido enviar el vídeo. Inténtalo otra vez con cobertura."));
   }
@@ -6183,16 +6602,18 @@ function pintaCronom(){
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && CRONOM) tickCronom(); });
 setTimeout(()=>{ if(CRONOM) tickCronom(); }, 600);
 
-function confirmar(id){
+/* se desmarca sólo lo que ELLA ve marcado (el envío solo confirma por detrás sin repintar) */
+const veHecha = x => { const e = document.getElementById(x); return !e || e.classList.contains('ok'); };
+function confirmar(id, soloMarcar){
   const r=document.getElementById('r_'+id);
   const v = LOG[id] || {};
-  if(v.ok){                                   // desmarcar
+  if(v.ok && !soloMarcar && veHecha('fila_'+id)){   // desmarcar
     LOG[id] = Object.assign({}, v, {ok:false});
   } else {
     if(!r.value.trim()){ toast(tr('Escribe al menos las repeticiones que hiciste.')); r.focus(); return; }
     anota(id);
     if(LOG[id].borrada){ delete LOG[id].borrada; delete LOG[id].ts0; delete LOG[id].ts; }   // v5.74: anulada en la hoja y hecha de verdad ahora: cuenta, con el dia de hoy
-    LOG[id].ok = true;
+    LOG[id].ok = true; delete LOG[id].solo;
     LOG[id].ts0 = LOG[id].ts0 || LOG[id].ts || new Date().toISOString();   // v5.73: el dia en que se hizo no cambia al corregir
     LOG[id].ts = new Date().toISOString();
   }
@@ -6271,7 +6692,7 @@ function anotaEscala(id, k, n){
 }
 function confirmarReg(id, cs){
   const v = LOG[id] || {};
-  if(v.ok){
+  if(v.ok && veHecha('reg_'+id)){
     LOG[id] = Object.assign({}, v, {ok:false});
   } else {
     anotaReg(id, cs);
@@ -6279,7 +6700,7 @@ function confirmarReg(id, cs){
     const d = LOG[id].d || {};
     if(!Object.keys(d).some(k=>d[k])){ toast(tr('Anota al menos un dato antes de confirmar.')); return; }
     if(LOG[id].borrada){ delete LOG[id].borrada; delete LOG[id].ts0; delete LOG[id].ts; }   // v5.74: anulada en la hoja y hecha de verdad ahora: cuenta, con el dia de hoy
-    LOG[id].ok = true;
+    LOG[id].ok = true; delete LOG[id].solo;
     LOG[id].ts0 = LOG[id].ts0 || LOG[id].ts || new Date().toISOString();   // v5.73: el dia en que se hizo no cambia al corregir
     LOG[id].ts = new Date().toISOString();
   }
@@ -6311,6 +6732,7 @@ function guardaObs(bl,dia,txt){
   LS.set('log', LOG);
 }
 function omitir(bl,dia){
+  if(hayAnotado(`${SEM()}~${slug(bl)}~${slug(dia)}~`)){ toast(tr('Esta sesión ya tiene cosas anotadas: no se marca como omitida.')); return; }
   LOG[idOmit(bl,dia)] = {ok:true, ts:new Date().toISOString()};
   LS.set('log', LOG); pinta();
   toast(tr('Marcada como omitida. Es distinto de no haberla anotado.'));
@@ -6418,8 +6840,13 @@ function quitaCierre(bl, dia, desdeMenu){
 }
 function abrirDe(sem, dia){
   const w = semanaPorNum(sem);
-  if(w && S.semana && w.SEMANA !== S.semana.SEMANA){ S.mirando = w; }
-  abrir(dia);
+  if(w && S.semana && w.SEMANA !== S.semana.SEMANA){
+    const bl = bloqueDe(S.semana), h = diaDeHoy(bl);
+    const kD = idxDia(dia), kH = (new Date().getDay() + 6) % 7;
+    if(sesionDe(bl, dia).length && estadoSesion(bl, dia) === 'sin' && (modoLibre(bl) || (h && norm(h['DÍA']) === norm(dia)) || (kD > -1 && kD <= kH))
+       && !dobleToque('vieja~' + sem + '~' + dia, tr('Ojo: esta es la de la SEMANA PASADA. La de esta semana está más abajo. Si quieres apuntar la vieja, toca otra vez.'))) return;
+    abrir(dia, w); return; }
+  abrir(dia, w ? null : undefined);
 }
 /* El aviso de Hoy: sesiones de dias pasados sin registrar, de esta semana y la anterior */
 const idxDia = d => { const n = norm(d); let i = DIAS.findIndex(x=>n.startsWith(norm(x))); if(i < 0) i = DIAS_EN.findIndex(x=>n.startsWith(norm(x)));
@@ -6461,7 +6888,7 @@ function avisoPendientes(){
     <p class="sm" style="margin-top:4px">${tr('Dime qué pasó con cada una. Si cambiaste el día, toca «Aún no».')}</p>
     ${ver.map(p=>{ const A = `'${esc(String(p.w.SEMANA))}','${esc(p.bl)}','${esc(p.dia)}'`;
       return `<div class="fila"><b>${esc(p.dia)}${p.w.SEMANA !== S.semana.SEMANA ? ' (' + tr('semana pasada') + ')' : ''}</b>${p.nom ? ' · ' + esc(p.nom) : ''}
-      <div class="bts"><button onclick="abrirDe('${esc(String(p.w.SEMANA))}','${esc(p.dia)}')">✎ ${tr('Apuntarla ahora')}</button>
+      <div class="bts"><button onclick="abrirDe('${esc(String(p.w.SEMANA))}','${esc(p.dia)}')">✎ ${tr(p.w.SEMANA !== S.semana.SEMANA ? 'Apuntar la que hice' : 'Apuntarla ahora')}</button>
         <button class="pri" onclick="abreCierre(${A}); marcaCierre('hecha')">✓ ${tr('La hice sin apuntar')}</button>
         <button onclick="abreCierre(${A}, 'motivo')">⊘ ${tr('No la hice')}</button>
         <button onclick="aplaza('${esc(p.clave)}')">${tr('Aún no')}</button></div></div>`; }).join('')}
@@ -6491,11 +6918,20 @@ async function enviar(opc){
   const ocupado = S.enviando && Date.now() - (S.enviandoDesde||0) < 45000;
   if(ocupado && (opc.auto || S.enviandoManual)){ if(opc.auto) S.otraVez = true; return; }   // un segundo toque con un envío manual en vuelo no hace nada (como en la v5.72)
   if(opc.auto && navigator.onLine === false) return;
-  confirmaLoEscrito();      // v5.6: lo escrito cuenta, aunque no lleve "Anotar"
+  const aMano = !opc.auto && !opc.diferido && S.vista === 'sesion' && !!S.d;
+  confirmaLoEscrito(!!opc.auto || aMano);      // v5.6: lo escrito cuenta, aunque no lleve "Anotar"
   let cerrados = opc.cerrados || 0, fiesta = opc.fiesta || null;
   if(!opc.auto && !opc.diferido && S.vista === 'sesion' && S.d){           // v5.42: cierra la sesion que se esta viendo
     const blS = bloqueDe(semanaVista()), diaS = S.dia || (diaDeHoy(blS)||{})['DÍA'];
+    const quedan = hayAnotado(`${SEM()}~${slug(blS)}~${slug(diaS)}~`) ? cierraSesion(blS, diaS, true) : 0;
+    const pf = S.pf && document.querySelector('.panelf:not(.hecho)') ? S.pf : null;      // la serie que el panel enseña y no se guardó
+    const pre = quedan > 1 ? tr('Guardado. Te quedan') + ' ' + quedan + ' ' + tr('ejercicios sin anotar. Si ya terminaste, toca otra vez.')
+      : pf ? tr('No guardaste la serie') + ' ' + (pf.k + 1) + ' ' + deN() + ' ' + pf.nom + '. ' + tr('Si no la hiciste, toca otra vez y termino.')
+      : quedan ? tr('Guardado. Te queda 1 ejercicio sin anotar. Si ya terminaste, toca otra vez.') : '';
+    if(pre && !dobleToque('cierra~' + SEM() + '~' + slug(diaS) + '~' + quedan + (pf ? pf.id : ''), pre, 20000)){ enviar({auto:true, mudo:true}); return; }
+    confirmaLoEscrito();
     cerrados = cierraSesion(blS, diaS);
+    { const z = LS.get('cerradas', {}); z[SEM() + '~' + slug(blS) + '~' + slug(diaS)] = 1; LS.set('cerradas', z); }
     try{ fiesta = datosFiesta(blS, diaS); }catch(e){ fiesta = null; }   // v5.73: lo que se celebra, antes de salir de la sesion
   }
   if(!opc.auto && !opc.diferido && S.vista === 'libre' && S.d){ try{ fiesta = datosFiestaLibre(); }catch(e){ fiesta = null; } }   // v5.73: la libre, en corto
@@ -6529,6 +6965,7 @@ async function enviar(opc){
                   km:'', tiempo:'', ritmo:'', rpe:'', piernas:'', valoracion:''};
     const libre = esLibreId(id);   // v5.71: la sesion libre lleva su nombre y la fecha del dia elegido
     if(libre){ base.sesion = BL_LIBRE; base.fecha = fechaLibre(p) || base.fecha; }
+    if(v.movida){ reg.push(Object.assign(base, {ejercicio: nombreDe(id) || p[3] || '', serie: /^s\d+$/.test(p[4]||'') ? p[4].slice(1) : '', estado: 'anulada'})); return; }
 
     if(id.endsWith('~omitida')){ reg.push(Object.assign(base,{estado:v.borrada?'':'omitida'})); return; }
     if(id.endsWith('~cierre')){            // v5.43 (D-218)
@@ -6605,14 +7042,16 @@ async function enviar(opc){
   // La semana que se está respondiendo es la que pide el aviso; si no hay
   // aviso pendiente, es la actual. Tiene que ser la misma en las tres partes:
   // el identificador, el dato que va a la hoja y la marca de "ya respondida".
-  const semResp = semChk();
-  const chk = (opc.auto || opc.sinChk) ? [] : Object.keys(CHK).filter(k=>CHK[k] && (String(CHK[k].v||'').trim() || CHK[k].n)).map(k=>({
+  const semResp = S.d ? semChk() : '0';
+  if(!opc.auto && !opc.sinChk && (opc.vista || S.vista) === 'seguimiento' && S.d && Object.keys(CHK).some(k=>chkVivo(CHK[k]))) LS.set('chk_listo', semResp);   // ella tocó «Enviar a Salva»
+  const chk = !LS.get('chk_listo', '') || LS.get('chk_listo', '') !== semResp ? [] : Object.keys(CHK).filter(k=>CHK[k] && (String(CHK[k].v||'').trim() || CHK[k].n)).map(k=>({
     id: idChk(semResp, k),
     fecha: hoy, semana: semResp, 'npregunta': k,
     categoria: CHK[k].cat||'',
     respuesta: (CHK[k].n ? CHK[k].n + '/5' + (String(CHK[k].v||'').trim() ? ' · ' : '') : '') + (CHK[k].v||'')
   }));
 
+  const chkFoto = {}; chk.forEach(x=>{ chkFoto[x.npregunta] = JSON.stringify(CHK[x.npregunta]); });
   // la fiesta de una sesión de hoy sale una sola vez, aunque su envío lo hicieran ya las estrellas
   const yaVista = !!(fiesta && fiesta.pre && LS.get('fiestas', {})[fiesta.pre] === hoy);
   const deHoy = !!(fiesta && fiesta.reciente && !yaVista);
@@ -6648,23 +7087,23 @@ async function enviar(opc){
     // se conserva todo, marcado como enviado: así se puede corregir después
     Object.keys(foto).forEach(id=>{
       const v = LOG[id]; if(!v || JSON.stringify(v) !== foto[id]) return;
-      if(v.borrada){ LOG[id] = {ok:false, sent:true, ts0: v.ts0 || v.ts}; return; }   // v5.73: lápida con su día, por si se vuelve a escribir
-      v.sent = true; delete v.corregido;
+      if(v.borrada){ LOG[id] = {ok:false, sent:true, ts0: v.ts0 || v.ts, te: Date.now()}; return; }   // v5.73: lápida con su día, por si se vuelve a escribir
+      v.sent = true; delete v.corregido; v.te = Date.now();
     });
     LS.set('log', LOG);
 
     if(chk.length){
       // v5.14: con el seguimiento respondido, el resumen de esa semana
-      if(Object.keys(CHK).some(k=>/^p/.test(k))) S.resumen = resumenSemana(String(semResp).split('+')[0]);
+      if(chk.some(x=>/^p/.test(x.npregunta))) S.resumen = resumenSemana(String(semResp).split('+')[0]);
       // la semana cuenta como respondida si va alguna pregunta, no solo las estrellas o las fotos
-      if(Object.keys(CHK).some(k=>/^p/.test(k)) && !ENVIADO.includes(String(semResp))){
+      if(chk.some(x=>/^p/.test(x.npregunta)) && !ENVIADO.includes(String(semResp))){
         ENVIADO.push(String(semResp)); LS.set('semanas_enviadas', ENVIADO);
       }
-      CHK = {}; LS.set('checkin', CHK);   // el formulario queda limpio para la semana siguiente
+      Object.keys(CHK).forEach(k=>{ if(JSON.stringify(CHK[k]) === chkFoto[k] || !chkVivo(CHK[k])) delete CHK[k]; }); LS.set('checkin', CHK); LS.set('chk_listo', '');   // el formulario queda limpio para la semana siguiente
     }
     S.enviando=false; S.enviandoManual = false;
     if(opc.auto){
-      if(!opc.salir && document.visibilityState !== 'hidden') toast(tr('Enviado. Salva ya lo tiene.'));
+      if(!opc.salir && !opc.mudo && document.visibilityState !== 'hidden') toast(tr('Enviado. Salva ya lo tiene.'));
     } else {
       const c = d.corregidas||0;
       if(fiesta && fiesta.hay && (nuevasSes > 0 || deHoy)){ aHoyYFiesta(); }
@@ -6684,14 +7123,15 @@ async function enviar(opc){
 }
 /* Al salir de la app (otra app, pantalla bloqueada, cerrar): si hay algo sin enviar, sale solo. */
 function enviarAlSalir(){
-  if(!S.d || !CID || !KEY || !pendientes()) return;
+  if((!S.d && !S.pausada) || !CID || !KEY || !(pendientes() || chkListo())) return;
   enviar({auto:true, salir:true});
 }
 /* v5.73 (revisión): lo que no salió por falta de red sale solo al volver la conexión, al volver a la app o
    al abrirla (cargar()). Con la app cerrada no puede salir nada: así lo dice el aviso. */
-function reintentaPendientes(){ if(!S.d || !CID || !KEY || !pendientes() || navigator.onLine === false) return; enviar({auto:true}); }
+const chkListo = () => !!S.d && !!LS.get('chk_listo', '') && LS.get('chk_listo', '') === semChk() && Object.keys(CHK).some(k=>chkVivo(CHK[k]));   // seguimiento enviado sin cobertura
+function reintentaPendientes(){ if((!S.d && !S.pausada) || !CID || !KEY || !(pendientes() || chkListo()) || navigator.onLine === false) return; enviar({auto:true}); }
 window.addEventListener('online', ()=>setTimeout(reintentaPendientes, 1500));
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') enviarAlSalir(); else reintentaPendientes(); });
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') enviarAlSalir(); else { releeLOG(); reintentaPendientes(); } });
 window.addEventListener('pagehide', enviarAlSalir);
 
 
@@ -7468,6 +7908,7 @@ async function comRefresca(silencio){
     else { st.error = (e && e.message) || 'error'; st.sinRed = comSinRed(e); }
   }
   st.cargando = false;
+  if(S.vista === 'hoy' && presentaCom()) pintaSuave();   // v5.75: el aviso de que hay Comunidad, la primera vez
   if(S.vista === 'comunidad'){
     const a = document.activeElement;   // no se le borra lo que está escribiendo
     if(!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox')) pinta();
@@ -7971,7 +8412,34 @@ function vComunidad(){
   if(C.excluida || C.noDisponible) return `<div class="card"><div class="lbl">${tr('Comunidad')}</div>
     <p class="mut" style="margin-top:8px">${tr('La comunidad no está disponible.')}</p></div>`;
   const aviso = st.sinRed ? `<p class="sm com-aviso">${tr('Sin conexión: ves lo último que se guardó en tu teléfono.')}</p>` : '';
-  return aviso + (C.yo ? vComMuro(C) : vComUnirse());
+  return aviso + comInfo(!C.yo) + (C.yo ? vComMuro(C) : vComUnirse());
+}
+/* v5.75 (Salva, 30 nov): «que tengan las instrucciones y toda la información detallada sobre qué es y en qué
+   consiste». Abierta para quien aún no se unió; cerrada (un toque) para quien ya está. Cada línea sale de lo que
+   de verdad hace la comunidad (comBorrador, comunidad.gs): si cambia una cosa, se cambia aquí. */
+const COM_INFO = [
+  ['Qué es', ['Un muro dentro de la app, sólo para quienes entrenan con Salva y se unen. Cada quien comparte los entrenamientos que quiere y el resto reacciona con 💪 🔥 👏.',
+    'No hay comentarios ni mensajes entre ustedes. Es para animarse: ver que el resto también entrena ayuda a no fallar.']],
+  ['Cómo te unes', ['Más abajo, en «Te verán como», deja tu nombre o el que prefieras y, si quieres, una foto. Toca «Unirme».',
+    'Es opcional y no cambia nada de tu plan.']],
+  ['Cómo compartes', ['Termina tu sesión y toca «Guardar y enviar».',
+    'En la celebración, toca «Compartir» o «Con foto», elige qué ejercicios se ven y publica.',
+    '¿Se te pasó? En Hoy, en la sesión que ya hiciste, toca ⋯ y compártela después.',
+    'Si marcas «Compartir siempre mis sesiones», se publican solas al enviarlas. Lo quitas cuando quieras.']],
+  ['Qué se ve', ['El título del entrenamiento, los ejercicios con sus series, peso y RIR, tu racha de semanas, la fecha, tu nombre y la foto que pongas.',
+    'En una carrera, la distancia, el tiempo y el ritmo. En una sesión libre, la actividad y los minutos.']],
+  ['Qué no se ve nunca', ['Tus notas, lo que le escribes a Salva, tu seguimiento, tu peso corporal, tus medidas, tus molestias y tus fotos de progreso.']],
+  ['Las fotos', ['Sube sólo fotos que no te importe que vean otras personas. Si sale alguien más, pídele permiso antes.']],
+  ['Salva', ['Puede fijar arriba un mensaje o un reto, y ocultar algo que no encaje.']],
+  ['Borrar y salir', ['En «Lo mío» borras lo que compartiste, con su foto. Desaparece para todo el mundo.',
+    'En «Editar perfil» puedes salir y, si quieres, borrar todo lo tuyo.',
+    'El muro enseña los últimos 30 días. A los 90 se borra solo.']]
+];
+function comInfo(fuera){
+  const ab = S.com.info == null ? fuera : S.com.info;
+  return `<div class="card com-info"><button type="button" class="com-ib" aria-expanded="${!!ab}" onclick="S.com.info = ${ab ? 'false' : 'true'}; pinta()">
+      <span><b>${tr('Qué es la Comunidad y cómo funciona')}</b></span><span aria-hidden="true">${ab ? '▴' : '▾'}</span></button>
+    ${ab ? COM_INFO.map(([h, ps])=>`<h3>${tr(h)}</h3>${h === 'Cómo compartes' ? `<ol>${ps.map(x=>`<li>${tr(x)}</li>`).join('')}</ol>` : ps.map(x=>`<p class="mut">${tr(x)}</p>`).join('')}`).join('') : ''}</div>`;
 }
 /* «Nombre I.» (contrato): la inicial del primer apellido, sin contar «de», «la»… («María de la Fuente» →
    «María F.»). La misma lista que el puente (comAliasPorDefecto). */
@@ -8320,7 +8788,7 @@ function preguntasSeg(sem){
 }
 const nPregSeg = () => preguntasSeg(faltaCheckin() || S.semana).length;
 function vSeg(){
-  const ant = faltaCheckin();
+  const sb0 = semBorrador(), ant = sb0 ? semanaPorNum(sb0.split('+')[0]) : faltaCheckin();
   const sem = ant || S.semana;
   const foco = sem ? (sem['NOTA DE LA SEMANA']||'') : '';
   return `
@@ -8487,7 +8955,7 @@ function vFotos(){
           ? `<p class="pista">⏳ ${tr("Enviando la foto…")}</p>`
           : `<div><button class="btn sm2${hecha?'':' pri'}" style="margin-top:6px" onclick="document.getElementById('vf_${id}').click()">📸 ${
               tr(hecha ? "Cambiar esta foto" : "Hacer o elegir la foto")}</button>
-             ${hecha ? `<span class="sm"> ✅ ${tr("Foto enviada")}</span>` : ''}</div>`}</div>`;
+             ${hecha ? `<span class="sm"> ✅ ${tr("Foto enviada")}</span>` : ''}${hecha && !v.otra ? '' : avisoFallo(v, true)}</div>`}</div>`;
     }).join('')}
     ${c.completo ? '' : `<button class="btn sm2" style="margin-top:6px" onclick="fotosNo(true)">${tr("Prefiero no mandar fotos")}</button>`}</div>`;
 }
@@ -8522,12 +8990,14 @@ async function subirFotoProgreso(id, pose, input){
   input.value = '';
   if(!f) return;
   if(f.size > 25 * 1024 * 1024){ toast(tr("Esa foto pesa demasiado.")); return; }
-  VID[id] = {estado:'enviando'}; LS.set('videos', VID); pinta();
+  const otra = (VID[id]||{}).estado === 'enviado' || (S.d.MIS_VIDEOS||[]).some(x=>String(x.ID) === id);   // ya habia una y manda otra
+  VID[id] = {estado:'enviando', fecha: hoyISO(), otra}; LS.set('videos', VID); pinta();
+  const ctrlV = new AbortController(), relojV = setTimeout(()=>ctrlV.abort(), 15*60000);   // una subida que no responde no se queda en «Enviando…»
   try{
     const datos = await reducirFoto(f);
     const r = await fetch(API, {method:'POST', redirect:'follow',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({cliente:CID, token:KEY, video:{
+      signal: ctrlV.signal, body: JSON.stringify({cliente:CID, token:KEY, video:{
         id: id, tipo: 'progreso', fecha: hoyISO(), semana: String((S.semana&&S.semana.SEMANA)||''), dia: '',
         sesion: 'Fotos de progreso', ejercicio: 'FOTO DE PROGRESO · ' + pose, nota: '',
         mime: 'image/jpeg', nombre: 'progreso-' + pose + '.jpg', datos: datos}})});
@@ -8535,12 +9005,13 @@ async function subirFotoProgreso(id, pose, input){
     if(d.error) throw new Error(d.error);
     VID[id] = {estado:'enviado', fecha: hoyISO()};
   }catch(e){
-    VID[id] = {estado:'error'};
+    VID[id] = {estado:'error', motivo:'red', fecha: hoyISO(), otra};
     toast(tr("No se ha podido enviar la foto. Inténtalo otra vez con cobertura."));
   }
   LS.set('videos', VID); pinta();
 }
-function respQ(clave,cat,v){ CHK[clave]=Object.assign({},CHK[clave],{v:v,cat:cat}); LS.set('checkin',CHK); }
+function respQ(clave,cat,v){ LS.set('chk_listo', ''); const a = CHK[clave];   // vaciada y vuelta a escribir es de ahora, no de la semana en que se vació
+  CHK[clave] = Object.assign({}, a, {sem: chkVivo(a) && a.sem || semChk(), v:v, cat:cat}); if(!chkVivo(CHK[clave])) delete CHK[clave]; LS.set('checkin',CHK); }
 /* v3.14: las preguntas que piden un numero del 1 al 5 se contestan con un
    boton. Escribir "4" en un cuadro de texto era lento y luego no se podia
    comparar una semana con otra. El cuadro de texto se queda igual, para
@@ -8559,8 +9030,8 @@ function valoraSeg(n){
   for(let i=1;i<=5;i++){ const b=document.getElementById('estseg_'+i); if(b) b.classList.toggle('on', i<=nuevo); }
 }
 function notaQ(clave,cat,n){
-  const a = CHK[clave] || {};
-  CHK[clave] = Object.assign({}, a, {cat:cat, n: a.n===n ? 0 : n, v: a.v||''});
+  LS.set('chk_listo', ''); const a = CHK[clave] || {};
+  CHK[clave] = Object.assign({}, a, {sem: chkVivo(a) && a.sem || semChk(), cat:cat, n: a.n===n ? 0 : n, v: a.v||''}); if(!chkVivo(CHK[clave])) delete CHK[clave];
   LS.set('checkin',CHK); pinta();
 }
 
