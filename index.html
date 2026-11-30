@@ -480,6 +480,7 @@ nav .g svg{width:22px;height:22px;display:block}
 .toast{position:fixed;left:14px;right:14px;bottom:78px;background:var(--txt);color:var(--papel);
   padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:40;text-align:center;
   box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.pausa{margin-top:18px;padding:22px 18px}.pausa h2{font-size:24px;line-height:1.2;margin:8px 0 12px}.pausa p{margin:0 0 12px;line-height:1.5}
 .err{background:var(--rojo-s);border:1px solid var(--rojo-l);color:var(--rojo);border-radius:var(--r);padding:14px}
 .guia{border-left:3px solid var(--verde-s);padding-left:13px;margin-bottom:12px}
 .guia .p{font-weight:600;font-size:14px}
@@ -675,6 +676,79 @@ nav .g{position:relative}
 :root[data-estilo="deportivo"] .chat-barra button{color:#06140c}
 body.escribiendo nav{display:none}
 body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
+/* v5.73: Comunidad del Método (contrato del 23 nov): muro, perfil, compartir en la celebración y su hoja */
+.com-av{position:relative;width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  font-style:normal;font-weight:700;font-size:17px;color:#14110a}
+.com-av.g{width:52px;height:52px;flex-basis:52px;font-size:21px}
+.com-av i{font-style:normal}
+.com-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.com-t{background:var(--sup);border:1px solid var(--linea);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.com-cab{display:flex;align-items:center;gap:12px;padding:14px 14px 10px}
+.com-cab .com-q{flex:1;min-width:0}
+.com-cab .com-q b{display:block;font-size:15.5px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.com-cab .com-q .tu-et{font-weight:500;color:var(--txt3)}
+.com-cab .com-q .sm{display:block;margin-top:2px}
+.com-racha{flex:0 0 auto;font-size:11.5px;font-weight:700;border:1px solid var(--verde-s);color:var(--verde);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.com-ft{position:relative;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:var(--sup2)}
+.com-foto{display:block;width:100%;max-height:460px;object-fit:cover}
+.com-ft-q{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;padding:7px 12px;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.com-ft-v{display:flex;width:100%;min-height:120px;align-items:center;justify-content:center;gap:6px;border:0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  background:var(--sup2);color:var(--txt3);font:inherit;font-size:14.5px;cursor:pointer}
+.com-cuerpo{padding:2px 14px}
+.com-ej{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:3px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--linea)}
+.com-cuerpo>:first-child{border-top:0}
+.com-ej .n{flex:1 1 130px;min-width:0;font-size:14.5px;color:var(--tinta);overflow-wrap:anywhere}
+.com-ej .n small{display:block;font-size:12.5px;color:var(--txt3);margin-top:2px}
+.com-ej .v{flex:0 1 auto;margin-left:auto;max-width:100%;text-align:right;font-family:var(--m);font-size:13px;font-weight:600;color:var(--tinta)}   /* si no cabe al lado, baja entera */
+.com-run{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid var(--linea)}
+.com-run div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.com-run b{font-family:var(--m);font-size:15px;color:var(--tinta);overflow-wrap:anywhere}
+.com-lib{padding:10px 0;border-top:1px solid var(--linea);font-size:14.5px;color:var(--tinta)}
+.com-mas{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--linea);background:none;padding:10px 0;color:var(--verde);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.com-reac{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid var(--linea)}
+.com-r{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--linea2);
+  background:none;color:var(--txt2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.com-r.on{border-color:var(--verde);background:var(--verde-b);color:var(--tinta)}
+.com-r:disabled{cursor:default;opacity:.85}
+.com-reac .tu{margin-left:auto;font-size:12.5px;color:var(--txt3)}
+.com-pie{display:flex;justify-content:flex-end;padding:0 12px 12px}
+.btn.peligro{border-color:var(--rojo-l);color:var(--rojo)}
+.com-yo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer}
+.com-yo .com-q{flex:1;min-width:0;display:flex;flex-direction:column}
+.com-yo .com-q b{font-size:16px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.com-yo-ed{display:flex;align-items:flex-end;gap:12px;margin-top:14px}
+.card>.com-yo-ed:first-child{margin-top:0}
+.com-fij{border-color:var(--verde-s)}
+.com-dato{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--verde-b);border:1px solid var(--verde-s);font-size:14px;color:var(--tinta);line-height:1.4}
+.com-seg{display:flex;gap:4px;background:var(--sup2);border:1px solid var(--linea);border-radius:12px;padding:4px;margin-bottom:12px}
+.com-seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--txt2);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.com-seg button[aria-pressed="true"]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.com-chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer;font-size:15px;color:var(--tinta);text-align:left}
+.com-chk input{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--verde)}
+.com-chk small{display:block;font-size:12.5px;color:var(--txt3);margin-top:2px}
+.com-checks .com-chk{border-top:1px solid var(--linea)}
+.com-msg{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--ambar-s);border:1px solid var(--ambar-l);color:var(--tinta);font-size:13.5px}
+.com-aviso{margin:0 2px 10px}
+.com-salir{margin-top:16px;padding-top:12px;border-top:1px solid var(--linea)}
+.lnk{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--verde);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.com-salir .lnk{color:var(--rojo)}
+.fiesta .com-c{display:block;width:100%;text-align:left;border:1px solid var(--verde-s);border-radius:16px;padding:14px;margin:0 0 12px;background:var(--sup);color:var(--txt);font:inherit}
+.fiesta .com-c .com-cc{display:flex;gap:12px;align-items:flex-start}
+.fiesta .com-c .ico{font-size:26px;line-height:1;flex:0 0 auto}
+.fiesta .com-c b{color:var(--tinta);font-size:16px}
+.fiesta .com-c .sm{margin-top:3px}
+.fiesta .com-c .bts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fiesta .com-c .bts .btn{min-height:48px;padding:10px 8px}
+.fiesta .com-c .com-chk{padding:10px 0 0}
+.fiesta .com-unete{display:flex;gap:12px;align-items:center;cursor:pointer}
+.fiesta .com-unete .sm{display:block}
+.fiesta .com-c.hecha{text-align:center;color:var(--verde);font-weight:600;padding:12px 14px}
+.fiesta .com-c.hecha .lnk{font-size:inherit}
+.com-hoja-f{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.com-hoja{background:var(--papel);color:var(--txt);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:20px 20px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+.com-hoja .asa{width:44px;height:5px;border-radius:99px;background:var(--linea2);margin:0 auto 14px}
+.com-hoja .com-t{margin-bottom:6px}
 .cmp{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:6px}
 .cmp figure{flex:0 0 calc(50% - 5px);margin:0;scroll-snap-align:start}
 .cmp img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:var(--sup2)}
@@ -775,6 +849,8 @@ body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
 .rirayuda .escala button{min-height:44px}
 .rirayuda p{font-size:12px;color:var(--txt3);margin-top:4px;line-height:1.4}
 .rirmal{font-size:12px;color:var(--ambar);background:var(--ambar-s);border-radius:8px;padding:6px 10px;margin:0 0 4px}
+.doc p{margin:10px 0;line-height:1.55;font-size:15.5px;overflow-wrap:anywhere}
+@media print{body{background:#fff!important}.top,nav,.vuelta,.nopr,.chat-barra{display:none!important}main{padding:0;max-width:none}.doc{border:0;box-shadow:none;background:#fff;color:#000}.doc h2,.doc p{color:#000}}
 </style>
 </head>
 <body>
@@ -791,7 +867,7 @@ body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
 
 const API = 'https://script.google.com/macros/s/AKfycbyfsTcjZeECd0Pj3ClrJUqGulma3RBEMcOksb_CAqGIOlGUhNoNfCKDzY35hU73ItDX/exec';
 
-const VERSION = 'v5.73.1';   // v5.73.1 la fuerza se anota serie por serie aunque la hoja pida «series,reps» (Smi); «Push-ups · paired with the plank» son flexiones, no una plancha (Ben), y una dosis en repeticiones manda sobre el nombre; con «máximo» las reps empiezan vacías (Salva, 25 nov); lo anotado antes con un solo peso sale como «La última vez» y precarga el kg (Stephanie, 26 nov); en la vista de uno en uno salen también las filas sin series (avisos, «Hoy hay test», cabeceras de circuito), encima del ejercicio que va detrás (Isidora, 26 nov); en cola, el seguimiento no se ofrece antes de que empiece la primera semana (Lucila, 27 nov); en iPhone, las pestañas de abajo y el descanso ya no se quedan a media pantalla al guardar una serie con el teclado abierto (Isidora, 27 nov); en cola, una semana 00 que no es opcional se enseña sola, con el día en que empieza el plan, y sin la cola ni el seguimiento (Lucila, 27 nov) · v5.73 celebración al «Guardar y enviar»: confeti que explota y cae, la frase del día por perfil, 100 en español y 100 en inglés (revisadas por Salva el 24 nov, sin cambios), récords de la sesión «antes → hoy», series, kilos, semana y racha (Salva, 23 nov); «Tu calendario» con suiche Semanal | Mensual, desde la tira de Hoy y desde Progreso, con racha y días del mes; las fechas que llegan de la hoja ya no se corren un día en América y corregir una serie vieja no la cambia de día; «Fácil de leer» con el celular en modo oscuro ya no deja los títulos en blanco sobre blanco; Mensajes pasa a la barra de abajo en lugar de Registro y, con una sesión empezada, botón «Volver a tu sesión»; desde el calendario «Editar» y «Ponerme al día» (Salva, 24 nov) · v5.72 el ritmo o esfuerzo que ya va dentro de MAIN SET no se repite al lado (Sergio, 16 nov); «cola_desde» en la ficha: la cola empieza en esa semana y lo de antes es historia (Smi, 19 nov); los mensajes que no salieron por falta de cobertura se reenvían al cargar (21 nov); si el primer extra es una fila info, su título y su texto hacen de cabecera de «Si te sobran minutos» (Sebastian, 23 nov); un vídeo o una foto que no se envía deja aviso fijo con el motivo y el tope baja a 35 MB (Mariana, 23 nov); Mensajes como un chat: barra fija abajo para escribir, crece con el texto, sube con el teclado y se abre por lo último (Salva, 23 nov) · v5.71 «Sesión libre» siempre a mano junto a las del plan: running, fuerza con sus series, pádel, tenis y lo que sea, fuera del plan (Salva, 18 nov); «− serie / + serie» y el aviso de mancuernas ya no van pegados al borde de la tarjeta; presentación de dos pantallas al abrir (Salva, 18 nov); lo que Salva anula en la hoja no revive al tocarlo, la libre no manda el seguimiento a medias y quitar un añadido vacía su nota · v5.70 no propone subir si la última vez dejó 2 o más repeticiones menos en la recámara de las que pide hoy (Alexia, 17 nov) · v5.69 el descanso arranca solo al marcar la serie (Salva, 17 nov) y el mapa del cuerpo cuenta «Circuito de abdomen» como core (D-245, 17 nov) · v5.68 pesos de la rutina anterior como «La última vez», sin contar como entreno (Isidora, 17 nov) · v5.67 responder a un mensaje de Salva y al mensaje de la semana, con su cita; en Hoy el mensaje entero (15 nov); la FRASE del día también en «Te quedan» (perfil flexible, Sergio) · v5.66 subida de carga en % según el rango, con peso de ejemplo (14 nov) · v5.65 «+ Añadir ejercicio» al final de la sesión: lo añade y registra sus series; al borrar series el panel vuelve a la que queda libre (14 nov) · v5.64 «Guardar serie N» con aviso verde de guardado, series hechas a la vista, doble toque no duplica y el peso se escribe a mano (14 nov) · hueco renombrado («Movilidad 2») deja grabar vídeo y escribir el nombre no se come el toque (Mariana, 13 nov) · v5.63 en cola: «Ya hechas» en Hoy y todas las semanas se abren en Mi plan (9 nov) · v5.62 en cola, una sesión a medias no sale de la lista (Mariana, 9 nov) · v5.61 v5.61 «vas N semanas por detrás» y mover el plan (fijo y flexible), clientas nuevas con la interfaz nueva, el año de cada semana (dic -> ene) (9 nov) · v5.60 planchas sin panel kg/reps, fechas en hora local, tira y textos en inglés (6 nov) · v5.59 «Cambiar ejercicio» arriba, junto al nombre (6 nov) · D-244 huecos: series, reps y intensidad 1-10 en blanco (v5.57-58) · D-243 previas de la semana 00 en cola · v5.55 tira para todos (6 nov)
+const VERSION = 'v5.74';   // v5.74 la PREGUNTA DE LA SEMANA se ve en todas las apps, una por línea (Salva, 30 nov, D-324); una sesión con series anuladas en la hoja ya no sale como hecha (Lucila); los seguimientos de después de la última semana ya no se pisan (Juan Pablo, Smi); pantalla de «Terminaste tu plan» y de pausa por salud; enlaces y documentos (cartas) en Mensajes; estaciones escritas en líneas; un mensaje repetido sale una vez; «series,reps,…» en REGISTRO se anota serie por serie (Smi, 24 nov); la Comunidad del Método: 5.ª pestaña, unirse con alias y foto, muro de 30 días con reacciones, compartir desde la celebración (a mano o «Compartir siempre») y desde «Ya hechas» (Salva, 23 nov, D-284); clientas en pausa: pantalla «Tu plan está en pausa» con el mensaje de Salva y sin el plan guardado (D-286); en la vista de uno en uno salen también las filas sin series (avisos, «Hoy hay test», cabeceras de circuito), encima del ejercicio que va detrás (Isidora, 26 nov); en cola, el seguimiento no se ofrece antes de que empiece la primera semana (Lucila, 27 nov); en iPhone, las pestañas de abajo y el descanso ya no se quedan a media pantalla al guardar una serie con el teclado abierto (Isidora, 27 nov); en cola, una semana 00 que no es opcional se enseña sola, con el día en que empieza el plan, y sin la cola ni el seguimiento (Lucila, 27 nov) · v5.73 celebración al «Guardar y enviar»: confeti que explota y cae, la frase del día por perfil, 100 en español y 100 en inglés (revisadas por Salva el 24 nov, sin cambios), récords de la sesión «antes → hoy», series, kilos, semana y racha (Salva, 23 nov); «Tu calendario» con suiche Semanal | Mensual, desde la tira de Hoy y desde Progreso, con racha y días del mes; las fechas que llegan de la hoja ya no se corren un día en América y corregir una serie vieja no la cambia de día; «Fácil de leer» con el celular en modo oscuro ya no deja los títulos en blanco sobre blanco; Mensajes pasa a la barra de abajo en lugar de Registro y, con una sesión empezada, botón «Volver a tu sesión»; desde el calendario «Editar» y «Ponerme al día» (Salva, 24 nov) · v5.72 el ritmo o esfuerzo que ya va dentro de MAIN SET no se repite al lado (Sergio, 16 nov); «cola_desde» en la ficha: la cola empieza en esa semana y lo de antes es historia (Smi, 19 nov); los mensajes que no salieron por falta de cobertura se reenvían al cargar (21 nov); si el primer extra es una fila info, su título y su texto hacen de cabecera de «Si te sobran minutos» (Sebastian, 23 nov); un vídeo o una foto que no se envía deja aviso fijo con el motivo y el tope baja a 35 MB (Mariana, 23 nov); Mensajes como un chat: barra fija abajo para escribir, crece con el texto, sube con el teclado y se abre por lo último (Salva, 23 nov) · v5.71 «Sesión libre» siempre a mano junto a las del plan: running, fuerza con sus series, pádel, tenis y lo que sea, fuera del plan (Salva, 18 nov); «− serie / + serie» y el aviso de mancuernas ya no van pegados al borde de la tarjeta; presentación de dos pantallas al abrir (Salva, 18 nov); lo que Salva anula en la hoja no revive al tocarlo, la libre no manda el seguimiento a medias y quitar un añadido vacía su nota · v5.70 no propone subir si la última vez dejó 2 o más repeticiones menos en la recámara de las que pide hoy (Alexia, 17 nov) · v5.69 el descanso arranca solo al marcar la serie (Salva, 17 nov) y el mapa del cuerpo cuenta «Circuito de abdomen» como core (D-245, 17 nov) · v5.68 pesos de la rutina anterior como «La última vez», sin contar como entreno (Isidora, 17 nov) · v5.67 responder a un mensaje de Salva y al mensaje de la semana, con su cita; en Hoy el mensaje entero (15 nov); la FRASE del día también en «Te quedan» (perfil flexible, Sergio) · v5.66 subida de carga en % según el rango, con peso de ejemplo (14 nov) · v5.65 «+ Añadir ejercicio» al final de la sesión: lo añade y registra sus series; al borrar series el panel vuelve a la que queda libre (14 nov) · v5.64 «Guardar serie N» con aviso verde de guardado, series hechas a la vista, doble toque no duplica y el peso se escribe a mano (14 nov) · hueco renombrado («Movilidad 2») deja grabar vídeo y escribir el nombre no se come el toque (Mariana, 13 nov) · v5.63 en cola: «Ya hechas» en Hoy y todas las semanas se abren en Mi plan (9 nov) · v5.62 en cola, una sesión a medias no sale de la lista (Mariana, 9 nov) · v5.61 v5.61 «vas N semanas por detrás» y mover el plan (fijo y flexible), clientas nuevas con la interfaz nueva, el año de cada semana (dic -> ene) (9 nov) · v5.60 planchas sin panel kg/reps, fechas en hora local, tira y textos en inglés (6 nov) · v5.59 «Cambiar ejercicio» arriba, junto al nombre (6 nov) · D-244 huecos: series, reps y intensidad 1-10 en blanco (v5.57-58) · D-243 previas de la semana 00 en cola · v5.55 tira para todos (6 nov)
 /* v5.39 (22 oct, D-213): a una mano, unilateral o "con mancuerna" (una sola) no se anota la suma: una mancuerna, y el salto es de 1 kg. */
 const UNA_MANO = /una mano|un brazo|unilateral|\/ ?lado|por lado|single arm|one arm/;
 const UNA_MANC = x => UNA_MANO.test(x) || (/\bmancuerna\b/.test(x) && !/mancuernas/.test(x));   // "con mancuerna": una sola
@@ -1006,6 +1082,18 @@ const EN = {
   "El plan está tardando más de lo normal.": "Your plan is taking longer than usual.",
   "No encuentro a este cliente. Revisa la dirección.": "I can't find this client. Check the link.",
   "Reintentar": "Try again",
+  "Método SALVA": "Método SALVA",
+  "Tu plan está en pausa": "Your plan is on pause",
+  "Terminaste tu plan": "You finished your plan", "gracias por todo el trabajo de estos meses. Lo que construiste no se pierde, y conmigo puedes seguir construyendo encima.": "thank you for all the work these months. What you built stays with you, and together we can keep building on it.",
+  "¿Seguimos? Escríbeme y preparamos tu próximo plan.": "Shall we keep going? Write to me and we'll prepare your next plan.",
+  "lo primero es tu salud. Tu plan te espera entero: cuando vuelvas, empezamos desde la semana 1 y con calma.": "your health comes first. Your whole plan is waiting: when you are back, we start from week 1, with no rush.",
+  "Cuando tengas el visto bueno de tu médico, escríbele a Salva.": "When your doctor gives you the OK, write to Salva.",
+  "Abrir el documento": "Open the document", "Guardar en PDF": "Save as PDF", "Copiado.": "Copied.", "No se ha podido copiar.": "Couldn't copy it.",
+  "te extrañamos.": "we miss you.",
+  "Te extrañamos.": "We miss you.",
+  "Esperamos con ansias volver a verte y seguir acompañándote en este camino. Recuerda por qué empezaste y lo que te hizo tomar la decisión.": "We can't wait to see you again and keep walking this path with you. Remember why you started and what made you decide to do it.",
+  "Para reactivar tu plan, escríbele a Salva.": "To reactivate your plan, message Salva.",
+  "Ya hablé con Salva: volver a cargar": "I've spoken to Salva: reload",
   "Mostrando tu plan guardado · actualizando…": "Showing your saved plan · updating…",
   "Esta semana": "This week",
   "Tu semana": "Your week",
@@ -1518,7 +1606,73 @@ const EN = {
   "Intensidad del 1 al 10": "Intensity from 1 to 10",
   "1 = no me cuesta, es un recordatorio · 10 = un reto, no podría más": "1 = easy, just a reminder · 10 = a real challenge, couldn't do more",
   "¿Cómo se llama? Escríbelo si lo sabes": "What's it called? Write it if you know",
-  "Nombre del ejercicio": "Exercise name"
+  "Nombre del ejercicio": "Exercise name",
+  /* v5.73: Comunidad del Método */
+  "Comunidad": "Community", "Comunidad del Método": "Method Community", "Muro": "Wall", "Lo mío": "Mine",
+  "Cargando la comunidad…": "Loading the community…", "No se ha podido cargar la comunidad.": "The community could not be loaded.",
+  "Sin conexión.": "No connection.", "Vuelve a intentarlo en un rato.": "Try again in a while.",
+  "La comunidad no está disponible.": "The community is not available.",
+  "Sin conexión: ves lo último que se guardó en tu teléfono.": "No connection: you're seeing the last copy saved on your phone.",
+  "Sin conexión. Inténtalo de nuevo cuando tengas internet.": "No connection. Try again when you have internet.",
+  "No se ha podido hacer. Inténtalo de nuevo en un rato.": "That didn't work. Try again in a while.",
+  "Comparte lo que entrenas": "Share your training",
+  "Un muro con los entrenamientos de quienes se unen al Método SALVA. Reacciona con 💪 🔥 👏 y comparte tus sesiones al terminarlas.": "A wall with the workouts of everyone who joins the SALVA Method. React with 💪 🔥 👏 and share your sessions when you finish them.",
+  "En la comunidad no se publica ningún dato personal: solo el título del entrenamiento, los ejercicios, las series, el peso, el RIR, la racha y la fecha.": "No personal data is published in the community: only the workout title, the exercises, the sets, the weight, the RIR, the streak and the date.",
+  "Te verán como": "Others will see you as", "Te ven como": "Others see you as",
+  "Hasta 24 caracteres. Lo puedes cambiar cuando quieras.": "Up to 24 characters. You can change it whenever you like.",
+  "Foto de perfil (opcional)": "Profile photo (optional)", "Cambiar foto": "Change photo", "Poner foto": "Add photo", "Quitar foto": "Remove photo",
+  "Compartir siempre mis sesiones": "Always share my sessions",
+  "Si no la marcas, al terminar cada sesión eliges si la compartes.": "If you leave it unticked, you choose whether to share each session when you finish it.",
+  "Unirme": "Join", "Un momento…": "One moment…", "Puedes borrar lo que compartas o salir cuando quieras.": "You can delete what you share or leave whenever you like.",
+  "Escribe cómo quieres que te vean.": "Write how you want others to see you.", "El nombre no puede llevar «Salva».": "The name can't include “Salva”.",
+  "¡Ya estás en la comunidad!": "You're in the community!", "Editar perfil": "Edit profile", "Perfil guardado.": "Profile saved.",
+  "Fijado por Salva": "Pinned by Salva", "Se ve lo de los últimos 30 días.": "You see the last 30 days.",
+  "Todavía nadie ha compartido nada. Al terminar tu próxima sesión, lo tuyo puede ser lo primero.": "Nobody has shared anything yet. When you finish your next session, yours can be the first.",
+  "Todavía no compartiste nada. Al terminar una sesión, toca «Compartir» en la celebración, o después desde «Ya hechas» (⋯) en Hoy.": "You haven't shared anything yet. When you finish a session, tap “Share” in the celebration, or later from “Already done” (⋯) in Today.",
+  "Al borrar, desaparece para todo el mundo, con su foto.": "Once deleted, it disappears for everyone, photo included.",
+  "Borrar": "Delete", "Sí, borrar": "Yes, delete", "Borrada de la comunidad.": "Deleted from the community.",
+  "Salir de la comunidad": "Leave the community",
+  "¿Sales de la comunidad? Dejas de ver el muro y lo tuyo deja de verse. Puedes volver cuando quieras.": "Leave the community? You stop seeing the wall and your posts stop being shown. You can come back whenever you like.",
+  "Salir y borrar todo lo que compartí": "Leave and delete everything I shared", "Salir sin borrar": "Leave without deleting",
+  "Saliste de la comunidad.": "You left the community.", "Saliste de la comunidad y se borró lo que compartiste.": "You left the community and what you shared was deleted.",
+  "tú": "you", "tú y {n} más": "you and {n} more", "ejercicio más": "more exercise", "ejercicios más": "more exercises",
+  "Distancia": "Distance", "Tiempo": "Time", "Foto del entrenamiento": "Workout photo",
+  "Fuerza · pierna": "Strength · legs", "Fuerza · torso": "Strength · upper body", "Fuerza · cuerpo completo": "Strength · full body",
+  "Fuerza · core": "Strength · core", "Entrenamiento": "Workout", "HYROX": "HYROX",
+  "Únete a la comunidad ›": "Join the community ›", "Comparte tus sesiones y mira las del resto del Método.": "Share your sessions and see everyone else's in the Method.",
+  "¿La compartes en la comunidad?": "Share it with the community?",
+  "Tus {n} récords de hoy, para que el resto los vea.": "Your {n} records from today, for everyone else to see.",
+  "Tu récord de hoy, para que el resto lo vea.": "Your record from today, for everyone else to see.",
+  "Tu sesión de hoy, para que el resto la vea.": "Your session from today, for everyone else to see.",
+  "Lo que hiciste, para que el resto lo vea.": "What you did, for everyone else to see.",
+  "Compartir": "Share", "Con foto": "With photo", "Compartiendo…": "Sharing…", "Quitando…": "Removing…",
+  "Compartida en la comunidad": "Shared with the community", "Compartida en la comunidad.": "Shared with the community.",
+  "Se compartirá en cuanto haya conexión": "It will be shared as soon as there's a connection",
+  "Esta vez elige tú qué ejercicios se ven.": "This time, you choose which exercises are shown.",
+  "No se ha podido compartir sola. Prueba con «Compartir».": "It couldn't be shared automatically. Try “Share”.",
+  "Compartir en la comunidad": "Share with the community", "Así la van a ver": "This is how others will see it",
+  "Tu foto (opcional)": "Your photo (optional)", "Marca los ejercicios que quieras mostrar.": "Tick the exercises you want to show.",
+  "Solo se ve lo que hiciste: ejercicios, series, kilos y RIR. Nunca tus notas, tus molestias ni lo que hablas con Salva.": "Only what you did is shown: exercises, sets, kilos and RIR. Never your notes, your aches or what you talk about with Salva.",
+  "Publicar en la comunidad": "Post to the community", "Publicando…": "Posting…",
+  "Esa foto es demasiado grande. Prueba con otra.": "That photo is too big. Try another one.",
+  "No se ha podido leer esa foto. Prueba con otra.": "That photo couldn't be read. Try another one.",
+  "De esta sesión no hay nada que compartir.": "There's nothing to share from this session.",
+  "Ya está en la comunidad": "Already in the community", "¿Quitarla de la comunidad? Toca otra vez": "Remove it from the community? Tap again",
+  "Al quitarla, desaparece para todo el mundo.": "Once removed, it disappears for everyone.",
+  "Eliges qué se ve antes de publicar.": "You choose what's shown before posting.", "Primero únete a la comunidad.": "Join the community first.",
+  "Quitada de la comunidad.": "Removed from the community.",
+  "Ese nombre no se puede usar. Prueba con otro.": "That name can't be used. Try another one.",
+  "Esa foto no se puede usar. Prueba con otra.": "That photo can't be used. Try another one.",
+  "No se pudo guardar la foto. Vuelve a intentarlo.": "The photo couldn't be saved. Try again.",
+  "La comunidad todavía no está lista.": "The community isn't ready yet.",
+  "Se compartirá en cuanto se pueda": "It will be shared as soon as possible",
+  "¿Compartes lo nuevo?": "Share what's new?",
+  "Ya compartiste una parte de esta sesión. Si compartes lo nuevo, reemplaza a lo anterior.": "You already shared part of this session. If you share what's new, it replaces the earlier post.",
+  "Compartir lo nuevo en la comunidad": "Share what's new with the community",
+  "Reemplaza a lo que compartiste de esta sesión.": "It replaces what you shared from this session.",
+  "Una sesión no se pudo compartir en la comunidad. Puedes compartirla desde «Ya hechas» (⋯) en Hoy.": "A session couldn't be shared with the community. You can share it from “Already done” (⋯) in Today.",
+  "Se compartió sin la foto: no se pudo subir.": "It was shared without the photo: it couldn't be uploaded.",
+  "¡Ya estás en la comunidad! La foto no se pudo subir: pruébala otra vez desde «Editar perfil».": "You're in the community! The photo couldn't be uploaded: try again from “Edit profile”."
 };
 /* El idioma sale de la ficha del cliente. Antes de que llegue su plan no
    hay ficha, asi que se mira el enlace (&lang=en) y lo que se guardo la
@@ -1632,7 +1786,7 @@ function vHoyCola(){
       <p class="sm" style="margin:4px 0 8px">${tr('Tócala para verla o corregir lo que anotaste. Las demás, en Mi plan.')}</p>
       ${ya.map(s=>{ const p = partir(s.x['SESIÓN']); return `<div class="diarow"><button class="dia hecha" onclick="abrirCola('${esc(String(s.w.SEMANA))}','${esc(s.dia)}')">
         <span style="flex:1"><span class="sm">${tr('Semana')} ${esc(numSem(s.w))} · ${esc(s.dia)}</span><br><span class="n">${esc(p.t)}</span>
-        <div class="row wrap" style="gap:6px;margin-top:5px">${chipEstado(s.est)}</div></span></button></div>`; }).join('')}</div>`;
+        <div class="row wrap" style="gap:6px;margin-top:5px">${chipEstado(s.est)}</div></span></button>${botonCom(s.w, s.bl, s.dia)}</div>`; }).join('')}</div>`;
   })()}
   ${(function(){   /* 27 nov (Lucila, D-302): antes de la primera semana del plan no se ofrece. Lo que
      respondiera se guardaba como semana 01 y luego la app ya no le pedía el de verdad. */
@@ -1640,7 +1794,7 @@ function vHoyCola(){
     const ini = semanasReales().map(w=>fechaIni(w.FECHAS)).filter(Boolean).sort((a,b)=>a-b)[0];   // la 00 no cuenta (D-303)
     if(ini && hoy < ini) return '';
     return `<div class="card"><div class="row sp"><div><h3>${tr("Seguimiento semanal")}</h3>
-    <p class="sm" style="margin-top:4px">${(S.d.SEGUIMIENTO||[]).length} ${tr('preguntas')} · 2 min</p></div>
+    <p class="sm" style="margin-top:4px">${nPregSeg()} ${tr('preguntas')} · 2 min</p></div>
     <button class="btn sm2" onclick="ir('seguimiento')">${tr("Responder")}</button></div></div>`;
   })()}
   ${sinEnviar?`<div class="card"><div class="row sp"><div><b style="font-size:14.5px">${sinEnviar} ${tr(sinEnviar>1?'series':'serie')} ${tr('sin enviar')}</b>
@@ -2018,7 +2172,7 @@ function estacionesDe(f){
   if(/activaci|calent|warm|vuelta a la calma|cool/.test(norm(f['EJERCICIO / ELEMENTO']))) return [];
   const txt = String(f['REPS / DOSIS'] || '') || String(f['MAIN SET'] || '');
   const out = [];
-  txt.split(/\s*·\s*|\s+-\s+|\s*;\s*|,\s+(?=[a-záéíóú])/i).forEach(parte=>{
+  txt.split(/\s*·\s*|\s+-\s+|\s*;\s*|\s*\n+\s*|,\s+(?=[a-záéíóú])/i).forEach(parte=>{
     let cur = '';
     parte.split(/\s+\+\s+/).forEach(tr2=>{
       if(EST_ALGO.test(norm(tr2))){ if(cur) out.push(cur); cur = tr2; }
@@ -2026,7 +2180,7 @@ function estacionesDe(f){
     });
     if(cur) out.push(cur);
   });
-  const limpias = out.map(x=>x.replace(/^\s*\d+\s*(rondas?|rounds?)\s*/i,'').replace(/^\s*\d+\s*[×x]\s*/,'').trim())
+  const limpias = out.map(x=>x.replace(/^\s*\d+[.)]\s+/,'').replace(/^\s*\d+\s*(rondas?|rounds?)\s*/i,'').replace(/^\s*\d+\s*[×x]\s*/,'').trim())
                      .filter(Boolean).map(x=>x.charAt(0).toUpperCase() + x.slice(1));
   // un texto largo (instrucciones, rotaciones por ronda) no se parte: saldria ilegible
   if(limpias.some(x=>x.length > 40)) return [];
@@ -2212,6 +2366,7 @@ function confirmarC(id){
   else {
     anotaC(id);
     if(!LOG[id].t && !LOG[id].e && !LOG[id].m){ toast(tr('Anota al menos un dato antes de confirmar.')); return; }
+    if(LOG[id].borrada){ delete LOG[id].borrada; delete LOG[id].ts0; delete LOG[id].ts; }   // v5.74: anulada en la hoja y hecha de verdad ahora: cuenta, con el dia de hoy
     LOG[id].ok = true;
     LOG[id].ts0 = LOG[id].ts0 || LOG[id].ts || new Date().toISOString();   // v5.73: el dia en que se hizo no cambia al corregir
     LOG[id].ts = new Date().toISOString();
@@ -2470,13 +2625,13 @@ function estadoSesion(b,d){
   conSeries.forEach(f=>{
     const n = parseInt(f.SERIES)||1; ejercicios++;
     let m = 0;
-    for(let i=0;i<n;i++){ const ok = idsSerie(b,d,f,i).filter(id=>LOG[id] && LOG[id].ok); if(ok.length){ m++; usados.push(...ok); } }
+    for(let i=0;i<n;i++){ const ok = idsSerie(b,d,f,i).filter(id=>LOG[id] && LOG[id].ok && !LOG[id].borrada); if(ok.length){ m++; usados.push(...ok); } }   // v5.74: lo anulado en la hoja no cuenta (Lucila, 29 nov)
     anotadas += m; if(m) conAlgo++;
   });
   conReg.forEach(f=>{
     ejercicios++;
     const id = idReg(b,d,nombreEf(b,d,f)), v = LOG[id];
-    if(v && v.ok){ anotadas++; conAlgo++; usados.push(id); }
+    if(v && v.ok && !v.borrada){ anotadas++; conAlgo++; usados.push(id); }
   });
   if(!anotadas) return viejaSinCerrar() ? 'nohecha' : 'sin';
   if(conAlgo >= ejercicios) return 'hecha';
@@ -2582,6 +2737,19 @@ function confirmaLoEscrito(){
 }
 
 /* ---------- aviso de seguimiento ---------- */
+/* v5.74 (Juan Pablo y Smi, 30 nov): pasada la ultima semana del plan, la semana «de hoy» seguia siendo la
+   ultima y cada seguimiento pisaba al anterior en la hoja. Contestada la ultima, los siguientes van
+   como «06+1», «06+2»… (semanas desde que acabo). */
+function semChk(){
+  const ant = faltaCheckin(); if(ant) return String(ant.SEMANA);
+  const s = S.semana; if(!s) return '0';
+  const ss = S.d.SEMANAS||[], base = String(s.SEMANA), ini = fechaIni(s.FECHAS);
+  if(!ini || ss[ss.length-1] !== s) return base;
+  const h = new Date(); h.setHours(0,0,0,0);
+  const k = Math.floor((Math.round((h - ini)/86400000) - 7) / 7) + 1;
+  const ya = ENVIADO.includes(base) || (S.d.MIS_SEMANAS_CHECKIN||[]).map(String).includes(base);
+  return k > 0 && ya ? base + '+' + k : base;
+}
 function faltaCheckin(){
   const ss = S.d.SEMANAS||[]; if(!S.semana || !ss.length) return null;
   const i = ss.findIndex(w=>w.SEMANA===S.semana.SEMANA);
@@ -2643,14 +2811,16 @@ async function cargar(){
                           {redirect:'follow', signal:ctrl.signal});
     clearTimeout(reloj);
     const d = await r.json();
+    if(d.pausada){ enPausa(d); return; }   // v5.74 (D-286): pausada o finalizada
     if(d.error) throw new Error(d.error);
-    S.d=d; S.semana=semanaActual(); migrarSemana(); S.err=null; S.cache=null;
+    S.d=d; S.semana=semanaActual(); migrarSemana(); S.err=null; S.cache=null; S.pausada=null;
     interfazInicial();
     LS.set('idioma', ajuste('idioma') || 'es');   // para la pantalla de carga de la proxima vez
     LS.set('plan', {d:d, ts:Date.now()});
     fusionarRegistros(d.MIS_REGISTROS||[]);
     reenviaMensajes();
     setTimeout(reintentaPendientes, 2500);   // v5.73: lo que se quedó sin enviar la última vez
+    comArranque();   // v5.73: lo compartido sin red sale ahora y la comunidad se pone al día
   }catch(e){
     clearTimeout(reloj);
     const tardo = e && e.name==='AbortError';
@@ -2738,7 +2908,7 @@ function fusionarRegistros(filas){
                       carga:f.CARGA||'', metros:esVAM?'':(f.REPS||''), vam:esVAM?String(f.REPS||''):'', nseries:String(f.SERIE||'')},
                    ok:true, sent:true, ts:f.FECHA||''};
       } else if(id.endsWith('~valoracion')){
-        LOG[id] = {val:parseInt(f.VALORACION)||0, ok:true, sent:true};
+        if(String(f.ESTADO||'').toLowerCase() !== 'anulada') LOG[id] = {val:parseInt(f.VALORACION)||0, ok:true, sent:true};   // v5.74
       } else {
         LOG[id] = {r:f.REPS||'', c:f.CARGA||'', rir:f.RIR||'', t:f.TIEMPO||'', e:f.RPE||'', ok:true, sent:true, ts:f.FECHA||'',
                    est:f.ESTADO||'', obs:f.NOTAS||'', nota:f.NOTAS||''};
@@ -2746,7 +2916,7 @@ function fusionarRegistros(filas){
         const lb = /^\s*(\d+(?:[.,]\d+)?)\s*lb\s*$/i.exec(String(f.NOTAS||''));
         if(lb) Object.assign(LOG[id], {c:lb[1], u:'lb', obs:'', nota:''});
       }
-      if(LOG[id] && anulada(f) && /~(s\d+|reg|e\d+)$/.test(id)) LOG[id].borrada = true;
+      if(LOG[id] && anulada(f) && /~(s\d+|reg|e\d+)$/.test(id)){ LOG[id].borrada = true; LOG[id].ok = false; }   // v5.74: ni cuenta ni se ve hecha
       cambios = true;
     } else {
       /* v5.20: lo que ya estaba enviado y no se ha tocado en el movil lo manda
@@ -2756,6 +2926,10 @@ function fusionarRegistros(filas){
          ESTADO "anulada" en la hoja quita la fila del movil (la serie de
          Alexia que paso a la prensa). */
       const v = LOG[id];
+      /* v5.74 (Lucila y Carmen, 29 nov): una sesion que Salva paso a otra semana deja sus filas viejas
+         «anulada». Las series ya se quitaban; las estrellas, los saltos y las notas se quedaban. */
+      if(v.sent && !v.corregido && /~(salto|valoracion|obs|nota)$/.test(id) && String(f.ESTADO||'').toLowerCase() === 'anulada'){
+        delete LOG[id]; cambios = true; return; }
       if(!v.sent || v.corregido || !/~(s\d+|reg|e\d+)$/.test(id)) return;
       const anu = anulada(f);
       const nuevo = id.endsWith('~reg')
@@ -2763,7 +2937,8 @@ function fusionarRegistros(filas){
                                 carga:f.CARGA||'', nseries:String(f.SERIE||'') || (v.d||{}).nseries || ''})})
         : /~e\d+$/.test(id) ? Object.assign({}, v, {t:f.TIEMPO||'', c:f.CARGA||''})
         : (/\blb\s*$/i.test(String(f.NOTAS||'')) ? v : Object.assign({}, v, {r:f.REPS||'', c:f.CARGA||'', rir:f.RIR||'', t:f.TIEMPO||'', e:f.RPE||''}));
-      if(anu) nuevo.borrada = true; else delete nuevo.borrada;
+      if(anu){ nuevo.borrada = true; nuevo.ok = false; }
+      else { if(nuevo.borrada && String(f.ESTADO||'').toLowerCase() === 'realizada') nuevo.ok = true; delete nuevo.borrada; }
       if(JSON.stringify(nuevo) !== JSON.stringify(v)){ LOG[id] = nuevo; cambios = true; }
     }
   });
@@ -2775,9 +2950,10 @@ function pinta(){
   // Si la pagina se declara en espanol, Chrome le ofrece "traducir del
   // espanol" a quien la tiene en ingles y estropea el texto.
   try { document.documentElement.lang = enIngles() ? 'en' : 'es'; } catch(e){}
+  if(S.pausada){ app.innerHTML = vPausa(); return; }   // v5.74 (D-286)
   if(S.err && !S.d){ app.innerHTML = vErr(); return; }
   if(!S.d){ app.innerHTML = '<div class="load"><div class="spin"></div>'+tr("Cargando tu plan…")+'</div>'; return; }
-  const v = {hoy:vHoy, mensajes:vMensajes, novedades:vNovedades, resumen:vResumen, plan:vPlan, semana:vSemana, sesion:vSesion, libre:vLibre, progreso:vProgreso, seguimiento:vSeg, guias:vGuias, fotos:vFotos, comparar:vComparar, calendario:vCalendario}[S.vista] || vHoy;
+  const v = {hoy:vHoy, mensajes:vMensajes, novedades:vNovedades, resumen:vResumen, plan:vPlan, semana:vSemana, sesion:vSesion, libre:vLibre, progreso:vProgreso, seguimiento:vSeg, guias:vGuias, fotos:vFotos, comparar:vComparar, calendario:vCalendario, comunidad:vComunidad, documento:vDocumento}[S.vista] || vHoy;
   app.innerHTML = cabecera() + '<main>' + v() + '</main>' + (S.vista === 'mensajes' ? barraChat() : '') + barraVuelta() + nav() + (S.menu ? vMenu() : '') + (S.listaSem ? vListaSem() : '') + introNueva() + presentaLibre();
   if(S.vista === 'mensajes'){ creceChat(document.getElementById('msj_txt'));       // v5.72: la barra, justo encima de las pestañas
     const b = document.querySelector('.chat-barra'), n = document.querySelector('nav'); if(b && n) b.style.setProperty('--sobre-nav', n.offsetHeight + 'px'); }
@@ -2785,6 +2961,34 @@ function pinta(){
   if(S.listaSem){ const L = document.querySelector('.lista-sem'), a = L && (L.querySelector('.on') || L.querySelector('.aqui'));
     if(a) L.scrollTop = Math.max(0, a.offsetTop - L.clientHeight/2 + a.offsetHeight/2); }
   calFijaDias();   // v5.73: la fila L-D del calendario, justo bajo la cabecera
+}
+/* v5.74 (Salva, 24 nov, D-286): una clienta en pausa (o que terminó) que abre la app. Antes veía el
+   plan viejo guardado o «No te reconozco». Ahora se borra el plan guardado y se le dice, con cariño,
+   que hable con Salva para reactivarlo. Del puente sólo llega su nombre. */
+function enPausa(d){
+  S.pausada = {nombre: String(d.nombre || d.NOMBRE || '').trim(), motivo: String(d.motivo || '')};
+  S.d = null; S.err = null; S.cache = null;
+  try{ localStorage.removeItem(K('plan')); localStorage.removeItem(K('comunidad')); }catch(e){}
+  pinta();
+}
+function vPausa(){
+  const n = (S.pausada.nombre || '').split(/\s+/)[0], m = S.pausada.motivo;
+  /* v5.74 (Salva, 30 nov, D-324): «fin» = terminó su plan (Carlos); «salud» = en pausa hasta que la vea el médico (Ruth) */
+  const propio = m === 'fin' ? [tr('Terminaste tu plan'),
+      (n ? esc(n) + ', ' : '') + tr('gracias por todo el trabajo de estos meses. Lo que construiste no se pierde, y conmigo puedes seguir construyendo encima.'),
+      tr('¿Seguimos? Escríbeme y preparamos tu próximo plan.')]
+    : m === 'salud' ? [tr('Tu plan está en pausa'),
+      (n ? esc(n) + ', ' : '') + tr('lo primero es tu salud. Tu plan te espera entero: cuando vuelvas, empezamos desde la semana 1 y con calma.'),
+      tr('Cuando tengas el visto bueno de tu médico, escríbele a Salva.')] : null;
+  if(propio) return `<div class="top"><div class="rowt"><div class="wm">SALVA</div></div></div>
+  <main><div class="card pausa"><div class="lbl">${tr('Método SALVA')}</div><h2>${propio[0]}</h2><p>${propio[1]}</p><p><b>${propio[2]}</b></p>
+  <button class="btn big" style="margin-top:6px" onclick="S.pausada=null;cargar()">${tr('Ya hablé con Salva: volver a cargar')}</button></div></main>`;
+  return `<div class="top"><div class="rowt"><div class="wm">SALVA</div></div></div>
+  <main><div class="card pausa"><div class="lbl">${tr('Método SALVA')}</div>
+  <h2>${tr('Tu plan está en pausa')}</h2>
+  <p>${n ? esc(n) + ', ' + tr('te extrañamos.') : tr('Te extrañamos.')} ${tr('Esperamos con ansias volver a verte y seguir acompañándote en este camino. Recuerda por qué empezaste y lo que te hizo tomar la decisión.')}</p>
+  <p><b>${tr('Para reactivar tu plan, escríbele a Salva.')}</b></p>
+  <button class="btn big" style="margin-top:6px" onclick="S.pausada=null;cargar()">${tr('Ya hablé con Salva: volver a cargar')}</button></div></main>`;
 }
 function vErr(){
   return `<div class="top"><div class="rowt"><div class="wm">SALVA</div></div></div>
@@ -2813,13 +3017,14 @@ const ICO = {
   plan: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17h3"/>',
   sesion: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M8.5 12.5l2.3 2.3 4.7-4.8"/>',
   progreso: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M7.5 15.5l3.5-4 3 2.5 5-6.5"/>',
-  mensajes: '<path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-8.5L6 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12.5h6"/>'
+  mensajes: '<path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-8.5L6 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12.5h6"/>',
+  comunidad: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.5-3.4 2.9-5.4 6-5.4s5.5 2 6 5.4"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.3c.5-.1.9-.2 1.4-.2 2.4 0 4.2 1.7 4.6 4.6"/>'   // v5.73: la comunidad
 };
 const icono = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 /* v5.73 (Salva, 23 nov): «Registro» fuera («no le veo mucho sentido»); Mensajes, que ya es un chat,
    a un toque, con su punto de no leídos. A la sesión empezada se vuelve con el botón de barraVuelta(). */
-function nav(){
-  const it = [['hoy','Hoy'],['plan','Mi plan'],['mensajes','Mensajes'],['progreso','Progreso']];
+function nav(){   // v5.73 (Salva, 23 nov): Comunidad, 5.ª pestaña, entre Mensajes y Progreso
+  const it = [['hoy','Hoy'],['plan','Mi plan'],['mensajes','Mensajes'],['comunidad','Comunidad'],['progreso','Progreso']];
   const nl = S.d ? noLeidos().length : 0;
   return `<nav>${it.map(([k,n])=>
     `<button onclick="irTab('${k}')" ${S.vista===k?'aria-current="page"':''}><span class="g">${icono(k)}${k === 'mensajes' && nl ? '<i class="punto-nav" aria-hidden="true"></i>' : ''}</span>${tr(n)}${k === 'mensajes' && nl ? `<span class="sr">· ${nl} ${tr('sin leer')}</span>` : ''}</button>`).join('')}</nav>`;
@@ -2867,7 +3072,7 @@ function volverSesion(){
      atrás del móvil devuelven ahí, a la misma altura.
    - En las cuatro pestañas de abajo, deslizar cambia de pestaña, y cada pestaña
      recuerda su altura. Volver a tocar la pestaña en la que ya estás sube arriba. */
-const PESTANAS_NAV = ['hoy','plan','mensajes','progreso'];
+const PESTANAS_NAV = ['hoy','plan','mensajes','comunidad','progreso'];   // v5.73: + Comunidad
 S.pila = []; S.altura = {}; S.conHist = false;
 function entra(){
   S.pila.push({vista:S.vista, mirando:S.mirando, dia:S.dia, y:window.scrollY, soloVer:S.soloVer});   // v5.73: soloVer, la sesion vista desde el calendario
@@ -2895,6 +3100,7 @@ function irTab(v){
   S.vista = v; if(v!=='sesion') S.dia = null; S.video = null;
   pinta(); const y = S.altura[v] || 0; window.scrollTo(0, y); requestAnimationFrame(()=>window.scrollTo(0, y));
   if(v === 'mensajes') alFinal();      // como un chat, por lo último
+  if(v === 'comunidad') comRefresca(true);   // v5.73: se ve lo guardado y se pone al día por detrás
 }
 function anima(dir){
   const m = document.querySelector('main'); if(!m) return;
@@ -3477,7 +3683,7 @@ function vHoy(){
         conMas ? botonMas(bl, x['DÍA']) + '</div>' : ''}`;
     }).join('')}${filaLibre(true)}</div>
   <div class="card"><div class="row sp"><div><h3>${tr("Seguimiento semanal")}</h3>
-    <p class="sm" style="margin-top:4px">${(S.d.SEGUIMIENTO||[]).length} ${tr('preguntas')} · 2 min</p></div>
+    <p class="sm" style="margin-top:4px">${nPregSeg()} ${tr('preguntas')} · 2 min</p></div>
     <button class="btn sm2" onclick="ir('seguimiento')">${tr("Responder")}</button></div></div>
   ${pend?`<div class="card"><div class="row sp"><div><b style="font-size:14.5px">${pend} ${tr(pend>1?'series':'serie')} ${tr('sin enviar')}</b>
     <p class="sm" style="margin-top:3px">${tr("Guardadas en tu móvil.")}</p></div>
@@ -3530,7 +3736,7 @@ function vHoyLibre(bl, fase, nota){
       ${fechaDe(bl,x['DÍA'])?`<span class="sm">${esc(fechaDe(bl,x['DÍA']))}</span>`:''}</div></span></button>${botonMas(bl, x['DÍA'])}</div>`).join('')}
     </div>`:''}
   <div class="card"><div class="row sp"><div><h3>${tr("Seguimiento semanal")}</h3>
-    <p class="sm" style="margin-top:4px">${(S.d.SEGUIMIENTO||[]).length} ${tr('preguntas')} · 2 min</p></div>
+    <p class="sm" style="margin-top:4px">${nPregSeg()} ${tr('preguntas')} · 2 min</p></div>
     <button class="btn sm2" onclick="ir('seguimiento')">${tr("Responder")}</button></div></div>
   ${sinEnviar?`<div class="card"><div class="row sp"><div><b style="font-size:14.5px">${sinEnviar} ${tr(sinEnviar>1?'series':'serie')} ${tr('sin enviar')}</b>
     <p class="sm" style="margin-top:3px">${tr("Guardadas en tu móvil.")}</p></div>
@@ -3783,7 +3989,7 @@ function vHoyNueva(bl, fase, nota){
     ${ses.filter(x=>orden.indexOf(x) < 0).map(x=>`<div class="diarow"><button class="dia hecha" onclick="abrir('${esc(x['DÍA'])}')"><span style="flex:1"><span class="n">${esc(x['DÍA'])} · ${esc(partir(x['SESIÓN']).t)}</span>
       <div class="row wrap" style="gap:6px;margin-top:5px">${chipEstado(estadoSesion(bl, x['DÍA']))}</div></span></button>${botonMas(bl, x['DÍA'])}</div>`).join('')}</div>` : ''}
   <div class="card"><div class="row sp"><div><h3>${tr("Seguimiento semanal")}</h3>
-    <p class="sm" style="margin-top:4px">${(S.d.SEGUIMIENTO||[]).length} ${tr('preguntas')} · 2 min</p></div>
+    <p class="sm" style="margin-top:4px">${nPregSeg()} ${tr('preguntas')} · 2 min</p></div>
     <button class="btn sm2" onclick="ir('seguimiento')">${tr("Responder")}</button></div></div>
   ${sinEnviar ? `<div class="card"><div class="row sp"><div><b style="font-size:14.5px">${sinEnviar} ${tr(sinEnviar>1?'series':'serie')} ${tr('sin enviar')}</b>
     <p class="sm" style="margin-top:3px">${tr("Guardadas en tu móvil.")}</p></div>
@@ -4250,9 +4456,9 @@ function panelSerie(bl, dia, f){
   const orig = f['EJERCICIO / ELEMENTO'] || '', nom = nombreEf(bl, dia, f);
   if(saltado(bl, dia, orig) || saltado(bl, dia, nom)) return '';
   const n = (parseInt(f.SERIES)||0) + masSeries(bl, dia, orig);
-  let k = -1; for(let i=0;i<n;i++){ const v = LOG[idSerie(bl,dia,nom,i)]; if(!(v && v.ok)){ k = i; break; } }
+  let k = -1; for(let i=0;i<n;i++){ const v = LOG[idSerie(bl,dia,nom,i)]; if(!(v && v.ok && !v.borrada)){ k = i; break; } }
   if(k < 0) return `<div class="panelf hecho"><b>✓ ${tr('Todas las series hechas')}</b></div>`;
-  const id = idSerie(bl, dia, nom, k), v = LOG[id] || {}, ant = k ? (LOG[idSerie(bl,dia,nom,k-1)] || {}) : {}, u = ultimaVez(bl, dia, nom) || {};
+  const id = idSerie(bl, dia, nom, k), v = (LOG[id] || {}).borrada ? {} : LOG[id] || {}, ant = k ? (LOG[idSerie(bl,dia,nom,k-1)] || {}) : {}, u = ultimaVez(bl, dia, nom) || {};
   const sgt = sugerencia(bl, dia, f) || '';
   const sg = sgt.match(/data-c="([\d.]+)"/) || sgt.match(/<b>[^<:]*:\s*([\d.,]+)/);   // el peso de ejemplo («sube un 10 % (unos 88 kg)») o «mantén 21 kg» manda sobre la ultima vez
   const sgR = (sugerencia(bl, dia, f) || '').match(/<b>[^<]*\(\s*\d+\s*→\s*(\d+)\s*\)/);   // «una repeticion mas (8 → 9)»
@@ -4409,7 +4615,35 @@ function vListaSem(){
 function misMensajes(){
   const srv = (S.d && S.d.MIS_MENSAJES) || [];
   const loc = LS.get('msj_mios', []).filter(m=>!srv.some(x=>x.ID===m.ID));
-  return srv.concat(loc).sort((a,b)=>String(a.FECHA).localeCompare(String(b.FECHA)));
+  /* v5.74 (30 nov): Salva tocó «Enviar» dos o tres veces y el mensaje le salía repetido. El mismo texto,
+     a lo mismo y en menos de 2 minutos, se enseña una vez (y los repetidos cuentan como leídos con él). */
+  const vistos = {};
+  return srv.concat(loc).sort((a,b)=>String(a.FECHA).localeCompare(String(b.FECHA)) || String(a.ID).localeCompare(String(b.ID)))
+    .filter(m=>{ if(m.DE !== 'salva') return true;
+      const k = (m.PARA||'') + '|' + m.TEXTO, t = parseInt(String(m.ID).split('~')[1])||0, a = vistos[k];
+      vistos[k] = t; return !(a && t && t - a < 120000); });
+}
+/* v5.74 (30 nov, D-324): los enlaces de un mensaje se tocan. «…?doc=carta» abre ese documento (una fila doc_carta
+   de TEXTOS: solo la ve ella, con su clave) dentro de la app, para leerlo, compartirlo o guardarlo en PDF. */
+const textoDoc = k => (S.d && S.d.TEXTOS || []).find(x=>norm(x.CLAVE) === 'doc_' + norm(k));
+function conEnlaces(t){
+  return esc(t||'').replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)»]/g, u=>{
+    const d = /[?&](?:amp;)?doc=([a-z0-9_]+)/i.exec(u);
+    return d ? (textoDoc(d[1]) ? `<button class="btn sm2 pri" style="display:block;margin:8px 0" onclick="abreDoc('${d[1]}')">📄 ${esc(textoDoc(d[1])['TÍTULO'] || tr('Abrir el documento'))}</button>` : '')
+      : `<a href="${u}" target="_blank" rel="noopener">${u}</a>`; }).replace(/\n/g,'<br>');
+}
+function abreDoc(k){ S.doc = k; ir('documento'); }
+function vDocumento(){
+  const t = textoDoc(S.doc) || {}, tx = String(t.CONTENIDO||'');
+  return `<div class="card doc"><h2 style="font-size:20px">${esc(t['TÍTULO']||'')}</h2>
+    ${tx.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>
+    <div class="row nopr" style="gap:8px;margin-top:12px"><button class="btn pri" style="flex:1" onclick="comparteDoc()">${tr('Compartir')}</button>
+    <button class="btn" style="flex:1" onclick="window.print()">${tr('Guardar en PDF')}</button></div>`;
+}
+async function comparteDoc(){
+  const t = textoDoc(S.doc) || {}, txt = (t['TÍTULO']||'') + '\n\n' + (t.CONTENIDO||'');
+  try{ if(navigator.share){ await navigator.share({title: t['TÍTULO']||'', text: txt}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(txt); toast(tr('Copiado.')); }catch(e){ toast(tr('No se ha podido copiar.')); }
 }
 /* v5.29 (8 oct, Salvador): reacciones. En vez de contestar «¡sigue así!» a todo,
    Salva toca ❤️ 💪 o 🔥 en su app (coach.html). Llega como un mensaje de un solo
@@ -4437,7 +4671,7 @@ function avisoMensajes(){
   const corto = tx.length > 420 ? tx.slice(0, 400).replace(/\s+\S*$/, '') + '…' : tx;
   return `<div class="card aviso-msj">
     <b>${tr(esPregunta(tx) ? 'Salva te ha hecho una pregunta' : (n === 1 ? 'Tienes un mensaje de Salva' : 'Tienes mensajes de Salva'))}</b>
-    <p style="margin-top:6px;font-size:15px;line-height:1.5;white-space:pre-line">${esc(corto)}</p>
+    <p style="margin-top:6px;font-size:15px;line-height:1.5">${conEnlaces(corto)}</p>
     <p class="sm" style="margin-top:4px">${esc(fechaMsj(ult.FECHA))}${n > 1 ? ' · ' + tr('y') + ' ' + (n-1) + ' ' + tr(n === 2 ? 'mensaje más' : 'mensajes más') : ''}</p>
     ${S.respA === ult.ID ? cajaRespuesta(ult.ID, 'hoy') : `<div class="row" style="gap:8px;margin-top:10px">
       <button class="btn sm2 pri" onclick="abreRespuesta('${esc(ult.ID)}')">${tr('Responder')}</button>
@@ -4482,7 +4716,7 @@ function vMensajes(){
   ${ms.length ? `<div class="msjs">${ms.map(m=> esReac(m) ? `<div class="msj-reac"><span class="e">${esc(String(m.TEXTO).trim())}</span>
       <span>${esc(textoReac(m))}<span class="f"> · ${esc(fechaMsj(m.FECHA))}</span></span></div>` : `<div class="msj ${m.DE==='salva'?'salva':'mio'}">
       ${m.CITA ? `<div class="cita">${esc(m.CITA)}</div>` : ''}
-      <div class="tx">${esc(m.TEXTO||'').replace(/\n/g,'<br>')}</div>
+      <div class="tx">${m.DE==='salva' ? conEnlaces(m.TEXTO) : esc(m.TEXTO||'').replace(/\n/g,'<br>')}</div>
       <div class="f">${m.DE==='salva' ? 'Salva' : tr('Tú')} · ${esc(fechaMsj(m.FECHA))}${m.pendiente ? ' · ' + tr('enviando…') : ''}</div>
       ${m.DE!=='salva' ? '' : S.respA === m.ID ? cajaRespuesta(m.ID, 'msj')
         : `<button class="resp-btn" onclick="abreRespuesta('${esc(m.ID)}')">↩ ${tr('Responder')}</button>`}</div>`).join('')}</div>`
@@ -5957,6 +6191,7 @@ function confirmar(id){
   } else {
     if(!r.value.trim()){ toast(tr('Escribe al menos las repeticiones que hiciste.')); r.focus(); return; }
     anota(id);
+    if(LOG[id].borrada){ delete LOG[id].borrada; delete LOG[id].ts0; delete LOG[id].ts; }   // v5.74: anulada en la hoja y hecha de verdad ahora: cuenta, con el dia de hoy
     LOG[id].ok = true;
     LOG[id].ts0 = LOG[id].ts0 || LOG[id].ts || new Date().toISOString();   // v5.73: el dia en que se hizo no cambia al corregir
     LOG[id].ts = new Date().toISOString();
@@ -6043,6 +6278,7 @@ function confirmarReg(id, cs){
     if(cs.split('-').indexOf('hecho') > -1) LOG[id].d = Object.assign({}, LOG[id].d, {hecho:'sí'});
     const d = LOG[id].d || {};
     if(!Object.keys(d).some(k=>d[k])){ toast(tr('Anota al menos un dato antes de confirmar.')); return; }
+    if(LOG[id].borrada){ delete LOG[id].borrada; delete LOG[id].ts0; delete LOG[id].ts; }   // v5.74: anulada en la hoja y hecha de verdad ahora: cuenta, con el dia de hoy
     LOG[id].ok = true;
     LOG[id].ts0 = LOG[id].ts0 || LOG[id].ts || new Date().toISOString();   // v5.73: el dia en que se hizo no cambia al corregir
     LOG[id].ts = new Date().toISOString();
@@ -6128,7 +6364,11 @@ function pintaCierre(){
   const ya = enSemana(c.w, ()=>LOG[idCierre(c.bl, c.dia)]);
   const marcada = ya && ya.ok && !ya.borrada;
   let html = `<div class="cierre" role="dialog" aria-modal="true"><h3>${esc(c.dia)}${nom ? ' · ' + esc(nom) : ''}</h3>`;
-  if(c.paso === 'inicio'){
+  if(c.paso === 'com'){   // v5.73: en cola, el ⋯ de «Ya hechas» sólo comparte
+    html += (comOpcionCierre() || `<p class="mut2">${tr('De esta sesión no hay nada que compartir.')}</p>`)
+      + `<button class="op" style="text-align:center" onclick="cierraCierre()">${tr('Cancelar')}</button>`;
+  } else if(c.paso === 'inicio'){
+    html += comOpcionCierre();   // v5.73: compartir en la comunidad lo ya hecho
     html += marcada
       ? `<p class="mut2">${tr(ya.tipo === 'hecha' ? 'La marcaste como hecha sin apuntar.' : 'La marcaste como no hecha.')}${ya.motivo ? ' ' + esc(textoMotivo(ya)) : ''}</p>
          <button class="op" onclick="quitaCierre('${esc(c.bl)}','${esc(c.dia)}', 1)">${tr('Quitar la marca')}<small>${tr('Vuelve a quedar pendiente.')}</small></button>`
@@ -6365,7 +6605,7 @@ async function enviar(opc){
   // La semana que se está respondiendo es la que pide el aviso; si no hay
   // aviso pendiente, es la actual. Tiene que ser la misma en las tres partes:
   // el identificador, el dato que va a la hoja y la marca de "ya respondida".
-  const semResp = (faltaCheckin() || S.semana || {}).SEMANA || '0';
+  const semResp = semChk();
   const chk = (opc.auto || opc.sinChk) ? [] : Object.keys(CHK).filter(k=>CHK[k] && (String(CHK[k].v||'').trim() || CHK[k].n)).map(k=>({
     id: idChk(semResp, k),
     fecha: hoy, semana: semResp, 'npregunta': k,
@@ -6415,7 +6655,7 @@ async function enviar(opc){
 
     if(chk.length){
       // v5.14: con el seguimiento respondido, el resumen de esa semana
-      if(Object.keys(CHK).some(k=>/^p/.test(k))) S.resumen = resumenSemana(semResp);
+      if(Object.keys(CHK).some(k=>/^p/.test(k))) S.resumen = resumenSemana(String(semResp).split('+')[0]);
       // la semana cuenta como respondida si va alguna pregunta, no solo las estrellas o las fotos
       if(Object.keys(CHK).some(k=>/^p/.test(k)) && !ENVIADO.includes(String(semResp))){
         ENVIADO.push(String(semResp)); LS.set('semanas_enviadas', ENVIADO);
@@ -7011,10 +7251,13 @@ function datosFiesta(bl, dia){
   const cont = sesionesContables(bl).filter(x=>sesionDe(bl, x['DÍA']).length);
   const hechas = enSemana(w, ()=>cont.filter(x=>['hecha','sindatos','parcial'].indexOf(estadoSesion(bl, x['DÍA'])) > -1).length);
   const perfil = perfilFiesta();
-  return {hay: series > 0 || km > 0 || otros > 0, pre, reciente, otros, min: Math.round(min), perfil, apagada: perfil === 'no', frase: perfil === 'no' ? '' : fraseDelDia(perfil, ctxFiesta(bl, dia, tipos, recs.length > 0, Object.keys(hechos))),
+  const F = {hay: series > 0 || km > 0 || otros > 0, pre, reciente, otros, min: Math.round(min), perfil, apagada: perfil === 'no', frase: perfil === 'no' ? '' : fraseDelDia(perfil, ctxFiesta(bl, dia, tipos, recs.length > 0, Object.keys(hechos))),
     titulo: (dia ? dia + ' · ' : '') + partir(fila['SESIÓN']||'').t, series, kilos: Math.round(kilos), km: Math.round(km * 10) / 10,
     recs, nuevos: nuevos.length, hechas, total: cont.length,
-    racha: (()=>{ try{ return typeof calDatos === 'function' ? (calDatos().racha || {}).n || 0 : 0; }catch(e){ return 0; } })()};   // la misma racha que el calendario
+    racha: (()=>{ try{ return typeof calDatos === 'function' ? (calDatos().racha || {}).n || 0 : 0; }catch(e){ return 0; } })(),   // la misma racha que el calendario
+    com: (()=>{ try{ return comBorrador(k=>k.indexOf(pre) === 0, bl, dia, '', pre.slice(0, -1)); }catch(e){ return null; } })()};   // v5.73: lo que se puede compartir
+  if(F.com) F.com.racha = F.racha;   // la misma racha que la celebración
+  return F;
 }
 /* Récords de ESA sesión: su mejor serie contra todo lo anotado antes (semanas anteriores y otras
    sesiones de la misma semana hechas antes). historialCargas() agrupa por semana y le daría a hoy
@@ -7055,11 +7298,14 @@ function datosFiestaLibre(){
   return {hay: act.length > 0 && nuevo, libre: true, apagada: perfilFiesta() === 'no',
     titulo: tr('Sesión libre') + (act.length ? ' · ' + act.join(' · ') : ''),
     frase: tr('¡Gracias por avisar lo que haces fuera de la rutina! Ayuda a llevar un mejor registro.'),
-    series, km: Math.round(km * 10) / 10, min: Math.round(min), recs: [], nuevos: 0, hechas: 0, total: 0, racha: 0};
+    series, km: Math.round(km * 10) / 10, min: Math.round(min), recs: [], nuevos: 0, hechas: 0, total: 0, racha: 0,
+    com: (()=>{ try{ return comBorradorLibre(f); }catch(e){ return null; } })()};   // v5.73: lo que se puede compartir
 }
 const milesFiesta = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, enIngles() ? ',' : '.');
 function celebra(f, opc){
   opc = opc || {};
+  S.comFiesta = f && f.com && f.com.hay ? {b: f.com, recs: (f.recs || []).length, estado: null, msg: ''} : null;   // v5.74: compartir en la comunidad
+  if(f && f.apagada) comAutoFiesta();   // sin celebración, «Compartir siempre» comparte igual
   if(!f || f.apagada){ toast(opc.sinRed ? tr('No se ha podido enviar. Sigue guardado en tu móvil; inténtalo luego.')
     : opc.cerrados ? `${tr('Enviado. Sesión terminada.')} ${opc.cerrados} ${tr(opc.cerrados > 1 ? 'ejercicios quedan como no hechos.' : 'ejercicio queda como no hecho.')}`
     : tr('Enviado. Salva ya lo tiene.')); return; }
@@ -7087,15 +7333,834 @@ function celebra(f, opc){
       : f.nuevos ? `<div class="recs"><b>${tr('Punto de partida')}:</b> ${f.nuevos} ${tr(f.nuevos === 1 ? 'ejercicio medido' : 'ejercicios medidos')}</div>` : ''}
     <div class="cifras">${cifras.map(c=>`<span><b>${esc(String(c[0]))}</b>${c[1] ? ' ' + esc(c[1]) : ''}</span>`).join('')}</div>
     ${f.racha > 0 ? `<p class="racha">🔥 ${f.racha} ${tr(f.racha === 1 ? 'semana seguida' : 'semanas seguidas')}</p>` : ''}
+    <div id="fiesta_com">${comTarjetaFiesta()}</div>
     <button class="btn pri big" id="fiesta_ok">${tr('Vamos por más')}</button>
     <p class="sm envio">${opc.sinRed ? '⏳ ' + tr('No se ha podido enviar todavía: queda guardado en tu móvil y sale solo cuando vuelvas a abrir la app con conexión.') : '✓ ' + tr('Enviado. Salva ya lo tiene.')}</p>
     ${opc.cerrados ? `<p class="sm envio">${tr('Sesión terminada.')} ${opc.cerrados} ${tr(opc.cerrados > 1 ? 'ejercicios quedan como no hechos.' : 'ejercicio queda como no hecho.')}</p>` : ''}</div>`;
   document.body.appendChild(d);
   try{ clearTimeout(toast.t); const tt = document.getElementById('toast'); if(tt) tt.style.display = 'none'; }catch(e){}   // fuera el «Enviando…»
+  comAutoFiesta();   // v5.73: con «Compartir siempre», se publica sola
   const t0 = Date.now(), cierra = () => { if(Date.now() - t0 < 700) return; d.classList.add('fuera'); setTimeout(()=>d.remove(), 250); };
   d.querySelector('#fiesta_ok').addEventListener('click', cierra);
   setTimeout(()=>{ const b = d.querySelector('#fiesta_ok'); if(b) b.focus({preventScroll:true}); }, 750);   // sin bajar: la frase arriba a la vista
   try{ navigator.vibrate && navigator.vibrate([30, 40, 60]); }catch(e){}
+}
+/* ================= v5.73 · COMUNIDAD DEL MÉTODO =================
+   El «Strava» del Método (Salva, 23 nov). Contrato entre la app, el puente y coach.html en
+   app/propuestas/2026-11-23/comunidad-contrato.md; maquetas compartir-1-celebracion.png y
+   compartir-2-hoja.png. Lo que manda:
+   - Sin aprobación de Salva: lo compartido sale al momento. Ve el muro sólo quien se une.
+   - Se ve el alias («Valeria M.», cambiable, máx. 24, sin «Salva») y una foto de perfil opcional.
+   - Título genérico de la sesión («Fuerza · pierna», «Carrera», «HYROX»…), nunca el de la hoja.
+   - La app arma la publicación con una LISTA BLANCA (ejercicios con sus series kg × reps · RIR,
+     carrera km/tiempo/ritmo, sesión libre actividad/minutos) y el puente la vuelve a filtrar:
+     ni notas, ni RPE, ni piernas, ni molestias, ni calentamientos.
+   - Con bandera de revisión (TM–REVIEW, SF–REVISIÓN, N–REVISIÓN, SEGURIDAD–REVISIÓN) los
+     ejercicios salen desmarcados al compartir, y «Compartir siempre» no publica sola: elige ella.
+   - «Compartir siempre mis sesiones» desmarcada al principio; sin marcar, se publica a mano.
+   - El muro se guarda en el teléfono (LS 'comunidad') para verlo sin red. Lo que «Compartir siempre»
+     no pudo mandar (sin red, el puente ocupado, un error de Google) espera en LS 'com_cola' y sale en
+     cuanto se puede; sólo se descarta con un no definitivo del puente o al 5.º intento, y avisando.
+   - LS 'com_hechas' = {clave de la sesión: {id, firma, auto}} (antes, el id a secas): para no publicar
+     dos veces la misma sesión, para «Deshacer» / «Quitar» y, con la firma (lo entrenado), para saber si
+     hay algo nuevo de esa sesión (una segunda tanda el mismo día, una sesión terminada en dos veces).
+   - LS 'com_pend' = {clave: {id, fp}}: un «publicar» mandado y sin confirmar (se cortó). Si se vuelve a
+     mandar lo mismo, va con el mismo id y el puente no lo duplica.
+   - El id de cada publicación es cm~<ms>~<azar>: llega a todas las del muro, así que NO lleva a la
+     clienta (decisión 16; revisión del 24 nov). Que es suya lo sabe el puente por su clave.
+   - Sólo con el puente v4.15 o posterior: con uno anterior, «no disponible» y no se le pide nada. */
+const COM_EMOJIS = ['💪','🔥','👏'];
+const COM_ACEPTA = '2026-11-23';   // versión del texto de unirse (decisión 24)
+S.com = {cargando:false, error:'', sinRed:false, tab:'muro', perfil:false, salir:false, abre:{}, quita:null,
+         alias:null, foto:null, quitarFoto:false, autoIni:false, enviando:false, msg:'',
+         gen:0, escribiendo:0, luego:false, sw:{}};
+S.comFiesta = null; S.comHoja = null;
+const comCache = () => (LS.get('comunidad', null) || {}).v || null;
+const comGuarda = v => LS.set('comunidad', {ts: Date.now(), v: v});
+const comGuardaV = v => LS.set('comunidad', Object.assign({}, LS.get('comunidad', {}), {v: v}));   // sin tocar la hora de la última lectura
+const comFuera = () => { const c = comCache(); return !!(c && (c.excluida || c.noDisponible)); };
+const comYo = () => { const c = comCache(); return c && !c.excluida && !c.noDisponible ? (c.yo || null) : null; };
+const COM_NO_HAY = () => ({noDisponible:true, yo:null, fijado:null, muro:[]});
+/* 10 cifras hexadecimales al azar (el puente acepta 8-16 letras minúsculas o cifras) */
+const comAzar = () => { let s = '';
+  try{ const a = new Uint8Array(5); crypto.getRandomValues(a); s = Array.from(a, x=>x.toString(16).padStart(2, '0')).join(''); }catch(e){}
+  while(s.length < 10) s += Math.floor(Math.random() * 16).toString(16);
+  return s; };
+const comNuevoId = () => { let a = comAzar(); while(a === CID) a = comAzar(); return 'cm~' + Date.now() + '~' + a; };
+const comIdJs = id => String(id || '').replace(/[^\w~.-]/g, '');   // un id dentro de un onclick: sólo lo que puede llevar
+const comSinRed = e => navigator.onLine === false || !!(e && !e.puente && (e.name === 'AbortError' || e instanceof TypeError));
+/* «v4.15» o posterior, en números ('v4.9' < 'v4.15') */
+const comVersionVale = v => { const m = /v(\d+)\.(\d+)/.exec(String(v || '')); return !!m && (+m[1] > 4 || (+m[1] === 4 && +m[2] >= 15)); };
+const comPuenteVale = () => !!(S.d && comVersionVale(S.d.version));
+/* Un no del puente que no cambia por reintentar (los demás, sin código, el cerrojo o una página de error
+   de Google, se reintentan) */
+const COM_DEFINITIVOS = ['no_miembro', 'excluida', 'id', 'accion', 'acepta'];
+const comDefinitivo = e => !!(e && e.puente && COM_DEFINITIVOS.indexOf(e.codigo) > -1);
+const COM_ERR_TXT = {alias: 'Ese nombre no se puede usar. Prueba con otro.', foto_grande: 'Esa foto no se puede usar. Prueba con otra.',
+  foto_tipo: 'Esa foto no se puede usar. Prueba con otra.', foto: 'No se pudo guardar la foto. Vuelve a intentarlo.',
+  excluida: 'La comunidad no está disponible.', no_miembro: 'Primero únete a la comunidad.',
+  sin_libro: 'La comunidad todavía no está lista.', version: 'La comunidad todavía no está lista.'};
+const comErr = e => tr(comSinRed(e) ? 'Sin conexión. Inténtalo de nuevo cuando tengas internet.'
+  : (e && COM_ERR_TXT[e.codigo]) || 'No se ha podido hacer. Inténtalo de nuevo en un rato.');
+const comErrPuente = d => Object.assign(new Error(d.error || 'El puente no confirmó'), {puente:true, codigo: String(d.codigo || '')});
+
+/* ---------- puente ---------- */
+async function comGet(){
+  const ctrl = new AbortController(), t = setTimeout(()=>ctrl.abort(), 25000);
+  try{
+    const r = await fetch(API + '?comunidad=1&cliente=' + encodeURIComponent(CID) + '&k=' + encodeURIComponent(KEY),
+                          {redirect:'follow', signal:ctrl.signal});
+    const d = await r.json();
+    if(d.error) throw comErrPuente(d);
+    return d;
+  } finally { clearTimeout(t); }
+}
+/* Cada escritura cambia S.com.gen al salir y al volver, y cuenta en S.com.escribiendo: lo que un GET leyó
+   mientras tanto puede ser de antes y no se guarda (comRefresca); se vuelve a leer al acabar. */
+async function comPost(datos, espera){
+  if(!comPuenteVale()) throw Object.assign(new Error('version'), {puente:true, codigo:'version'});
+  const st = S.com, ctrl = new AbortController(), t = setTimeout(()=>ctrl.abort(), espera || 30000);
+  st.gen++; st.escribiendo++;
+  try{
+    const r = await fetch(API, {method:'POST', redirect:'follow', signal:ctrl.signal, headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({cliente:CID, token:KEY, comunidad:datos})});
+    const d = await r.json();
+    if(d.error || !d.ok){
+      if(d.codigo === 'excluida' || d.codigo === 'no_miembro') st.luego = true;   // la dejaron fuera o salió en otro teléfono: se relee
+      throw comErrPuente(d);
+    }
+    if(!comVersionVale(d.version)){   // un puente anterior contesta ok a todo sin guardar nada
+      comGuarda(COM_NO_HAY());
+      throw Object.assign(new Error('version'), {puente:true, codigo:'version'});
+    }
+    return d;
+  } finally {
+    clearTimeout(t); st.gen++; st.escribiendo = Math.max(0, st.escribiendo - 1);
+    if(!st.escribiendo && st.luego){ st.luego = false; setTimeout(()=>comRefresca(true), 0); }
+  }
+}
+/* Lee la comunidad. Un puente anterior a la v4.15 no sabe de comunidad=1 (devolvería el plan entero, otra
+   descarga completa): ni se le pregunta, «no disponible». Tampoco hay comunidad si el puente dice que su
+   libro aún no existe (sin_libro). */
+async function comRefresca(silencio){
+  if(!CID || !KEY || S.com.cargando || !S.d) return;
+  if(!comPuenteVale()){
+    comGuarda(COM_NO_HAY()); S.com.error = ''; S.com.sinRed = false;
+    if(S.vista === 'comunidad') pinta();
+    return;
+  }
+  const st = S.com, g = st.gen;
+  st.cargando = true;
+  if(!silencio && S.vista === 'comunidad') pinta();
+  try{
+    const C = (await comGet()).COMUNIDAD;
+    if(st.gen !== g || st.escribiendo){   // se escribió algo mientras: lo leído puede ser de antes
+      st.cargando = false;
+      if(st.escribiendo) st.luego = true; else setTimeout(()=>comRefresca(true), 0);
+      return;
+    }
+    if(!C || typeof C !== 'object') comGuarda(COM_NO_HAY());
+    else comGuarda({excluida: !!C.excluida, yo: C.yo || null, fijado: C.fijado && String(C.fijado.texto || '').trim() ? C.fijado : null,
+                    muro: Array.isArray(C.muro) ? C.muro : []});
+    st.error = ''; st.sinRed = false;
+  }catch(e){
+    if(e && e.codigo === 'sin_libro'){ comGuarda(COM_NO_HAY()); st.error = ''; st.sinRed = false; }
+    else { st.error = (e && e.message) || 'error'; st.sinRed = comSinRed(e); }
+  }
+  st.cargando = false;
+  if(S.vista === 'comunidad'){
+    const a = document.activeElement;   // no se le borra lo que está escribiendo
+    if(!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox')) pinta();
+  }
+  if(S.comFiesta && document.getElementById('fiesta_com')){ comAutoFiesta(); pintaComFiesta(); }   // la celebración salió antes de saber si es de la comunidad
+}
+function comArranque(){
+  try{
+    if(!comPuenteVale()){ comRefresca(true); return; }   // «no disponible», sin preguntar al puente
+    comVaciaCola();
+    const c = LS.get('comunidad', null);
+    if(!c || !c.v || c.v.noDisponible || Date.now() - (c.ts || 0) > 15 * 60e3) comRefresca(true);
+  }catch(e){}
+}
+window.addEventListener('online', ()=>{ try{ comVaciaCola(); }catch(e){} });
+
+/* ---------- lo que se comparte ---------- */
+/* Banderas de revisión en el código de la FICHA (decisión 22). Las etiquetas viejas con número
+   (TM2, SF2) no cuentan: no hay regla escrita que diga cuál es de revisión. */
+function comBandera(){
+  const t = ((S.d && S.d.FICHA) || []).filter(x=>['codigo','banderas'].indexOf(norm(x.CAMPO)) > -1).map(x=>norm(x.CONTENIDO)).join(' · ');
+  return /(^|[^a-z0-9])(tm|sf|n|seguridad)\s*[-‐-―]\s*(review|revision)(?![a-z])/.test(t);
+}
+/* Título genérico (decisión 18). CRITERIO NUESTRO para la fuerza: los músculos principales del día
+   (nivelesMusculos, el mismo mapa del cuerpo de la sesión): pierna y torso = cuerpo completo. Una carrera
+   con sólo core al lado («Carrera suave + core») es «Carrera». Lo híbrido (carrera + estaciones), «HYROX». */
+function comTitulo(bl, dia){
+  let t = null; try{ t = tipoSesion(bl, dia); }catch(e){}
+  if(t === 'hyrox' || t === 'hibrido') return 'HYROX';
+  if(t === 'carrera') return 'Carrera';
+  if(t === 'movilidad') return 'Movilidad';
+  if(t === 'fuerza'){
+    const on = nivelesMusculos(bl, dia).on, hay = l => l.some(k=>on.has(k));
+    const pie = hay(['gluteo','cuadriceps','femoral','gemelo','aductor']), tor = hay(['pecho','hombro','espalda','brazos']);
+    if(pie && tor) return 'Fuerza · cuerpo completo';
+    if(pie) return 'Fuerza · pierna';
+    if(tor) return 'Fuerza · torso';
+    if(filasTrabajo(bl, dia).some(f=>norm(f.TIPO) === 'running' && !esPaseo(f))) return 'Carrera';
+    if(hay(['core','lumbar'])) return 'Fuerza · core';
+  }
+  return 'Entrenamiento';
+}
+const comTitTxt = t => { const m = /^Sesión libre · (.*)$/.exec(String(t || ''));
+  return m ? tr('Sesión libre') + ' · ' + m[1].split(' + ').map(x=>tr(x)).join(' + ') : tr(String(t || '')); };
+const comCorto = (x, n) => { const s = String(x == null ? '' : x).trim(); return /^-?\d+([.,]\d+)?$/.test(s) ? num(s) : s.slice(0, n || 12); };
+const comFechaDe = (de, f0) => { let f = f0 || '';
+  if(!f) Object.keys(LOG).forEach(k=>{ const v = LOG[k]; if(!de(k) || !v || !v.ok || v.borrada) return;
+    const d = diaDe(String(v.ts0 || v.ts || '')); if(d && (!f || d < f)) f = d; });
+  return f || hoyISO(); };
+/* El borrador de una sesión: de(k) dice qué claves del LOG son suyas. Sólo lo de la lista blanca. */
+function comBorrador(de, bl, dia, libreF, clave){
+  const filas = libreF ? [] : sesionDe(bl, dia);
+  const filaDe = e => { for(const f of filas){ const n = f['EJERCICIO / ELEMENTO'] || '', ef = nombreEf(bl, dia, f) || n;
+      if(slug(n) === e || slug(ef) === e) return {f: f, n: ef};
+      const pt = (/\s\+\s/.test(n) ? partesBusqueda(n) : []).find(x=>slug(x) === e); if(pt) return {f: f, n: pt}; }
+    return null; };
+  const ser = {}, regs = [], extras = [], primero = {};
+  Object.keys(LOG).forEach(k=>{
+    if(!de(k)) return; const v = LOG[k]; if(!v || !v.ok || v.borrada) return;
+    const p = k.split('~'); if(p.length !== 5) return;
+    const t = String(v.ts0 || v.ts || '');
+    if(/^s\d+$/.test(p[4]) && (String(v.r || '').trim() || String(v.c || '').trim())){
+      (ser[p[3]] = ser[p[3]] || []).push([parseInt(p[4].slice(1), 10) || 0, v]);
+      if(!primero[p[3]] || t < primero[p[3]]) primero[p[3]] = t;
+    } else if(p[4] === 'reg' && v.d && !v.d.vam && (num(v.d.km) || aSegundos(v.d.tiempo))) regs.push([p[3], v.d]);
+    else if(p[4] === 'extra' && v.extra && String(v.extra.titulo || '').trim()) extras.push(v.extra);
+  });
+  const base = k => k.split('~').slice(0, 3).join('~') + '~';
+  const ejs = [];
+  Object.keys(ser).forEach(e=>{
+    const fd = filaDe(e), f = fd && fd.f;
+    if(f && (esCalentamiento(f) || parseInt(f.ORDEN, 10) === 0)) return;   // calentamiento y movilidad no salen
+    const k0 = Object.keys(LOG).find(k=>de(k) && k.split('~')[3] === e);
+    const an = k0 && LOG[base(k0) + e + '~anadido'];
+    const n = (an && an.nom) || (fd && fd.n) || nombreDe(k0) || nombreEj(e);
+    const pos = f ? filas.indexOf(f) : 1e4;
+    ejs.push({pos: pos, t: primero[e] || '', n: String(n).trim().slice(0, 60),
+      series: ser[e].sort((a,b)=>a[0] - b[0]).slice(0, 10).map(([, v])=>({kg: comCorto(v.c), u: v.u === 'lb' ? 'lb' : 'kg', reps: comCorto(v.r), rir: String(v.rir == null ? '' : v.rir).trim().slice(0, 8)}))});
+  });
+  ejs.sort((a,b)=>a.pos - b.pos || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+  const carreras = regs.filter(([e])=>{ const fd = filaDe(e); return !(fd && esPaseo(fd.f)); });
+  let carrera = null;
+  if(carreras.length){
+    const km = carreras.reduce((s, [, d])=>s + num(d.km), 0), sg = carreras.reduce((s, [, d])=>s + aSegundos(d.tiempo), 0);
+    const tiempo = carreras.length === 1 ? String(carreras[0][1].tiempo || '').trim()
+      : sg ? (sg >= 3600 ? Math.floor(sg / 3600) + ':' + String(Math.floor(sg % 3600 / 60)).padStart(2, '0') : Math.floor(sg / 60)) + ':' + String(sg % 60).padStart(2, '0') : '';
+    const dd = {km: km, tiempo: tiempo};
+    const ritmo = carreras.length === 1 && carreras[0][1].ritmo ? String(carreras[0][1].ritmo) : ritmoCreible(dd) ? ritmoDe(dd).replace(/^Ritmo /, '') : '';
+    carrera = {km: Math.round(km * 100) / 100 || '', tiempo: tiempo.slice(0, 12), ritmo: ritmo.slice(0, 16)};
+  }
+  const libre = extras.length ? {actividad: extras.map(x=>String(x.titulo).trim()).join(' + ').slice(0, 40),
+    min: extras.reduce((s, x)=>s + (parseFloat(x.min) || 0), 0) || ''} : null;
+  const ejercicios = ejs.slice(0, 20).map(x=>({n: x.n, series: x.series}));
+  const act = libreF ? actividadesLibre(libreF).map(x=>x === 'running' ? 'Running' : x === 'fuerza' ? 'Fuerza' : x) : [];
+  return {clave: clave, id: comNuevoId(), fecha: comFechaDe(de, libreF), libre: !!libreF, racha: null,   // la racha, al compartir (comRacha)
+    titulo: (libreF ? 'Sesión libre · ' + (act.join(' + ') || 'Running') : comTitulo(bl, dia)).slice(0, 40),
+    ejercicios: ejercicios, carrera: carrera, libreD: libre, hay: !!(ejercicios.length || carrera || libre)};
+}
+function comBorradorLibre(f){
+  const m = '~sesion-libre~libre-' + f + '~', b = comBorrador(k=>k.indexOf(m) > 0, BL_LIBRE, diaLibre(f), f, 'libre-' + f);
+  b.racha = comRacha(); return b;
+}
+/* La misma racha que el calendario y la celebración */
+function comRacha(){
+  const vista = S.vista;
+  try{ if(vista === 'libre') S.vista = 'hoy';   // en la libre, SEM() da su semana a todo y la racha saldría mal
+       return (calDatos().racha || {}).n || 0; }catch(e){ return 0; } finally { S.vista = vista; }
+}
+/* La sesión de una semana (la de hoy o la que se mira): SEM() la da enSemana() */
+function comBorradorDe(w, bl, dia){
+  return enSemana(w, ()=>{ const pre = SEM() + '~' + slug(bl) + '~' + slug(dia) + '~';
+    return comBorrador(k=>k.indexOf(pre) === 0, bl, dia, '', pre.slice(0, -1)); });
+}
+const comDatosDe = (b, marca) => ({ejercicios: b.ejercicios.filter((e, i)=>!marca || marca[i]), carrera: b.carrera || null, libre: b.libreD || null});
+/* La firma de lo entrenado en la sesión (todo, marcado o no): si cambia, hay algo nuevo que compartir */
+const comFirma = b => JSON.stringify([b.titulo, comDatosDe(b)]);
+/* La de lo que se manda (lo marcado y si lleva foto): mismo envío = mismo id */
+const comFirmaP = p => JSON.stringify([p.titulo, p.datos, p.foto ? String(p.foto.datos || '').length : 0]);
+const comPend = () => LS.get('com_pend', {});
+/* Lo compartido de una sesión; el formato viejo (el id a secas) no tiene firma: cuenta como «tal cual» */
+function comHecha(clave){ const h = LS.get('com_hechas', {})[clave];
+  return !h ? null : typeof h === 'string' ? {id: h, firma: null, auto: false} : (h.id ? h : null); }
+/* '' sin compartir · 'igual' compartida tal cual · 'nuevo' compartida, pero después entrenó más */
+function comEstadoSesion(b){ const h = b && comHecha(b.clave); if(!h) return '';
+  return h.firma == null || h.firma === comFirma(b) ? 'igual' : 'nuevo'; }
+/* Cada envío es x = {clave, p, firma, auto, viejos}: p, lo que va al puente; viejos, los ids que hay que
+   borrar cuando éste se confirme (lo que sustituye de la misma sesión, o un envío anterior que se cortó y
+   quizá llegó). El id se repite sólo si es exactamente lo mismo que un envío sin confirmar. */
+function comPrepara(b, marca, foto, auto){
+  const p = {accion:'publicar', id: '', fecha: b.fecha, titulo: b.titulo, racha: b.racha == null ? (b.racha = comRacha()) : b.racha,
+    datos: comDatosDe(b, marca)};
+  if(foto) p.foto = {datos: foto.datos, tipo: foto.tipo};
+  const fp = comFirmaP(p), viejos = [], h = comHecha(b.clave);
+  if(h) viejos.push(h.id);
+  const enCola = LS.get('com_cola', []).filter(y=>y.clave === b.clave).map(y=>({id: y.p.id, fp: comFirmaP(y.p), viejos: y.viejos}));
+  [comPend()[b.clave]].concat(enCola).forEach(z=>{ if(!z) return;
+    (z.viejos || []).forEach(v=>viejos.push(v));
+    if(!z.id) return;
+    if(z.fp === fp && !p.id) p.id = z.id; else viejos.push(z.id); });
+  p.id = p.id || comNuevoId(); b.id = p.id;
+  return {clave: b.clave, p: p, firma: comFirma(b), auto: !!auto, viejos: viejos.filter((v, i)=>v && v !== p.id && viejos.indexOf(v) === i)};
+}
+/* Manda un «publicar». Antes queda apuntado en com_pend: si se corta y en realidad llegó, el siguiente
+   intento con lo mismo lleva el mismo id y el puente no lo duplica. */
+async function comEnvia(x, espera){
+  const q = comPend(); q[x.clave] = {id: x.p.id, fp: comFirmaP(x.p), viejos: x.viejos}; LS.set('com_pend', q);
+  let d;
+  try{ d = await comPost(x.p, espera); }
+  catch(e){
+    if(comDefinitivo(e)){ const r = comPend(); if(r[x.clave] && r[x.clave].id === x.p.id){ r[x.clave] = {viejos: x.viejos}; LS.set('com_pend', r); } }
+    throw e;
+  }
+  comPublicada(x, d);
+  return d;
+}
+function comPublicada(x, d){
+  const id = (d && d.id) || x.p.id, p = x.p;
+  const h = LS.get('com_hechas', {}); if(x.clave) h[x.clave] = {id: id, firma: x.firma, auto: !!x.auto}; LS.set('com_hechas', h);
+  const q = comPend(); if(q[x.clave]){ delete q[x.clave]; LS.set('com_pend', q); }
+  LS.set('com_cola', LS.get('com_cola', []).filter(y=>y.clave !== x.clave && y.p.id !== id));   // lo que esperaba de esta sesión queda sustituido
+  S.com.gen++;
+  const c = comCache();
+  if(c){
+    const yo = c.yo || {};
+    c.muro = [{id: id, alias: yo.alias || '', foto_perfil: yo.foto || '', mia: true, fecha: p.fecha, publicada: new Date().toISOString(),
+      titulo: p.titulo, racha: p.racha, datos: p.datos, foto: (d && d.foto) || '', reac: {'💪':0, '🔥':0, '👏':0}, mias: [], gente: 0}]
+      .concat((c.muro || []).filter(m=>m.id !== id));
+    comGuardaV(c);
+  }
+  (x.viejos || []).forEach(v=>{ if(v && v !== id){ comQuitada(v); comBorraLuego(v); } });
+}
+function comQuitada(id){
+  const h = LS.get('com_hechas', {}); Object.keys(h).forEach(k=>{ if((typeof h[k] === 'string' ? h[k] : (h[k] || {}).id) === id) delete h[k]; });
+  LS.set('com_hechas', h);
+  const q = comPend(); Object.keys(q).forEach(k=>{ if(q[k] && q[k].id === id) delete q[k]; }); LS.set('com_pend', q);
+  S.com.gen++;
+  const c = comCache(); if(c){ c.muro = (c.muro || []).filter(x=>x.id !== id); comGuardaV(c); }
+}
+async function comBorra(id){ await comPost({accion:'borrar', id: id}); comQuitada(id); }
+/* Lo que hay que borrar en el puente sin que ella espere (lo sustituido): LS 'com_borrar' = [{id, n}] */
+function comBorraLuego(id){
+  const l = LS.get('com_borrar', []); if(!l.some(y=>y.id === id)){ l.push({id: id, n: 0}); LS.set('com_borrar', l); }
+  setTimeout(()=>comVaciaCola(), 0);
+}
+/* lo que «Compartir siempre» no pudo mandar: espera aquí (sin foto); uno por sesión, el último */
+function comEncola(x, n){
+  const q = LS.get('com_cola', []), y = Object.assign({}, x, {n: n || 0});
+  q.filter(z=>z.clave === x.clave && z.p.id !== x.p.id).forEach(z=>{ y.viejos = (y.viejos || []).concat(z.p.id, z.viejos || []); });
+  y.viejos = (y.viejos || []).filter((v, i, a)=>v && v !== x.p.id && a.indexOf(v) === i);
+  LS.set('com_cola', q.filter(z=>z.p.id !== x.p.id && z.clave !== x.clave).concat([y]));
+}
+function comQuitaCola(id){ LS.set('com_cola', LS.get('com_cola', []).filter(x=>x.p.id !== id)); }
+/* Si no pudo ser (un no del puente o 5 intentos), se avisa: en la celebración si sigue abierta; si no, un aviso */
+function comNoSalio(x){
+  const F = S.comFiesta;
+  if(F && F.b && F.b.id === x.p.id && document.getElementById('fiesta_com')){
+    F.estado = null; F.msg = tr('No se ha podido compartir sola. Prueba con «Compartir».'); pintaComFiesta();
+  } else toast(tr('Una sesión no se pudo compartir en la comunidad. Puedes compartirla desde «Ya hechas» (⋯) en Hoy.'));
+}
+const COM_INTENTOS = 5;
+async function comVaciaCola(){
+  const st = S.com; if(!CID || !KEY) return;
+  if(st.vaciando){ st.otraVez = true; return; }
+  if(!comPuenteVale()) return;   // un puente anterior no guarda nada: espera, sin gastar intentos
+  if(!LS.get('com_cola', []).length && !LS.get('com_borrar', []).length) return;
+  st.vaciando = true;
+  let luego = false, red = false;
+  try{
+    do{
+      st.otraVez = false;
+      for(const y of LS.get('com_borrar', [])){
+        try{ await comPost({accion:'borrar', id: y.id}); comQuitada(y.id); LS.set('com_borrar', LS.get('com_borrar', []).filter(z=>z.id !== y.id)); }
+        catch(e){
+          if(comSinRed(e)){ red = true; break; }
+          if(e && e.codigo === 'version') break;
+          const n = (y.n || 0) + 1, l = LS.get('com_borrar', []);
+          if(comDefinitivo(e) || ['no_es_tuya', 'no_encontrada'].indexOf(e && e.codigo) > -1 || n >= COM_INTENTOS) LS.set('com_borrar', l.filter(z=>z.id !== y.id));
+          else { LS.set('com_borrar', l.map(z=>z.id === y.id ? {id: z.id, n: n} : z)); luego = true; break; }
+        }
+      }
+      if(red) break;
+      for(const x of LS.get('com_cola', [])){
+        if(!LS.get('com_cola', []).some(y=>y.p.id === x.p.id)) continue;   // la quitó (Deshacer) mientras tanto
+        try{
+          const d = await comEnvia(x);
+          const F = S.comFiesta;
+          if(F && F.b && F.b.id === x.p.id){ F.estado = 'publicada'; F.id = d.id || x.p.id; F.msg = ''; }
+        }catch(e){
+          if(comSinRed(e)){ red = true; break; }
+          if(e && e.codigo === 'version') break;
+          const n = (x.n || 0) + 1;
+          if(comDefinitivo(e) || n >= COM_INTENTOS){ comQuitaCola(x.p.id); comNoSalio(x); }
+          else {
+            LS.set('com_cola', LS.get('com_cola', []).map(y=>y.p.id === x.p.id ? Object.assign({}, y, {n: n}) : y)); luego = true;
+            const F = S.comFiesta; if(F && F.b && F.b.id === x.p.id) F.colaRed = false;   // hay red: es el puente
+            break;
+          }
+        }
+      }
+    } while(st.otraVez && !red && !luego);
+  } finally { st.vaciando = false; }
+  if(luego && !st.reloj) st.reloj = setTimeout(()=>{ st.reloj = null; comVaciaCola(); }, 30000);   // el puente ocupado: otra vez en un rato
+  if(S.comFiesta) pintaComFiesta();
+  if(S.vista === 'comunidad') pinta();
+}
+
+/* ---------- la tarjeta de compartir, dentro de la celebración (maqueta compartir-1) ---------- */
+function pintaComFiesta(){ const el = document.getElementById('fiesta_com'); if(el) el.innerHTML = comTarjetaFiesta(); }
+function comTarjetaFiesta(){
+  const F = S.comFiesta; if(!F || !F.b || comFuera()) return '';
+  const yo = comYo();
+  if(!yo) return `<button class="com-c com-unete" onclick="comDesdeFiesta()"><span class="ico" aria-hidden="true">📣</span>
+    <span><b>${tr('Únete a la comunidad ›')}</b><span class="sm">${tr('Comparte tus sesiones y mira las del resto del Método.')}</span></span></button>`;
+  const ya = F.estado ? '' : comEstadoSesion(F.b);
+  if(ya === 'igual'){ F.estado = 'publicada'; F.id = comHecha(F.b.clave).id; }
+  if(F.estado === 'publicando') return `<div class="com-c hecha" role="status">${tr('Compartiendo…')}</div>`;
+  if(F.estado === 'quitando') return `<div class="com-c hecha" role="status">${tr('Quitando…')}</div>`;
+  if(F.estado === 'publicada' || F.estado === 'cola') return `<div class="com-c hecha" role="status">${F.estado === 'cola'
+      ? '⏳ ' + tr(F.colaRed ? 'Se compartirá en cuanto haya conexión' : 'Se compartirá en cuanto se pueda') : '✓ ' + tr('Compartida en la comunidad')} · <button class="lnk" onclick="comDeshacerFiesta()">${tr('Deshacer')}</button>
+      ${F.msg ? `<p class="com-msg" style="font-weight:400">${esc(F.msg)}</p>` : ''}</div>`;
+  const r = F.recs, sub = ya === 'nuevo' ? tr('Ya compartiste una parte de esta sesión. Si compartes lo nuevo, reemplaza a lo anterior.')
+    : F.b.libre ? tr('Lo que hiciste, para que el resto lo vea.')
+    : r > 1 ? tr('Tus {n} récords de hoy, para que el resto los vea.').replace('{n}', r)
+    : r === 1 ? tr('Tu récord de hoy, para que el resto lo vea.') : tr('Tu sesión de hoy, para que el resto la vea.');
+  return `<div class="com-c"><div class="com-cc"><span class="ico" aria-hidden="true">📣</span>
+      <div><b>${tr(ya === 'nuevo' ? '¿Compartes lo nuevo?' : '¿La compartes en la comunidad?')}</b><p class="sm">${esc(sub)}</p></div></div>
+    ${F.msg ? `<p class="com-msg">${esc(F.msg)}</p>` : ''}
+    <div class="bts"><button class="btn pri" onclick="comAbreHoja('fiesta')">${tr('Compartir')}</button>
+      <button class="btn" onclick="comAbreHoja('fiesta', true)">📷 ${tr('Con foto')}</button></div>
+    <label class="com-chk"><input type="checkbox" ${yo.auto ? 'checked' : ''} onchange="comCambiaAuto(this.checked)"><span>${tr('Compartir siempre mis sesiones')}</span></label></div>`;
+}
+/* Con «Compartir siempre», una vez por celebración (no otra vez después de «Deshacer»). Si de esta sesión
+   ya compartió una parte: si aquello salió solo, lo nuevo lo sustituye solo; si lo compartió ella a mano
+   (quizá con foto o sin algún ejercicio), elige ella. */
+function comAutoFiesta(){
+  const F = S.comFiesta, yo = comYo(); if(!F || F.estado || F.autoVisto || !yo || !yo.auto || comFuera()) return;
+  const ya = comEstadoSesion(F.b);
+  if(ya === 'igual') return;   // ya está tal cual (otro «Guardar y enviar» sin nada nuevo)
+  F.autoVisto = true;
+  if(ya === 'nuevo' && !comHecha(F.b.clave).auto) return;
+  if(comBandera()){ F.msg = tr('Esta vez elige tú qué ejercicios se ven.'); pintaComFiesta(); return; }
+  comPublicaAuto(F);
+}
+async function comPublicaAuto(F){
+  const x = comPrepara(F.b, null, null, true);
+  F.estado = 'publicando'; F.msg = ''; pintaComFiesta();
+  try{ const d = await comEnvia(x); F.estado = 'publicada'; F.id = d.id || x.p.id; }
+  catch(e){
+    if(comSinRed(e) || !(comDefinitivo(e) || (e && e.codigo === 'version'))){   // sin red, el puente ocupado, un error de Google: a la cola
+      F.colaRed = comSinRed(e); comEncola(x, F.colaRed ? 0 : 1); F.estado = 'cola';
+      if(!F.colaRed && !S.com.reloj) S.com.reloj = setTimeout(()=>{ S.com.reloj = null; comVaciaCola(); }, 30000);
+    } else { F.estado = null; F.msg = tr('No se ha podido compartir sola. Prueba con «Compartir».'); }
+  }
+  pintaComFiesta(); if(S.vista === 'comunidad') pinta();
+}
+async function comDeshacerFiesta(){
+  const F = S.comFiesta; if(!F || F.estado === 'quitando') return;
+  F.autoVisto = true;   // lo deshizo ella: «Compartir siempre» no la vuelve a publicar en esta celebración
+  if(F.estado === 'cola'){
+    const id = F.b.id, q = comPend();
+    comQuitaCola(id);
+    if(q[F.b.clave] && q[F.b.clave].id === id){ delete q[F.b.clave]; LS.set('com_pend', q); comBorraLuego(id); }   // se mandó y se cortó: quizá llegó
+    F.estado = null; F.b.id = comNuevoId(); F.msg = ''; pintaComFiesta(); return;
+  }
+  const id = F.id || F.b.id; F.estado = 'quitando'; pintaComFiesta();
+  try{ await comBorra(id); F.estado = null; F.id = null; F.b.id = comNuevoId(); F.msg = ''; }   // si la vuelve a compartir, es otra publicación
+  catch(e){ F.estado = 'publicada'; F.msg = comErr(e); }
+  pintaComFiesta(); if(S.vista === 'comunidad') pinta();
+}
+function comDesdeFiesta(){ const d = document.getElementById('fiesta'); if(d) d.remove(); S.com.tab = 'muro'; irTab('comunidad'); }
+/* Un interruptor que se toca varias veces seguidas (la casilla, una reacción): los envíos van de uno en uno
+   y, si mientras tanto cambió lo que quiere, se manda otra vez. El puente acaba siempre con lo último que
+   eligió, aunque los atendiera en otro orden. Devuelve la respuesta del último envío (null si ya iba otro:
+   ése se encarga). Si falla, el error lleva `vale`: lo último que el puente sí tiene. */
+async function comInterruptor(k, quiere, manda){
+  const sw = S.com.sw[k] || (S.com.sw[k] = {});
+  sw.quiere = quiere;
+  if(sw.va) return null;
+  sw.va = true;
+  try{
+    let d = null;
+    do{ const v = sw.quiere; try{ d = await manda(v); }catch(e){ throw Object.assign(e, {vale: sw.ok}); } sw.ok = v; } while(sw.quiere !== sw.ok);
+    return d;
+  } finally { sw.va = false; }
+}
+async function comCambiaAuto(v){
+  const c = comCache(); if(!c || !c.yo) return;
+  const sw = S.com.sw.auto || (S.com.sw.auto = {});
+  if(!sw.va) sw.ok = !!c.yo.auto;   // lo que el puente tiene ahora
+  c.yo.auto = !!v; comGuardaV(c);
+  try{
+    const d = await comInterruptor('auto', !!v, a => comPost({accion:'auto', auto: a}));
+    if(d){ const x = comCache(); if(x && x.yo){ x.yo.auto = !!sw.ok; comGuardaV(x); } }
+  }catch(e){
+    const x = comCache(); if(x && x.yo){ x.yo.auto = !!e.vale; comGuardaV(x); }
+    if(S.comFiesta && document.getElementById('fiesta_com')){ S.comFiesta.msg = comErr(e); pintaComFiesta(); }
+    else { S.com.msg = comErr(e); toast(comErr(e)); }
+    if(S.vista === 'comunidad') pinta();
+  }
+}
+
+/* ---------- la hoja de compartir: vista previa y un check por ejercicio (maqueta compartir-2) ---------- */
+function comAbreHoja(origen, conFoto, b){
+  b = b || (S.comFiesta && S.comFiesta.b); if(!b) return;
+  if(!comYo()){ comDesdeFiesta(); return; }
+  if(b.racha == null) b.racha = comRacha();   // la vista previa, con la racha que va a salir
+  const flag = comBandera();
+  S.comHoja = {origen: origen, b: b, marca: b.ejercicios.map(()=>!flag), foto: null, enviando: false, msg: '', flag: flag};
+  pintaHoja();
+  if(conFoto) comEligeFoto('hoja');
+}
+function comCierraHoja(){ S.comHoja = null; pintaHoja(); }
+function comMarca(i, v){ if(!S.comHoja) return; S.comHoja.marca[i] = !!v; pintaHoja(); }
+function comQuitaFotoHoja(){ if(!S.comHoja) return; S.comHoja.foto = null; pintaHoja(); }
+function pintaHoja(){
+  const H = S.comHoja; let f = document.getElementById('com_hoja');
+  if(!H){ if(f) f.remove(); return; }
+  if(!f){ f = document.createElement('div'); f.id = 'com_hoja'; f.className = 'com-hoja-f';
+    f.onclick = e => { if(e.target === f && !(S.comHoja && S.comHoja.enviando)) comCierraHoja(); }; document.body.appendChild(f); }
+  const vie = f.querySelector('.com-hoja'), y = vie ? vie.scrollTop : 0, yo = comYo() || {}, b = H.b;
+  f.innerHTML = `<div class="com-hoja" role="dialog" aria-modal="true" aria-label="${tr('Compartir en la comunidad')}"><div class="asa" aria-hidden="true"></div>
+    <div class="lbl" style="color:var(--verde)">${tr('Compartir en la comunidad')}</div>
+    <h3 style="margin:4px 0 12px">${tr('Así la van a ver')}</h3>
+    ${comTarjeta({id: '', alias: yo.alias, foto_perfil: yo.foto, mia: true, fecha: b.fecha, titulo: b.titulo, racha: b.racha,
+                  datos: comDatosDe(b, H.marca), foto: H.foto ? H.foto.url : '', reac: {}, mias: []}, {previa: true})}
+    ${b.ejercicios.length ? `<div class="com-checks">${b.ejercicios.map((e, i)=>`<label class="com-chk"><input type="checkbox" ${H.marca[i] ? 'checked' : ''}
+      onchange="comMarca(${i}, this.checked)"><span>${esc(e.n)}</span></label>`).join('')}</div>` : ''}
+    ${H.flag && b.ejercicios.length ? `<p class="sm" style="margin-top:4px">${tr('Marca los ejercicios que quieras mostrar.')}</p>` : ''}
+    <p class="sm" style="margin:10px 0 14px">${tr('Solo se ve lo que hiciste: ejercicios, series, kilos y RIR. Nunca tus notas, tus molestias ni lo que hablas con Salva.')}</p>
+    ${H.msg ? `<p class="com-msg" style="margin-bottom:12px">${esc(H.msg)}</p>` : ''}
+    <button class="btn pri big" ${H.enviando ? 'disabled' : ''} onclick="comPublicaHoja()">${tr(H.enviando ? 'Publicando…' : 'Publicar en la comunidad')}</button>
+    <button class="btn big" style="margin-top:8px;background:none" ${H.enviando ? 'disabled' : ''} onclick="comCierraHoja()">${tr('Ahora no')}</button></div>`;
+  const nue = f.querySelector('.com-hoja'); if(nue) nue.scrollTop = y;
+}
+async function comPublicaHoja(){
+  const H = S.comHoja; if(!H || H.enviando) return;
+  const x = comPrepara(H.b, H.marca, H.foto, false);   // la foto no queda en el teléfono: el muro la toma de la respuesta
+  H.enviando = true; H.msg = ''; pintaHoja();
+  try{
+    const d = await comEnvia(x, H.foto ? 90000 : 30000);
+    const sinLaFoto = !!(H.foto && d.fotoError), aviso = tr('Se compartió sin la foto: no se pudo subir.');
+    if(S.comFiesta && S.comFiesta.b === H.b){ S.comFiesta.estado = 'publicada'; S.comFiesta.id = d.id || x.p.id; S.comFiesta.msg = sinLaFoto ? aviso : ''; pintaComFiesta(); }
+    const fiesta = H.origen === 'fiesta' && document.getElementById('fiesta');
+    S.comHoja = null; pintaHoja();
+    if(sinLaFoto && !fiesta) toast(aviso);
+    else if(!fiesta) toast(tr('Compartida en la comunidad.'));
+    pinta();
+  }catch(e){ H.enviando = false; H.msg = comErr(e); pintaHoja(); }
+}
+
+/* ---------- fotos: se reducen en el teléfono antes de mandarlas (1080 px, JPEG 0,8; perfil 400 px) ---------- */
+function comEligeFoto(dest){
+  let i = document.getElementById('com_file');
+  if(!i){ i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.id = 'com_file';
+    i.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0';   // oculto pero «tocable» (Safari)
+    i.setAttribute('aria-hidden', 'true'); i.tabIndex = -1; document.body.appendChild(i); }
+  i.value = ''; i.dataset.dest = dest;
+  i.onchange = () => { const f = i.files && i.files[0]; if(f) comFotoElegida(f, i.dataset.dest); };
+  i.click();
+}
+async function comFotoElegida(f, dest){
+  let x = null, m = '';
+  try{ x = await comReduce(f, dest === 'perfil' ? 400 : 1080); }
+  catch(e){ m = tr(e && e.message === 'grande' ? 'Esa foto es demasiado grande. Prueba con otra.' : 'No se ha podido leer esa foto. Prueba con otra.'); }
+  if(dest === 'perfil'){ if(x){ S.com.foto = x; S.com.quitarFoto = false; } S.com.msg = m; pinta(); }
+  else if(S.comHoja){ if(x) S.comHoja.foto = x; S.comHoja.msg = m; pintaHoja(); }
+}
+async function comReduce(file, lado){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((ok, mal)=>{ const i = new Image(); i.onload = ()=>ok(i); i.onerror = ()=>mal(new Error('foto')); i.src = url; });
+    const W = img.naturalWidth, Hh = img.naturalHeight; if(!W || !Hh) throw new Error('foto');
+    const k = Math.min(1, lado / Math.max(W, Hh)), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(Hh * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+    let q = .8, d = c.toDataURL('image/jpeg', q);
+    while(d.length * .75 > 2e6 && q > .35){ q -= .15; d = c.toDataURL('image/jpeg', q); }
+    if(d.length * .75 > 2e6) throw new Error('grande');
+    return {datos: d.slice(d.indexOf(',') + 1), tipo: 'image/jpeg', url: d};
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- tarjetas del muro ---------- */
+const comUrl = (v, sz) => { const s = String(v || '').trim(); if(!s) return '';
+  if(/^(https?:|data:image\/|blob:)/.test(s)) return s;
+  return /^[\w-]{20,}$/.test(s) ? 'https://drive.google.com/thumbnail?id=' + s + '&sz=w' + sz : ''; };   // por si llega el ID de Drive a secas
+function comAvatar(alias, foto, grande){
+  const u = comUrl(foto, 200), ini = (String(alias || '').trim()[0] || '?').toUpperCase();
+  const col = ['#F2C14E','#7CE3A9','#8FB8FF','#FF9F8A','#C9A7FF','#6FD6D1'][hashTxt(String(alias || '')) % 6];
+  return `<span class="com-av${grande ? ' g' : ''}" style="background:${col}" aria-hidden="true"><i>${esc(ini)}</i>${u
+    ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+}
+function comFecha(f){
+  const s = String(f || '').slice(0, 10), hoy = hoyISO(); if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+  if(s === hoy) return tr('Hoy');
+  const a = new Date(hoy + 'T12:00:00'); a.setDate(a.getDate() - 1); if(s === fLocal(a)) return tr('Ayer');
+  return new Date(s + 'T12:00:00').toLocaleDateString(enIngles() ? 'en-GB' : 'es-ES', {weekday:'short', day:'numeric', month:'short'});
+}
+const comNum = x => { const s = String(x == null ? '' : x).trim(); if(!/^-?\d+([.,]\d+)?$/.test(s)) return s;
+  const n = String(Math.round(num(s) * 100) / 100); return enIngles() ? n : n.replace('.', ','); };
+function comEjHtml(e){
+  const s = (Array.isArray(e.series) ? e.series : []).slice(0, 10), igual = a => a.every(x=>x === a[0]);
+  const kg = s.map(x=>comNum(x.kg)), reps = s.map(x=>comNum(x.reps) || '—'), rir = s.map(x=>String(x.rir == null ? '' : x.rir).trim());
+  const u = (s.find(x=>x.u === 'lb') ? 'lb' : 'kg');
+  const v = !s.length ? '' : kg.some(x=>x && x !== '0') ? (igual(kg) ? kg[0] : kg.map(x=>x || '—').join(' · ')) + ' ' + u + ' × ' + reps.join(' · ')
+    : reps.join(' · ') + ' ' + tr('reps');
+  const rr = rir.some(Boolean) ? 'RIR ' + (igual(rir) ? rir[0] : rir.map(x=>x || '—').join(' · ')) : '';
+  return `<div class="com-ej"><div class="n">${esc(e.n)}${rr ? `<small>${esc(rr)}</small>` : ''}</div><div class="v">${esc(v)}</div></div>`;
+}
+function comCarreraHtml(c){
+  const it = [['Distancia', comNum(c.km) && comNum(c.km) !== '0' ? comNum(c.km) + ' km' : ''], ['Tiempo', String(c.tiempo || '')],
+              ['Ritmo', String(c.ritmo || '').replace(/\s*min\s*\/\s*km$/i, ' /km')]].filter(x=>x[1]);
+  return it.length ? `<div class="com-run">${it.map(x=>`<div><span class="sm">${tr(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</div>` : '';
+}
+/* «tú y N más» cuenta personas (decisión 20), no reacciones: el puente manda `gente` (cuántas distintas
+   reaccionaron). Sin ella (un puente que aún no la manda), lo más que se puede asegurar: el emoji con más
+   gente aparte de ella. */
+function comOtros(p){
+  const mias = Array.isArray(p.mias) ? p.mias : [], reac = p.reac || {}, g = parseInt(p.gente, 10);
+  if(p.gente !== '' && p.gente != null && !isNaN(g)) return Math.max(0, g - (mias.length ? 1 : 0));
+  return Math.max(0, ...COM_EMOJIS.map(e=>(parseInt(reac[e], 10) || 0) - (mias.indexOf(e) > -1 ? 1 : 0)));
+}
+/* Una publicación tal como la ve todo el mundo. o.previa = la de la hoja de compartir; o.borrar = en «Lo mío» */
+function comTarjeta(p, o){
+  o = o || {};
+  const d = p.datos || {}, ej = Array.isArray(d.ejercicios) ? d.ejercicios : [], ver = (o.previa || S.com.abre[p.id]) ? ej : ej.slice(0, 4);
+  const reac = p.reac || {}, mias = Array.isArray(p.mias) ? p.mias : [], n = e => parseInt(reac[e], 10) || 0;
+  const otros = comOtros(p), foto = comUrl(p.foto, 1000), racha = parseInt(p.racha, 10) || 0;
+  const cuerpo = (d.carrera ? comCarreraHtml(d.carrera) : '')
+    + (d.libre && d.libre.actividad ? `<div class="com-lib"><b>${esc(tr(String(d.libre.actividad)))}</b>${d.libre.min ? ' · ' + esc(comNum(d.libre.min)) + ' min' : ''}</div>` : '')
+    + ver.map(comEjHtml).join('')
+    + (ej.length > ver.length ? `<button class="com-mas" onclick="S.com.abre['${comIdJs(p.id)}'] = 1; pinta()">+ ${ej.length - ver.length} ${tr(ej.length - ver.length === 1 ? 'ejercicio más' : 'ejercicios más')}</button>` : '');
+  const q = S.com.quita === p.id;
+  return `<article class="com-t">
+    <div class="com-cab">${comAvatar(p.alias, p.foto_perfil)}
+      <div class="com-q"><b>${esc(p.alias || '')}${p.mia && !o.previa ? ` <span class="tu-et">· ${tr('tú')}</span>` : ''}</b>
+        <span class="sm">${esc(comFecha(p.fecha))} · ${esc(comTitTxt(p.titulo))}</span></div>
+      ${racha > 0 ? `<span class="com-racha" aria-label="${racha} ${tr(racha === 1 ? 'semana seguida' : 'semanas seguidas')}">🔥 ${racha} ${tr(racha === 1 ? 'semana' : 'semanas')}</span>` : ''}</div>
+    ${foto ? `<div class="com-ft"><img class="com-foto" src="${esc(foto)}" alt="${tr('Foto del entrenamiento')}" loading="lazy" referrerpolicy="no-referrer"
+        onerror="this.parentNode.remove()">${o.previa ? `<button class="com-ft-q" onclick="comQuitaFotoHoja()">${tr('Quitar foto')}</button>` : ''}</div>`
+      : o.previa ? `<button class="com-ft-v" onclick="comEligeFoto('hoja')">📷 ${tr('Tu foto (opcional)')}</button>` : ''}
+    ${cuerpo ? `<div class="com-cuerpo">${cuerpo}</div>` : ''}
+    <div class="com-reac">${COM_EMOJIS.map(e=>{ const on = mias.indexOf(e) > -1;
+      return `<button class="com-r${on ? ' on' : ''}" ${o.previa ? 'disabled' : `onclick="comReacciona('${comIdJs(p.id)}','${e}')"`} aria-pressed="${on}"
+        aria-label="${e} · ${n(e)}">${e} <span>${n(e)}</span></button>`; }).join('')}
+      ${mias.length && !o.previa ? `<span class="tu">${otros > 0 ? esc(tr('tú y {n} más').replace('{n}', otros)) : tr('tú')}</span>` : ''}</div>
+    ${o.borrar ? `<div class="com-pie"><button class="btn sm2${q ? ' peligro' : ''}" onclick="comBorraMio('${comIdJs(p.id)}')">${tr(q ? 'Sí, borrar' : 'Borrar')}</button></div>` : ''}
+  </article>`;
+}
+
+/* ---------- la pestaña ---------- */
+function vComunidad(){
+  const C = comCache(), st = S.com;
+  if(!C){
+    if(!st.cargando && !st.error) setTimeout(()=>comRefresca(true), 0);
+    if(st.cargando || !st.error) return `<div class="load"><div class="spin"></div>${tr('Cargando la comunidad…')}</div>`;
+    return `<div class="card"><b>${tr(st.sinRed ? 'Sin conexión.' : 'No se ha podido cargar la comunidad.')}</b>
+      <p class="sm" style="margin-top:6px">${tr('Vuelve a intentarlo en un rato.')}</p>
+      <button class="btn" style="margin-top:12px" onclick="S.com.error=''; comRefresca()">${tr('Reintentar')}</button></div>`;
+  }
+  if(C.excluida || C.noDisponible) return `<div class="card"><div class="lbl">${tr('Comunidad')}</div>
+    <p class="mut" style="margin-top:8px">${tr('La comunidad no está disponible.')}</p></div>`;
+  const aviso = st.sinRed ? `<p class="sm com-aviso">${tr('Sin conexión: ves lo último que se guardó en tu teléfono.')}</p>` : '';
+  return aviso + (C.yo ? vComMuro(C) : vComUnirse());
+}
+/* «Nombre I.» (contrato): la inicial del primer apellido, sin contar «de», «la»… («María de la Fuente» →
+   «María F.»). La misma lista que el puente (comAliasPorDefecto). */
+const COM_PARTICULAS = ['de', 'del', 'la', 'las', 'los', 'y', 'e', 'da', 'das', 'do', 'dos', 'di', 'van', 'von'];
+function comAliasDef(){
+  const n = String(campo('nombre') || (S.d && S.d.NOMBRE) || '').trim().split(/\s+/).filter(Boolean);
+  if(!n.length) return '';
+  const may = w => { const l = Array.from(w); return l[0].toUpperCase() + l.slice(1).join(''); };
+  const resto = n.slice(1).filter(w=>COM_PARTICULAS.indexOf(w.toLowerCase()) < 0);
+  return Array.from(may(n[0]) + (resto.length ? ' ' + Array.from(resto[0])[0].toUpperCase() + '.' : '')).slice(0, 24).join('');
+}
+function comAliasValida(a){
+  a = String(a || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  if(!a) return {error: tr('Escribe cómo quieres que te vean.')};
+  if(/salva/.test(norm(a))) return {error: tr('El nombre no puede llevar «Salva».')};
+  if(!/[\p{L}\p{N}]/u.test(a)) return {error: tr('Ese nombre no se puede usar. Prueba con otro.')};   // como el puente: alguna letra o cifra
+  return {alias: a};
+}
+/* El perfil que confirma el puente (unirse, perfil, auto devuelven `yo`); si no viene, lo que se mandó */
+const comYoDe = (d, base) => d && d.yo && typeof d.yo === 'object'
+  ? {alias: String(d.yo.alias || base.alias || ''), foto: String(d.yo.foto || ''), auto: !!d.yo.auto, alta: String(d.yo.alta || base.alta || '')} : base;
+function comCampoAlias(alias, fotoUrl){
+  return `<div class="com-yo-ed">${comAvatar(alias, fotoUrl, true)}<div style="flex:1;min-width:0">
+      <label class="sm" for="com_alias">${tr('Te verán como')}</label>
+      <input id="com_alias" class="campo" maxlength="24" value="${esc(alias)}" autocomplete="off" oninput="S.com.alias = this.value"></div></div>`;
+}
+function vComUnirse(){
+  const st = S.com, alias = st.alias != null ? st.alias : comAliasDef(), fu = st.foto ? st.foto.url : '';
+  return `<div class="card">
+    <div class="lbl" style="color:var(--verde)">${tr('Comunidad del Método')}</div>
+    <h2 style="margin-top:6px">${tr('Comparte lo que entrenas')}</h2>
+    <p class="mut" style="margin-top:8px">${tr('Un muro con los entrenamientos de quienes se unen al Método SALVA. Reacciona con 💪 🔥 👏 y comparte tus sesiones al terminarlas.')}</p>
+    <p class="com-dato">${tr('En la comunidad no se publica ningún dato personal: solo el título del entrenamiento, los ejercicios, las series, el peso, el RIR, la racha y la fecha.')}</p>
+    ${comCampoAlias(alias, fu)}
+    <p class="sm" style="margin-top:6px">${tr('Hasta 24 caracteres. Lo puedes cambiar cuando quieras.')}</p>
+    <div class="row wrap" style="margin-top:10px;gap:8px"><button class="btn sm2" onclick="comEligeFoto('perfil')">📷 ${tr(fu ? 'Cambiar foto' : 'Foto de perfil (opcional)')}</button>
+      ${fu ? `<button class="btn sm2" onclick="S.com.foto = null; pinta()">${tr('Quitar foto')}</button>` : ''}</div>
+    <label class="com-chk" style="margin-top:8px"><input type="checkbox" ${st.autoIni ? 'checked' : ''} onchange="S.com.autoIni = this.checked">
+      <span>${tr('Compartir siempre mis sesiones')}<small>${tr('Si no la marcas, al terminar cada sesión eliges si la compartes.')}</small></span></label>
+    ${st.msg ? `<p class="com-msg">${esc(st.msg)}</p>` : ''}
+    <button class="btn pri big" style="margin-top:12px" ${st.enviando ? 'disabled' : ''} onclick="comUnirse()">${tr(st.enviando ? 'Un momento…' : 'Unirme')}</button>
+    <p class="sm" style="margin-top:10px;text-align:center">${tr('Puedes borrar lo que compartas o salir cuando quieras.')}</p></div>`;
+}
+async function comUnirse(){
+  const st = S.com; if(st.enviando) return;
+  const a = comAliasValida(st.alias != null ? st.alias : comAliasDef());
+  if(a.error){ st.msg = a.error; pinta(); return; }
+  const p = {accion:'unirse', alias: a.alias, auto: !!st.autoIni, acepta: COM_ACEPTA};
+  if(st.foto) p.foto = {datos: st.foto.datos, tipo: st.foto.tipo};
+  st.enviando = true; st.msg = ''; pinta();
+  try{
+    const d = await comPost(p, st.foto ? 90000 : 30000);
+    const c = comCache() || {fijado: null, muro: []};
+    c.excluida = false; c.noDisponible = false;
+    c.yo = comYoDe(d, {alias: a.alias, foto: d.foto || '', auto: !!st.autoIni, alta: hoyISO()});   // nunca la foto local (data:) en el teléfono
+    comGuardaV(c);
+    const sinLaFoto = !!(p.foto && d.fotoError);
+    Object.assign(st, {alias: null, foto: null, autoIni: false, enviando: false, msg: '', tab: 'muro'});
+    pinta(); toast(tr(sinLaFoto ? '¡Ya estás en la comunidad! La foto no se pudo subir: pruébala otra vez desde «Editar perfil».' : '¡Ya estás en la comunidad!'));
+    comRefresca(true);
+  }catch(e){ st.enviando = false; st.msg = comErr(e); pinta(); }
+}
+function vComMuro(C){
+  const st = S.com, yo = C.yo, muro = Array.isArray(C.muro) ? C.muro : [], mio = muro.filter(p=>p.mia);
+  return `<button class="card com-yo" onclick="comAbrePerfil()" aria-expanded="${!!st.perfil}">
+      ${comAvatar(yo.alias, yo.foto, true)}<span class="com-q"><span class="sm">${tr('Te ven como')}</span><b>${esc(yo.alias)}</b></span>
+      <span class="sm">${tr(st.perfil ? 'Cerrar' : 'Editar perfil')}</span></button>
+    ${st.perfil ? vComPerfil(yo) : ''}
+    ${C.fijado && C.fijado.texto ? `<div class="card com-fij"><div class="lbl" style="color:var(--verde)">📌 ${tr('Fijado por Salva')}</div>
+      <p class="mut" style="margin-top:6px;white-space:pre-line">${esc(C.fijado.texto)}</p></div>` : ''}
+    <div class="com-seg" role="group" aria-label="${tr('Comunidad')}">${[['muro', 'Muro'], ['mio', 'Lo mío']].map(([k, t])=>
+      `<button aria-pressed="${st.tab === k}" onclick="S.com.tab = '${k}'; S.com.quita = null; pinta()">${tr(t)}${k === 'mio' && mio.length ? ' · ' + mio.length : ''}</button>`).join('')}</div>
+    ${st.tab === 'mio' ? (mio.length ? mio.map(p=>comTarjeta(p, {borrar: true})).join('')
+        + `<p class="sm" style="margin:4px 2px 0">${tr('Al borrar, desaparece para todo el mundo, con su foto.')}</p>`
+      : `<div class="card"><p class="mut">${tr('Todavía no compartiste nada. Al terminar una sesión, toca «Compartir» en la celebración, o después desde «Ya hechas» (⋯) en Hoy.')}</p></div>`)
+    : muro.length ? muro.map(p=>comTarjeta(p)).join('')
+    : `<div class="card"><p class="mut">${tr('Todavía nadie ha compartido nada. Al terminar tu próxima sesión, lo tuyo puede ser lo primero.')}</p></div>`}
+    <p class="sm" style="text-align:center;margin-top:10px">${tr('Se ve lo de los últimos 30 días.')}</p>`;
+}
+function comAbrePerfil(){ const st = S.com; st.perfil = !st.perfil; st.salir = false; st.alias = null; st.foto = null; st.quitarFoto = false; st.msg = ''; pinta(); }
+function vComPerfil(yo){
+  const st = S.com, alias = st.alias != null ? st.alias : yo.alias, fu = st.quitarFoto ? '' : st.foto ? st.foto.url : yo.foto;
+  return `<div class="card">
+    ${comCampoAlias(alias, fu)}
+    <div class="row wrap" style="margin-top:10px;gap:8px"><button class="btn sm2" onclick="comEligeFoto('perfil')">📷 ${tr(fu ? 'Cambiar foto' : 'Poner foto')}</button>
+      ${fu ? `<button class="btn sm2" onclick="S.com.foto = null; S.com.quitarFoto = true; pinta()">${tr('Quitar foto')}</button>` : ''}</div>
+    <label class="com-chk" style="margin-top:8px"><input type="checkbox" ${yo.auto ? 'checked' : ''} onchange="comCambiaAuto(this.checked)">
+      <span>${tr('Compartir siempre mis sesiones')}<small>${tr('Si no la marcas, al terminar cada sesión eliges si la compartes.')}</small></span></label>
+    ${st.msg ? `<p class="com-msg">${esc(st.msg)}</p>` : ''}
+    <button class="btn pri big" style="margin-top:12px" ${st.enviando ? 'disabled' : ''} onclick="comGuardaPerfil()">${tr(st.enviando ? 'Un momento…' : 'Guardar')}</button>
+    <div class="com-salir">${st.salir ? `<p class="mut">${tr('¿Sales de la comunidad? Dejas de ver el muro y lo tuyo deja de verse. Puedes volver cuando quieras.')}</p>
+        <button class="btn big peligro" style="margin-top:10px" ${st.enviando ? 'disabled' : ''} onclick="comSalir(true)">${tr('Salir y borrar todo lo que compartí')}</button>
+        <button class="btn big" style="margin-top:8px" ${st.enviando ? 'disabled' : ''} onclick="comSalir(false)">${tr('Salir sin borrar')}</button>
+        <button class="btn big" style="margin-top:8px;background:none" onclick="S.com.salir = false; pinta()">${tr('Cancelar')}</button>`
+      : `<button class="lnk" onclick="S.com.salir = true; pinta()">${tr('Salir de la comunidad')}</button>`}</div></div>`;
+}
+async function comGuardaPerfil(){
+  const st = S.com, c = comCache(); if(st.enviando || !c || !c.yo) return;
+  const p = {accion:'perfil'};
+  if(st.alias != null && st.alias.trim() !== c.yo.alias){ const a = comAliasValida(st.alias); if(a.error){ st.msg = a.error; pinta(); return; } p.alias = a.alias; }
+  if(st.foto) p.foto = {datos: st.foto.datos, tipo: st.foto.tipo};
+  else if(st.quitarFoto && c.yo.foto) p.quitarFoto = true;
+  if(!p.alias && !p.foto && !p.quitarFoto){ comAbrePerfil(); return; }
+  st.enviando = true; st.msg = ''; pinta();
+  try{
+    const d = await comPost(p, p.foto ? 90000 : 30000), x = comCache() || c, yo = Object.assign({}, x.yo || c.yo);
+    if(p.alias) yo.alias = p.alias;
+    if(p.foto) yo.foto = d.foto || ''; else if(p.quitarFoto) yo.foto = '';   // nunca la foto local (data:) en el teléfono
+    x.yo = comYoDe(d, yo); (x.muro || []).forEach(m=>{ if(m.mia){ m.alias = x.yo.alias; m.foto_perfil = x.yo.foto; } });
+    comGuardaV(x);
+    st.enviando = false; comAbrePerfil(); toast(tr('Perfil guardado.'));
+    if(p.foto) comRefresca(true);
+  }catch(e){ st.enviando = false; st.msg = comErr(e); pinta(); }
+}
+async function comSalir(borrarTodo){
+  const st = S.com; if(st.enviando) return;
+  st.enviando = true; st.msg = ''; pinta();
+  try{
+    await comPost({accion:'salir', borrarTodo: !!borrarTodo});
+    const c = comCache() || {}; c.yo = null; c.muro = []; comGuardaV(c);
+    if(borrarTodo) LS.set('com_hechas', {});
+    LS.set('com_cola', []); LS.set('com_pend', {});
+    Object.assign(st, {enviando: false, perfil: false, salir: false, tab: 'muro'});
+    pinta(); toast(tr(borrarTodo ? 'Saliste de la comunidad y se borró lo que compartiste.' : 'Saliste de la comunidad.'));
+  }catch(e){ st.enviando = false; st.msg = comErr(e); pinta(); }
+}
+/* Reaccionar manda `poner` (true / false): reintentar no deshace nada. Se ve al momento; si el puente dice
+   que no, vuelve a lo que el puente tiene. Con la respuesta, la cuenta al día (reac, mias, gente). */
+async function comReacciona(id, e){
+  if(COM_EMOJIS.indexOf(e) < 0) return;
+  const pon = quiere => { const c = comCache(), p = c && (c.muro || []).find(x=>x.id === id); if(!p) return false;
+    p.mias = Array.isArray(p.mias) ? p.mias : []; p.reac = p.reac || {};
+    const i = p.mias.indexOf(e), n = parseInt(p.reac[e], 10) || 0, nadie = !p.mias.length, g = parseInt(p.gente, 10);
+    if(quiere && i < 0){ p.mias.push(e); p.reac[e] = n + 1; if(nadie && !isNaN(g)) p.gente = g + 1; }
+    else if(!quiere && i > -1){ p.mias.splice(i, 1); p.reac[e] = Math.max(0, n - 1); if(!p.mias.length && !isNaN(g)) p.gente = Math.max(0, g - 1); }
+    comGuardaV(c); return true; };
+  const c0 = comCache(), p0 = c0 && (c0.muro || []).find(x=>x.id === id); if(!p0) return;
+  const k = id + ' ' + e, sw = S.com.sw[k] || (S.com.sw[k] = {}), tiene = Array.isArray(p0.mias) && p0.mias.indexOf(e) > -1;
+  if(!sw.va) sw.ok = tiene;   // lo que el puente tiene ahora
+  pon(!tiene); pinta();
+  try{
+    const d = await comInterruptor(k, !tiene, v => comPost({accion:'reaccionar', id: id, emoji: e, poner: v}));
+    if(d && d.reac && typeof d.reac === 'object'){
+      const c = comCache(), p = c && (c.muro || []).find(x=>x.id === id);
+      if(p){ p.reac = d.reac; if(Array.isArray(d.mias)) p.mias = d.mias; if(d.gente != null) p.gente = d.gente; comGuardaV(c); pinta(); }
+    }
+  }catch(err){ pon(!!err.vale); pinta(); toast(comErr(err)); }
+}
+async function comBorraMio(id){
+  const st = S.com;
+  if(st.quita !== id){ st.quita = id; pinta(); setTimeout(()=>{ if(S.com.quita === id){ S.com.quita = null; if(S.vista === 'comunidad') pinta(); } }, 5000); return; }
+  st.quita = null;
+  try{ await comBorra(id); pinta(); toast(tr('Borrada de la comunidad.')); }
+  catch(e){ pinta(); toast(comErr(e)); }
+}
+
+/* ---------- compartir después: el ⋯ de «Ya hechas» en Hoy ---------- */
+function comOpcionCierre(){
+  const c = CIERRE; if(!c || comFuera()) return '';
+  let b = null; try{ b = comBorradorDe(c.w, c.bl, c.dia); }catch(e){ b = null; }
+  if(!b || !b.hay) return '';
+  c.com = b;
+  const ya = comEstadoSesion(b), h = comHecha(b.clave);
+  if(LS.get('com_cola', []).some(x=>x.clave === b.clave)) return `<p class="mut2" style="margin:8px 0">⏳ ${tr(navigator.onLine === false
+    ? 'Se compartirá en cuanto haya conexión' : 'Se compartirá en cuanto se pueda')}</p>`;
+  if(ya === 'igual') return `<button class="op" onclick="comQuitaDesdeCierre('${comIdJs(h.id)}')">${c.quitaCom ? '✕ ' + tr('¿Quitarla de la comunidad? Toca otra vez')
+      : '✓ ' + tr('Ya está en la comunidad')}<small>${tr('Al quitarla, desaparece para todo el mundo.')}</small></button>`;
+  return `<button class="op" onclick="comDesdeCierre()">📣 ${tr(ya === 'nuevo' ? 'Compartir lo nuevo en la comunidad' : 'Compartir en la comunidad')}<small>${!comYo()
+    ? tr('Primero únete a la comunidad.') : ya === 'nuevo' ? tr('Reemplaza a lo que compartiste de esta sesión.') : tr('Eliges qué se ve antes de publicar.')}</small></button>`;
+}
+function comDesdeCierre(){
+  const b = CIERRE && CIERRE.com; cierraCierre(); if(!b) return;
+  if(!comYo()){ S.com.tab = 'muro'; irTab('comunidad'); return; }
+  comAbreHoja('hechas', false, b);
+}
+async function comQuitaDesdeCierre(id){
+  if(!CIERRE) return;
+  if(!CIERRE.quitaCom){ CIERRE.quitaCom = true; pintaCierre(); return; }
+  cierraCierre();
+  try{ await comBorra(id); toast(tr('Quitada de la comunidad.')); }catch(e){ toast(comErr(e)); }
+  pinta();
+}
+/* en cola, «Ya hechas» no tenía ⋯: uno que sólo comparte, si hay algo que compartir */
+function botonCom(w, bl, dia){
+  if(soloLectura() || comFuera()) return '';
+  let b = null; try{ b = comBorradorDe(w, bl, dia); }catch(e){}
+  if(!b || !b.hay) return '';
+  return `<button class="mas" aria-label="${tr('Compartir en la comunidad')} · ${esc(dia)}"
+    onclick="abreCierre('${esc(String(w && w.SEMANA || ''))}','${esc(bl)}','${esc(dia)}','com')">⋯</button>`;
 }
 function vProgreso(){
   const bl = bloqueDe(S.semana);
@@ -7237,23 +8302,36 @@ function vProgreso(){
 }
 
 /* ================= SEGUIMIENTO ================= */
+/* v5.74 (Salva, 30 nov, D-324): la PREGUNTA DE LA SEMANA de SEMANAS se ve en TODAS las apps. Antes solo
+   donde una pregunta fija decia «cambia cada semana» (3 de 21). Una por linea: la primera ocupa el hueco
+   «cambia cada semana» si lo hay; las demas van delante, como «Esta semana». Se contestan aparte. */
+const CAMBIA = /cambia cada semana|changes every week/;
+function preguntasSeg(sem){
+  const fijas = S.d.SEGUIMIENTO || [];
+  const foco = sem ? String(sem['NOTA DE LA SEMANA']||'') : '';
+  const deSem = sem ? String(sem['PREGUNTA DE LA SEMANA']||'').split(/\n+/).map(x=>x.trim()).filter(Boolean) : [];
+  const hueco = fijas.some(q=>CAMBIA.test(norm(q.PREGUNTA)));
+  const primera = hueco ? (deSem.shift() || foco) : '';
+  const base = fijas.map((q,i)=>({clave:'p'+(q['Nº']||i+1), cat:q['CATEGORÍA']||'',
+    txt: CAMBIA.test(norm(q.PREGUNTA)) && primera ? primera : q.PREGUNTA}));
+  const mias = deSem.map((t,i)=>({clave:'ps'+(i+1), tag:tr('Esta semana'), txt:t,
+    cat: 'Esta semana: ' + (t.length > 70 ? t.slice(0,68).replace(/\s+\S*$/,'') + '…' : t)}));   // la CATEGORÍA dice a que contesta (bandeja de Salva)
+  return mias.concat(base);
+}
+const nPregSeg = () => preguntasSeg(faltaCheckin() || S.semana).length;
 function vSeg(){
-  const qs2 = S.d.SEGUIMIENTO||[];
   const ant = faltaCheckin();
   const sem = ant || S.semana;
   const foco = sem ? (sem['NOTA DE LA SEMANA']||'') : '';
-  const pregFoco = sem ? (sem['PREGUNTA DE LA SEMANA']||'') : '';
   return `
   <div class="card"><h2 style="font-size:19px">${tr("Seguimiento semanal")}</h2>
     <p class="mut" style="margin-top:8px">${ant?`${tr("Estás respondiendo la")} <b>${tr('semana')} ${esc(ant.SEMANA)}</b>.`:tr("Es lo que me deja ajustar tu plan.")} ${tr("Escribe con libertad.")}</p></div>
   ${foco?`<div class="card"><div class="lbl">${tr("Foco de esa semana")}</div><p class="mut" style="margin-top:6px">${esc(foco)}</p></div>`:''}
   <div class="card">
-    ${qs2.map((q,i)=>{
-      const clave = 'p'+(q['Nº']||i+1);
-      const txt = norm(q.PREGUNTA).includes('cambia cada semana') && (pregFoco||foco) ? (pregFoco||foco) : q.PREGUNTA;
-      const cat = q['CATEGORÍA']||'';
+    ${preguntasSeg(sem).map(q=>{
+      const clave = q.clave, txt = q.txt, cat = q.cat;
       const n = (CHK[clave]||{}).n || 0;
-      return `<div class="q"><div class="t"><span class="tag">${esc(cat)}</span></div>
+      return `<div class="q"><div class="t"><span class="tag">${esc(q.tag || cat)}</span></div>
         <div class="t">${esc(txt)}</div>
         ${esEscala(txt)?`<div class="escala">${[1,2,3,4,5].map(x=>
           `<button class="${x===n?'on':''}" onclick="notaQ('${esc(clave)}','${esc(cat)}',${x})"
@@ -7490,7 +8568,7 @@ function notaQ(clave,cat,n){
 function vGuias(){
   const gs = S.d['GUÍAS']||[], grupos = {};
   gs.forEach(g=>{ (grupos[g.CLAVE] = grupos[g.CLAVE] || {t:g['TÍTULO'], filas:[]}).filas.push(g); });
-  const textos = (S.d.TEXTOS||[]).filter(t=>!norm(t.CLAVE).startsWith('intro') && !esAvisoSemana(t.CLAVE));
+  const textos = (S.d.TEXTOS||[]).filter(t=>!norm(t.CLAVE).startsWith('intro') && !norm(t.CLAVE).startsWith('doc_') && !esAvisoSemana(t.CLAVE));
   return `
   <div class="card flat"><button class="btn sm2" onclick="atras('plan')">${tr("← Mi plan")}</button></div>
   ${Object.keys(grupos).map(k=>{

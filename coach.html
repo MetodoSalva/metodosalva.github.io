@@ -46,8 +46,38 @@ textarea{min-height:76px;margin-top:8px}
 .msj.cliente{background:var(--sup2)}
 .msj .cita,.it .cita{font-size:12.5px;color:var(--txt3);border-left:3px solid var(--linea);padding-left:8px;margin-bottom:6px;white-space:pre-line}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:var(--fondo);
-  padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw}
+  padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;pointer-events:none}
 a{color:var(--verde)}
+/* Comunidad (24 nov) */
+.fil.envuelve{flex-wrap:wrap}
+.btn.peq{padding:6px 12px;font-size:14px}
+.btn.r{color:var(--rojo)}
+.tag{display:inline-block;flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:99px;padding:1px 8px;border:1px solid var(--linea);background:var(--sup);color:var(--txt2)}
+.tag.r,.tag.a{border-color:transparent}
+/* 24 nov: texto oscuro sobre el ambar (siempre) y sobre el rojo claro del modo oscuro: con blanco no se leia (2:1 y 3:1) */
+.tag.r{background:var(--rojo);color:#fff}
+.tag.a{background:var(--ambar);color:#121815}
+@media (prefers-color-scheme: dark){.tag.r{color:#121815}}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;background:var(--verde-s);color:var(--tinta);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.pub .cab{display:flex;gap:10px;align-items:center}
+.pub .quien{flex:1;min-width:0;overflow-wrap:anywhere}
+.pub .quien a{text-decoration:none}
+.pub .tit{font-weight:600;margin:10px 0 4px;overflow-wrap:anywhere}
+.pub .ej{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--linea);padding:7px 0;font-size:14.5px}
+.pub .ej>span:first-child{min-width:0;overflow-wrap:anywhere}
+.pub .ej .num{text-align:right;color:var(--txt2);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.pub .foto{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:10px;margin-top:10px;background:var(--sup2)}
+.pub .fotoc{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pub .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pub.nosale{background:var(--sup2);border-style:dashed}
+.fij{margin-top:8px;border-left:3px solid var(--verde-c);padding:2px 0 2px 10px;white-space:pre-line;overflow-wrap:anywhere}
+.cuenta{text-align:right;margin-top:2px}
+.mbr{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--linea);padding:11px 0}
+.mbr:first-child{border-top:0;padding-top:2px}
+.mbr>div{min-width:0;overflow-wrap:anywhere}
+.mbr .btn{white-space:nowrap;flex:none}
+select{font:inherit;width:100%;border:1px solid var(--linea);border-radius:10px;padding:9px 10px;background:var(--sup);color:var(--tinta)}
 </style>
 </head>
 <body>
@@ -70,15 +100,16 @@ const TIPO = {nota:'Nota del ejercicio', sesion:'Comentario de la sesión', segu
 const TIPO_CITA = {nota:'Tu nota', sesion:'Tu comentario de la sesión', seguimiento:'Tu seguimiento', video:'Tu vídeo', foto:'Tu foto del reloj', mensaje:'Tu mensaje', extra:'Tu entreno extra'};
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fecha = f => { const m = String(f||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? (+m[3]) + ' ' + MESES[+m[2]-1] : String(f||''); };
-function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(()=>d.remove(), 2600); }
+function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);
+  setTimeout(()=>d.remove(), Math.max(2600, String(t).length * 55)); }   // los largos, mas tiempo para leerlos
 
 /* 13 oct: con 20 clientes, la bandeja entera en una sola peticion tardaba mas de
    un minuto y el iPhone cortaba («Load failed»). Ahora se pide clienta a clienta,
    todas a la vez (unos segundos). La lista de clientas sale de la ultima lectura;
    una vez al dia, y si no hay lista, se pide tambien la bandeja entera por detras
    para enterarse de las altas nuevas. */
-const CLIENTAS_BASE = ['alexia','sergio','carlos','justine','diana','carmen','ben','smi',   // sin las pausadas ni Ignacio (D-277, 19 nov)
-  'sergiol','stephanie','jorge','juanpablo','anaperez','justo','salva','mariateresa','belen','mariana','sebastian','ruth','isidora','mikaela','lucila'];
+const CLIENTAS_BASE = ['alexia','sergio','carlos','justine','diana','carmen','ben','smi',   // sin las pausadas ni Ignacio (D-277, 19 nov; Jorge y Justo, D-294, 24 nov)
+  'sergiol','stephanie','juanpablo','anaperez','salva','mariateresa','belen','mariana','sebastian','isidora','mikaela','lucila','macarena'];   // Ruth en pausa (30 nov)
 const limpia = c => { c.items = (c.items || []).filter(i => !/^fotos~/.test(i.id) && !/prueba/i.test(i.id)); return c; };
 async function pide(extra){
   const r = await fetch(API + '?bandeja=1&dias=30&k=' + encodeURIComponent(S.k) + extra);
@@ -101,6 +132,7 @@ async function cargar(){
   if(fallos.length && nuevos.length) toast('No se pudieron leer ' + fallos.length + ' clientas; reintenta en un rato');
   S.cargando = false; pinta();
   if(!nuevos.length) return;
+  subeVistos();
   const ult = LS.get('entera', 0);
   if(Date.now() - ult > 86400000){
     pide('').then(d => {
@@ -111,15 +143,39 @@ async function cargar(){
     }, () => {});
   }
 }
-/* «Ya está»: visto sin escribirle (lo trataste por WhatsApp, o no pide respuesta). Se guarda en este movil. */
+/* «Ya está»: visto sin escribirle (lo trataste por WhatsApp, o no pide respuesta).
+   30 nov (Salva, D-324): «eso debe contar como respondido». Ademas de en este movil, se guarda en la hoja de ella
+   (MENSAJES, DE = visto; ella no lo ve) y el puente v4.15 lo cuenta como respondido en todas partes. Los «Ya está»
+   de antes, que solo estaban en este movil, se suben solos al abrir (subeVistos). */
 const vistos = () => LS.get('vistos', {});
+async function mandaVistos(cli, ids){
+  if(!ids.length) return true;
+  const d = new Date(), p = x => String(x).padStart(2,'0');
+  const f = d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  try{
+    const r = await fetch(API, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({cliente: cli, token: S.k, mensajes: ids.map((id, n) => ({id: 'vs~' + d.getTime() + '~' + n, fecha: f, de: 'visto', para: id, texto: '', cita: ''}))})});
+    const j = await r.json(); if(j.error) throw new Error(j.error);
+    const ok = LS.get('vistos_ok', {}); ids.forEach(id => { ok[cli + '|' + id] = 1; }); LS.set('vistos_ok', ok);
+    return true;
+  }catch(e){ return false; }        // se queda en el movil y sale en la proxima carga
+}
+async function subeVistos(){
+  if(S.subiendo) return; S.subiendo = true;
+  const ok = LS.get('vistos_ok', {}), v = vistos();
+  for(const c of (S.datos || [])){
+    const ids = (c.items || []).filter(i => !i.respondido && v[c.cliente + '|' + i.id] && !ok[c.cliente + '|' + i.id]).map(i => i.id);
+    if(ids.length) await mandaVistos(c.cliente, ids);
+  }
+  S.subiendo = false;
+}
 const pendItems = c => (c.items || []).filter(i => !i.respondido && !((i.tipo === 'video' || i.tipo === 'foto') && i.respuesta) && !vistos()[c.cliente + '|' + i.id]);
 function pendientes(c){ return pendItems(c).length; }
 function yaEsta(n){ const c = (S.datos || []).find(x => x.cliente === S.cliente); const it = pendItems(c)[n]; if(!it) return;
-  const v = vistos(); v[c.cliente + '|' + it.id] = 1; LS.set('vistos', v); pinta(); }
+  const v = vistos(); v[c.cliente + '|' + it.id] = 1; LS.set('vistos', v); it.visto = true; pinta(); mandaVistos(c.cliente, [it.id]); }
 function todoVisto(){ const c = (S.datos || []).find(x => x.cliente === S.cliente); if(!c) return;
   if(!confirm('¿Dar por vistas las ' + pendientes(c) + ' cosas sin responder de ' + (c.nombre || c.cliente) + '? No se le escribe nada.')) return;
-  const v = vistos(); pendItems(c).forEach(i => { v[c.cliente + '|' + i.id] = 1; }); LS.set('vistos', v); pinta(); }
+  const v = vistos(), ids = pendItems(c).map(i => i.id); ids.forEach(id => { v[c.cliente + '|' + id] = 1; }); LS.set('vistos', v); pinta(); mandaVistos(c.cliente, ids); }
 
 function vClave(){
   return `<div class="card"><h2>Tu clave</h2><p class="sm">La de entrenador. Se queda guardada en este móvil.</p>
@@ -132,6 +188,8 @@ function vLista(){
   return `<div class="card"><div class="row" style="justify-content:space-between">
       <div><h2>Bandeja</h2><p class="sm">${total ? total + ' cosas sin responder' : 'Todo respondido'} · últimos 30 días</p></div>
       <button class="btn" onclick="cargar()">Actualizar</button></div></div>
+    <button class="cli" onclick="abrirComunidad()"><span><b>Comunidad</b><br><span class="sm">${esc(comResumen())}</span></span>
+      <span class="badge ok">›</span></button>
     ${ds.map((c,i)=>`<button class="cli" onclick="abrirCliente('${esc(c.cliente)}')">
       <span><b>${esc(c.nombre || c.cliente)}</b>${c.error ? `<br><span class="sm">No se pudo leer: ${esc(c.error)}</span>` : ''}</span>
       <span class="badge ${pendientes(c) ? '' : 'ok'}">${pendientes(c) || '✓'}</span></button>`).join('')}`;
@@ -162,7 +220,7 @@ function vCliente(){
           ${it.tipo === 'foto' ? `<div id="f_${n}" style="margin:8px 0 0"><button class="btn" onclick="verFoto(${n})">Ver la foto aquí</button>${it.enlace ? ` <a href="${esc(it.enlace)}" target="_blank" rel="noopener">o en Drive</a>` : ''}</div>`
             : (it.enlace ? `<p style="margin:6px 0 0"><a href="${esc(it.enlace)}" target="_blank" rel="noopener">Ver el vídeo</a></p>` : '')}
           ${resp[it.id] ? `<div class="resp ${REACCIONES.indexOf(String(resp[it.id].TEXTO).trim()) > -1 ? 'emo' : ''}">${esc(resp[it.id].TEXTO)}<div class="sm">${resp[it.id].LEIDO ? 'leído ' + esc(resp[it.id].LEIDO) : 'sin leer'}</div></div>`
-            : (it.respuesta ? `<div class="resp">${esc(it.respuesta)}</div>` : '')}
+            : (it.respuesta ? `<div class="resp">${esc(it.respuesta)}</div>` : it.visto ? '<div class="resp"><span class="sm">✓ Ya está</span></div>' : '')}
           ${it.respondido ? '' : `<div class="reac">${REACCIONES.map(e => `<button onclick="responder(${n}, '${e}')" aria-label="Reaccionar ${e}">${e}</button>`).join('')}</div>
             <textarea id="r_${n}" placeholder="O escríbele"></textarea>
             <div class="row" style="margin-top:8px"><button class="btn pri" onclick="responder(${n})">Responder</button>
@@ -196,6 +254,8 @@ async function responder(n, emo){
   const it = n === null ? null : items[n];
   const el = document.getElementById(n === null ? 'suelto' : 'r_' + n);
   const tx = emo || (el ? el.value.trim() : ''); if(!tx){ toast('Escribe algo primero'); return; }
+  const clave = c.cliente + '|' + (it ? it.id : '') + '|' + tx; S.mandando = S.mandando || {};   // 30 nov: un segundo toque mientras sale no lo manda otra vez
+  if(S.mandando[clave]){ toast('Ya se está enviando…'); return; } S.mandando[clave] = 1; toast('Enviando…');
   const d = new Date(), p = x => String(x).padStart(2,'0');
   const m = { id: 'ms~' + d.getTime(), fecha: d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),
               de: 'salva', para: it ? it.id : '', texto: tx,
@@ -209,6 +269,344 @@ async function responder(n, emo){
     if(it) it.respondido = true;
     toast(emo ? 'Reacción enviada ' + emo : 'Enviado. Lo verá en «Mensajes».'); pinta();
   }catch(e){ if(el) el.disabled = false; toast('No se ha podido enviar: ' + (e.message || e)); }
+  finally{ setTimeout(()=>{ delete S.mandando[clave]; }, 3000); }
+}
+
+/* 24 nov: la Comunidad del Metodo (contrato del 23 nov, puente v4.15).
+   Lo que comparten sale al momento, sin pasar por ti (decision 13). Aqui ves el
+   muro entero (tambien lo que ocultaste), lo ocultas o lo vuelves a mostrar,
+   fijas un mensaje o reto arriba (decision 21; si no hay, no sale nada) y dejas
+   fuera a quien quieras (decision 22: columna COMUNIDAD de SALVA - Clientes).
+     GET  ?comunidad=1&coach=1&k=<clave>          (+ &foto=<id>: una foto que ya no es publica)
+     POST {token, comunidad: {coach: true, accion: fijar | quitarFijado | ocultar | excluir}}
+   Lo de la ultima lectura se guarda en este telefono para verlo al momento.
+   Revision del 24 nov:
+   - Una lectura que salio antes de un cambio tuyo no lo pisa: cada escritura sube
+     S.com.gen y, mientras hay una en camino (S.com.pend), no se lee; la lectura
+     vieja se tira y se vuelve a leer cuando ya esta escrito.
+   - Quien esta fuera y quien esta en pausa lo dice el puente (excluidas, pausadas),
+     nunca la memoria de este telefono: Salva puede escribir «no» a mano en COMUNIDAD.
+   - Lo oculto y lo de quien esta fuera deja de ser publico (contrato del 24 nov):
+     su foto no se pinta con el enlace de siempre, se pide con la clave (&foto=). */
+const COM_EMOJIS = ['💪', '🔥', '👏'];
+const COM_DIA = 86400000;
+const COM_MAX_FIJADO = 500;   // lo que guarda el puente (COM_MAX_FIJADO en comunidad.gs)
+const comCache = LS.get('com', null);
+S.com = { abierta: false, datos: comCache ? comCache.d : null, t: comCache ? comCache.t : 0, cargando: false, err: '',
+          filtro: 'muro', quien: '', n: 40, editando: false, borrador: '', otra: '', ocupado: {},
+          gen: 0, pend: 0, releer: false, fotos: {} };
+const comUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+const comNum = v => typeof v === 'number' ? String(v).replace('.', ',') : String(v == null ? '' : v).trim();
+const nombreDe = c => { const x = (S.datos || []).find(d => d.cliente === c); return x && x.nombre ? x.nombre : c; };
+const hoyISO = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const cuando = iso => { const t = Date.parse(iso || ''); if(!t) return fecha(iso); const d = new Date(t), p = x => String(x).padStart(2, '0');
+  return d.getDate() + ' ' + MESES[d.getMonth()] + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+const esOculta = p => String(p.estado || '').toLowerCase() === 'oculta' || p.oculta === true;
+const comLeyendo = () => S.com.cargando || S.com.releer;
+function comGuarda(){ LS.set('com', {t: S.com.t, d: S.com.datos}); }
+/* Todo lo que no se ha borrado, lo mas nuevo arriba. */
+function comPubs(){
+  return ((S.com.datos || {}).muro || []).filter(p => p && p.id && String(p.estado || '').toLowerCase() !== 'borrada')
+    .sort((a, b) => (Date.parse(b.publicada || '') || Date.parse(b.fecha || '') || 0) - (Date.parse(a.publicada || '') || Date.parse(a.fecha || '') || 0));
+}
+function comMiembros(){ const m = {}; ((S.com.datos || {}).miembros || []).forEach(x => { if(x && x.cliente) m[x.cliente] = x; }); return m; }
+/* Una lista del puente (excluidas, pausadas) como {cliente: 1}; null si no llega. */
+function comLista(k){
+  const d = S.com.datos || {}; if(!Array.isArray(d[k])) return null;
+  const s = {}; d[k].forEach(c => { if(c) s[c] = 1; }); return s;
+}
+/* Lo que hace falta para decidir que sale: fuera (COMUNIDAD = no), en pausa
+   (ACTIVO = no) y los miembros. Sin «excluidas», sabeExcl = false y se dice. */
+function comCtx(){
+  const excl = comLista('excluidas');
+  return {excl: excl || {}, sabeExcl: !!excl, pau: comLista('pausadas') || {}, sabePau: !!comLista('pausadas'), ms: comMiembros()};
+}
+const comActivo = m => String((m || {}).estado || '').toLowerCase() === 'activo';
+function comDentro(x){ return Object.keys(x.ms).filter(c => comActivo(x.ms[c]) && !x.excl[c] && !x.pau[c]).length; }
+/* Por que una publicacion no sale en el muro de las clientas (null = si sale). */
+function comMotivo(p, x){
+  if(esOculta(p)) return {tag: 'Oculta', cls: 'a', tx: 'La ocultaste: no sale en el muro.'};
+  if(x.excl[p.cliente]) return {tag: 'Fuera', cls: 'r', tx: 'La dejaste fuera de la comunidad: lo suyo no sale.'};
+  if(x.pau[p.cliente]) return {tag: 'En pausa', cls: '', tx: 'Está en pausa (ACTIVO = no): lo suyo no sale.'};
+  const m = x.ms[p.cliente];
+  if(m && String(m.estado || '').toLowerCase() === 'fuera') return {tag: 'Salió', cls: '', tx: 'Salió de la comunidad: lo suyo no sale.'};
+  const t = Date.parse(p.publicada || '') || Date.parse(String(p.fecha || '') + 'T12:00:00');
+  if(t && Date.now() - t > 30 * COM_DIA) return {tag: '+30 días', cls: '', tx: 'Tiene más de 30 días: ya no sale en el muro (se borra a los 90).'};
+  if(p.en_muro === false) return {tag: 'No sale', cls: '', tx: x.sabePau ? 'No sale en el muro de las clientas.' : 'No sale en el muro (¿está en pausa?).'};
+  return null;
+}
+function comResumen(){
+  const d = S.com.datos; if(!d) return 'El muro, lo fijado y quién está dentro';
+  const x = comCtx(), enMuro = comPubs().filter(p => !comMotivo(p, x)).length;
+  return enMuro + ' en el muro · ' + comDentro(x) + ' dentro' + (d.fijado ? ' · hay algo fijado' : '') + (x.sabeExcl ? '' : ' · no sé quién está fuera');
+}
+async function comCargar(){
+  if(S.com.cargando) return;
+  // Con un cambio en camino se lee cuando termine (comPost): ahora se leeria lo de antes.
+  if(S.com.pend){ S.com.releer = true; pinta(); return; }
+  S.com.cargando = true; S.com.releer = false; S.com.err = ''; pinta();
+  const g = S.com.gen;
+  try{
+    const r = await fetch(API + '?comunidad=1&coach=1&k=' + encodeURIComponent(S.k));
+    const j = await r.json(); if(j.error) throw new Error(j.error);
+    if(!j.COMUNIDAD) throw new Error('el puente no trae la comunidad (hace falta la v4.15)');
+    // Si mientras tanto cambiaste algo, esto puede ser de antes del cambio: se tira y se lee otra vez.
+    if(g !== S.com.gen || S.com.pend) S.com.releer = true;
+    else { S.com.datos = j.COMUNIDAD; S.com.t = Date.now(); comGuarda(); }
+  }catch(e){ if(g !== S.com.gen || S.com.pend) S.com.releer = true; else S.com.err = String(e.message || e); }
+  S.com.cargando = false;
+  if(S.com.releer && !S.com.pend) setTimeout(comCargar, 300);
+  pinta();
+}
+async function comPost(datos){
+  S.com.gen++; S.com.pend++;
+  try{
+    const r = await fetch(API, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({token: S.k, comunidad: Object.assign({coach: true}, datos)})});
+    const j = await r.json();
+    const x = (j && j.comunidad && typeof j.comunidad === 'object') ? j.comunidad : j;
+    if(j.error || x.error) throw new Error(j.error || x.error);
+    return x;
+  }finally{
+    S.com.pend--; S.com.gen++;
+    if(!S.com.pend && S.com.releer && !S.com.cargando) setTimeout(comCargar, 300);
+  }
+}
+async function comFijar(){
+  const el = document.getElementById('fijado');
+  const tx = (el ? el.value : S.com.borrador).trim();
+  if(!tx){ toast('Escribe algo primero'); return; }
+  if(S.com.ocupado.fijado) return;
+  S.com.borrador = el ? el.value : S.com.borrador; S.com.ocupado.fijado = 1; pinta();
+  try{
+    const r = await comPost({accion: 'fijar', texto: tx});
+    const f = (r.fijado && r.fijado.texto) ? r.fijado : {texto: tx, fecha: hoyISO()};
+    S.com.datos.fijado = f; S.com.editando = false; S.com.borrador = ''; comGuarda();
+    // el puente guarda 500 como mucho y quita < y >: si lo cambio, se dice
+    toast(Array.from(tx).length > COM_MAX_FIJADO ? 'Fijado, pero se guardó recortado a ' + COM_MAX_FIJADO + ' caracteres.'
+      : /[<>]/.test(tx) && !/[<>]/.test(f.texto) ? 'Fijado, sin los signos < y > (no se pueden guardar).'
+      : 'Fijado. Lo verán arriba del muro.');
+  }catch(e){ toast('No se ha podido fijar: ' + (e.message || e)); }
+  delete S.com.ocupado.fijado; pinta();
+}
+function comTecleo(el){ S.com.borrador = el.value; const c = document.getElementById('fijcuenta'); if(c) c.textContent = el.value.length + '/' + COM_MAX_FIJADO; }
+function comEditar(){ S.com.editando = true; S.com.borrador = ((S.com.datos || {}).fijado || {}).texto || ''; pinta();
+  const el = document.getElementById('fijado'); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+function comCancelar(){ S.com.editando = false; S.com.borrador = ''; pinta(); }
+async function comQuitarFijado(){
+  if(S.com.ocupado.fijado) return;
+  if(!confirm('¿Quitar lo fijado? Arriba del muro dejará de salir nada.')) return;
+  S.com.ocupado.fijado = 1; pinta();
+  try{ await comPost({accion: 'quitarFijado'}); S.com.datos.fijado = null; S.com.editando = false; comGuarda(); toast('Quitado. Arriba del muro ya no sale nada.'); }
+  catch(e){ toast('No se ha podido quitar: ' + (e.message || e)); }
+  delete S.com.ocupado.fijado; pinta();
+}
+/* Lo que se dice al ocultar o mostrar. «foto» es lo que contesta el puente (contrato
+   del 24 nov): 'privada' | 'publica' | '' (no lleva). Si no lo dice, no se da por hecho. */
+function comAvisoOcultar(estado, foto, conFoto){
+  if(estado === 'borrada') return 'Ella ya la había borrado.';
+  if(estado === 'oculta'){
+    if(foto === 'privada') return 'Oculta: ya no sale en el muro y la foto deja de ser pública.';
+    if(foto === 'publica') return 'Oculta: ya no sale en el muro. Ojo: Drive no dejó cerrar la foto, sigue abierta para quien tenga el enlace.';
+    if(conFoto && foto === undefined) return 'Oculta: ya no sale en el muro. Ojo: la foto sigue abierta para quien tenga el enlace (este puente todavía no la cierra).';
+    return 'Oculta: ya no sale en el muro.';
+  }
+  if(foto === 'privada') return 'Visible otra vez en el muro, pero Drive no dejó abrir la foto: no se verá.';
+  return 'Visible otra vez en el muro.';
+}
+async function comOcultar(id, oculta){
+  const busca = () => ((S.com.datos || {}).muro || []).find(x => x.id === id);
+  const p0 = busca();
+  if(!p0 || S.com.ocupado[id]) return;
+  const conFoto = !!comUrl(p0.foto);
+  S.com.ocupado[id] = 1; pinta();
+  try{
+    const r = await comPost({accion: 'ocultar', id: id, oculta: !!oculta});
+    const p = busca() || p0;
+    p.estado = r.estado || (oculta ? 'oculta' : 'visible'); delete p.oculta;
+    delete p.en_muro;   // el de la lectura ya no vale: ahora decide el estado (si no, al mostrar una que estaba oculta saldria «No sale»)
+    comGuarda();
+    toast(comAvisoOcultar(p.estado, r.foto, conFoto));
+  }catch(e){ toast('No se ha podido cambiar: ' + (e.message || e)); }
+  delete S.com.ocupado[id]; pinta();
+}
+async function comExcluir(c, fuera){
+  if(!c || S.com.ocupado['x~' + c]) return;
+  const nom = nombreDe(c);
+  const conFotos = comPubs().some(p => p.cliente === c && (comUrl(p.foto) || comUrl(p.foto_perfil)));
+  if(!confirm(fuera
+      ? '¿Dejar fuera de la comunidad a ' + nom + '?\n\nLo suyo deja de salir en el muro, sus fotos dejan de ser públicas y ella verá «La comunidad no está disponible.». No se borra nada y no se le avisa. Se apunta «no» en la columna COMUNIDAD de SALVA - Clientes (con copia antes).'
+      : '¿Volver a dejar entrar a ' + nom + '?\n\nPodrá ver la comunidad otra vez y, si sigue unida, lo suyo de los últimos 30 días vuelve a salir en el muro, con sus fotos (menos lo que ocultaste).')) return;
+  S.com.ocupado['x~' + c] = 1; pinta();
+  try{
+    const r = await comPost({accion: 'excluir', cliente: c, fuera: !!fuera});
+    const d = S.com.datos;
+    if(Array.isArray(d.excluidas)){ d.excluidas = d.excluidas.filter(x => x !== c); if(fuera) d.excluidas.push(c); }
+    (d.muro || []).forEach(p => { if(p && p.cliente === c) delete p.en_muro; });   // igual: ahora decide «excluidas»
+    if(fuera && S.com.otra === c) S.com.otra = '';
+    comGuarda();
+    toast(!fuera ? nom + ' puede volver a entrar.'
+      : typeof r.fotos === 'number' ? nom + ' queda fuera de la comunidad' + (r.fotos ? ' y sus fotos dejan de ser públicas.' : '.')
+      : nom + ' queda fuera de la comunidad.' + (conFotos ? ' Ojo: sus fotos siguen abiertas para quien tenga el enlace (este puente todavía no las cierra).' : ''));
+    if(r.aviso) alert('Ojo, el puente avisa: ' + r.aviso + (r.copia ? '\nCopia de antes: ' + r.copia : ''));
+  }catch(e){ toast('No se ha podido cambiar: ' + (e.message || e)); }
+  delete S.com.ocupado['x~' + c]; pinta();
+}
+/* Una foto que ya no es publica (oculta o de alguien que esta fuera), con tu clave.
+   Si el puente aun no sabe mandarla (&foto=), se prueba el enlace de siempre. */
+async function comVerFoto(id){
+  const p = comPubs().find(x => x.id === id); if(!p) return;
+  const f = S.com.fotos[id]; if(f && (f.cargando || f.src)) return;
+  S.com.fotos[id] = {cargando: true}; pinta();
+  try{
+    const r = await fetch(API + '?comunidad=1&coach=1&k=' + encodeURIComponent(S.k) + '&foto=' + encodeURIComponent(id));
+    const j = await r.json(); if(j.error) throw new Error(j.error);
+    const a = j.FOTO, mime = String((a && a.MIME) || 'image/jpeg');
+    if(a && a.DATOS && /^image\/[a-z0-9.+-]+$/i.test(mime) && /^[A-Za-z0-9+/=\s]+$/.test(String(a.DATOS))) S.com.fotos[id] = {src: 'data:' + mime + ';base64,' + String(a.DATOS).replace(/\s+/g, '')};
+    else if(comUrl(p.foto)) S.com.fotos[id] = {src: comUrl(p.foto), enlace: true};
+    else throw new Error('el puente no la manda');
+  }catch(e){ S.com.fotos[id] = {err: 'No se ha podido cargar: ' + (e.message || e)}; }
+  pinta();
+}
+function comFotoFallo(id){
+  const f = S.com.fotos[id] || {};
+  S.com.fotos[id] = {err: f.enlace ? 'No se ha podido cargar: ya no es pública y este puente todavía no sabe mandarla.' : 'No se ha podido cargar la foto.'};
+  pinta();
+}
+function comVerDe(c){ S.com.quien = c || ''; S.com.filtro = 'todo'; S.com.n = 40; pinta(); scrollTo(0, 0); }
+function comFiltro(f){ S.com.filtro = f; S.com.n = 40; pinta(); }
+
+function comSeries(ss){
+  ss = (ss || []).filter(s => s && typeof s === 'object'); if(!ss.length) return '';
+  // u es la unidad del peso (kg o lb); si el peso es texto («banda»), va tal cual
+  const peso = s => (s.kg === '' || s.kg == null) ? '' : /^\d+([.,]\d+)?$/.test(comNum(s.kg)) ? comNum(s.kg) + ' ' + (s.u || 'kg') : comNum(s.kg);
+  const reps = s => (s.reps === '' || s.reps == null) ? '–' : comNum(s.reps);
+  const p0 = peso(ss[0]);
+  if(ss.every(s => peso(s) === p0)) return p0 ? p0 + ' × ' + ss.map(reps).join(' · ') : ss.map(reps).join(' · ') + ' reps';
+  return ss.map(s => (peso(s) ? peso(s) + ' × ' : '') + reps(s)).join(' · ');
+}
+/* 26 nov (D-298): un RIR por serie y en su orden; antes se quitaban los repetidos y «2 · 2 · 1» salía «2 · 1» */
+function comRir(ss){
+  const r = (ss || []).filter(s => s && typeof s === 'object').map(s => (s.rir === '' || s.rir == null) ? '–' : comNum(s.rir));
+  if(!r.length || r.every(x => x === '–')) return '';
+  return 'RIR ' + (r.every(x => x === r[0]) ? r[0] : r.join(' · '));
+}
+function comAvatar(u, alias){
+  const f = comUrl(u);
+  return `<span class="av">${f ? `<img src="${esc(f)}" alt="" loading="lazy">` : esc((Array.from(String(alias || '?').trim())[0] || '?').toUpperCase())}</span>`;
+}
+/* La foto de una publicacion. Si esta oculta o ella esta fuera, ya no es publica:
+   no se pinta con su enlace (daria error), se pide con «Ver la foto». */
+function comFotoHtml(p, alias, x){
+  const u = comUrl(p.foto); if(!u) return '';
+  if(!esOculta(p) && !x.excl[p.cliente])
+    return `<a href="${esc(u)}" target="_blank" rel="noopener"><img class="foto" loading="lazy" src="${esc(u)}" alt="Foto de ${esc(alias)}"></a>`;
+  const f = S.com.fotos[p.id] || {};
+  if(f.src) return `<img class="foto" src="${esc(f.src)}" alt="Foto de ${esc(alias)}" data-id="${esc(p.id)}" onerror="comFotoFallo(this.dataset.id)">`;
+  return `<div class="fotoc"><button class="btn peq" data-id="${esc(p.id)}" ${f.cargando ? 'disabled' : ''} onclick="comVerFoto(this.dataset.id)">${f.cargando ? 'Cargando la foto…' : 'Ver la foto'}</button>
+    <span class="sm">${f.err ? esc(f.err) : 'Lleva foto.'}</span></div>`;
+}
+function vPub(p, x){
+  const m = x.ms[p.cliente] || {}, alias = p.alias || m.alias || p.cliente, oc = esOculta(p);
+  const mot = comMotivo(p, x), d = p.datos || {}, ocup = S.com.ocupado[p.id];
+  const ejs = (Array.isArray(d.ejercicios) ? d.ejercicios : []).filter(e => e && e.n);
+  const car = d.carrera && typeof d.carrera === 'object' ? d.carrera : null;
+  const lib = d.libre && typeof d.libre === 'object' ? d.libre : null;
+  const nom = nombreDe(p.cliente);
+  return `<div class="card pub ${mot ? 'nosale' : ''}">
+    <div class="cab">${comAvatar(p.foto_perfil, alias)}
+      <div class="quien"><b>${esc(alias)}</b>${nom && nom !== alias ? ` <a href="#" class="sm" data-c="${esc(p.cliente)}" onclick="comVerDe(this.dataset.c); return false">· ${esc(nom)}</a>` : ''}
+        <div class="sm">Entrenó el ${esc(fecha(p.fecha))}${p.publicada ? ' · publicada ' + esc(cuando(p.publicada)) : ''}${p.racha ? ' · racha ' + esc(comNum(p.racha)) : ''}</div></div>
+      ${mot ? `<span class="tag ${mot.cls}">${esc(mot.tag)}</span>` : ''}</div>
+    <div class="tit">${esc(p.titulo || 'Entrenamiento')}</div>
+    ${ejs.map(e => { const rir = comRir(e.series); return `<div class="ej"><span>${esc(e.n)}${rir ? `<br><span class="sm">${esc(rir)}</span>` : ''}</span><span class="num">${esc(comSeries(e.series))}</span></div>`; }).join('')}
+    ${car ? `<div class="ej"><span>Carrera</span><span class="num">${esc([car.km !== '' && car.km != null ? comNum(car.km) + ' km' : '', comNum(car.tiempo), comNum(car.ritmo)].filter(Boolean).join(' · '))}</span></div>` : ''}
+    ${lib ? `<div class="ej"><span>${esc(lib.actividad || 'Sesión libre')}</span><span class="num">${lib.min !== '' && lib.min != null ? esc(comNum(lib.min)) + ' min' : ''}</span></div>` : ''}
+    ${comFotoHtml(p, alias, x)}
+    ${mot ? `<p class="sm" style="margin:8px 0 0">${esc(mot.tx)}</p>` : ''}
+    <div class="pie"><span class="sm">${COM_EMOJIS.map(e => e + ' ' + (+((p.reac || {})[e]) || 0)).join(' &nbsp; ')}</span>
+      <button class="btn peq ${oc ? '' : 'r'}" data-id="${esc(p.id)}" ${ocup ? 'disabled' : ''} onclick="comOcultar(this.dataset.id, ${oc ? 'false' : 'true'})">${ocup ? 'Un momento…' : oc ? 'Mostrar' : 'Ocultar'}</button></div>
+  </div>`;
+}
+function vFijado(){
+  const f = (S.com.datos || {}).fijado, ocup = S.com.ocupado.fijado;
+  if(f && f.texto && !S.com.editando) return `<div class="card"><div class="row" style="justify-content:space-between"><b>Fijado arriba</b>
+      ${f.fecha ? `<span class="sm">desde el ${esc(fecha(f.fecha))}</span>` : ''}</div>
+    <div class="fij">${esc(f.texto)}</div>
+    <div class="row" style="margin-top:10px"><button class="btn peq" ${ocup ? 'disabled' : ''} onclick="comEditar()">Cambiar</button>
+      <button class="btn peq r" ${ocup ? 'disabled' : ''} onclick="comQuitarFijado()">${ocup ? 'Un momento…' : 'Quitar'}</button></div></div>`;
+  const hay = f && f.texto;
+  return `<div class="card"><b>Fijado arriba</b>
+    <p class="sm" style="margin:2px 0 0">${hay ? 'Lo que escribas sustituye a lo de ahora.' : 'Ahora no hay nada fijado: arriba del muro no sale nada.'} Lo que fijes lo verán todas, arriba del muro.</p>
+    <textarea id="fijado" maxlength="${COM_MAX_FIJADO}" oninput="comTecleo(this)" ${ocup ? 'disabled' : ''} placeholder="Por ejemplo: Reto de diciembre: todas las sesiones de tu plan, ni una más.">${esc(S.com.borrador)}</textarea>
+    <div class="sm cuenta" id="fijcuenta">${S.com.borrador.length}/${COM_MAX_FIJADO}</div>
+    <div class="row" style="margin-top:4px"><button class="btn pri" ${ocup ? 'disabled' : ''} onclick="comFijar()">${ocup ? 'Un momento…' : hay ? 'Guardar' : 'Fijar'}</button>
+      ${hay ? `<button class="btn" ${ocup ? 'disabled' : ''} onclick="comCancelar()">Cancelar</button>` : ''}</div></div>`;
+}
+function vMiembros(x, ps){
+  const excl = x.excl, ms = x.ms, pau = x.pau;
+  const lista = Object.keys(ms).map(c => ms[c]);
+  Object.keys(excl).forEach(c => { if(!ms[c]) lista.push({cliente: c, alias: '', nounida: true}); });
+  const n = {}; ps.forEach(p => { n[p.cliente] = (n[p.cliente] || 0) + 1; });
+  const rango = m => excl[m.cliente] ? 3 : !comActivo(m) ? 2 : pau[m.cliente] ? 1 : 0;
+  lista.sort((a, b) => rango(a) - rango(b) || String(a.alias || nombreDe(a.cliente)).localeCompare(String(b.alias || nombreDe(b.cliente)), 'es'));
+  const otras = (S.datos || []).filter(c => c && c.cliente && !ms[c.cliente] && !excl[c.cliente])
+    .sort((a, b) => String(a.nombre || a.cliente).localeCompare(String(b.nombre || b.cliente), 'es'));
+  return `<div class="card">${lista.length ? lista.map(m => {
+      const c = m.cliente, fuera = !!excl[c], salio = String(m.estado || '').toLowerCase() === 'fuera', nom = nombreDe(c), ocup = S.com.ocupado['x~' + c];
+      return `<div class="mbr"><div><b>${esc(m.alias || nom)}</b>${m.alias && nom !== m.alias ? ` <span class="sm">· ${esc(nom)}</span>` : ''}
+          ${fuera ? ' <span class="tag r">Fuera</span>' : salio ? ' <span class="tag">Salió</span>' : ''}${pau[c] ? ' <span class="tag">En pausa</span>' : ''}
+          <div class="sm">${m.nounida ? 'No se ha unido' : (m.alta ? 'Desde el ' + esc(fecha(m.alta)) + ' · ' : '') + (m.auto ? 'comparte siempre' : 'comparte a mano')}${n[c]
+            ? ` · <a href="#" style="white-space:nowrap" data-c="${esc(c)}" onclick="comVerDe(this.dataset.c); return false">${n[c]} ${n[c] === 1 ? 'publicación' : 'publicaciones'}</a>` : (m.nounida ? '' : ' · sin publicaciones')}</div></div>
+        <button class="btn peq ${fuera ? '' : 'r'}" data-c="${esc(c)}" ${ocup ? 'disabled' : ''} onclick="comExcluir(this.dataset.c, ${fuera ? 'false' : 'true'})">${ocup ? 'Un momento…' : fuera ? 'Volver a dejar entrar' : 'Dejar fuera'}</button></div>`;
+    }).join('') : '<p class="mut" style="margin:0">Todavía no se ha unido nadie.</p>'}</div>
+    ${otras.length ? `<div class="card"><b>Dejar fuera a alguien que no se ha unido</b>
+      <p class="sm" style="margin:2px 0 8px">No podrá entrar: verá «La comunidad no está disponible.».</p>
+      <select id="otra" onchange="S.com.otra=this.value"><option value="">Elige…</option>${otras.map(c => `<option value="${esc(c.cliente)}" ${S.com.otra === c.cliente ? 'selected' : ''}>${esc(c.nombre || c.cliente)}</option>`).join('')}</select>
+      <button class="btn peq r" style="margin-top:8px" ${S.com.otra && S.com.ocupado['x~' + S.com.otra] ? 'disabled' : ''}
+        onclick="S.com.otra ? comExcluir(S.com.otra, true) : toast('Elige a alguien primero')">${S.com.otra && S.com.ocupado['x~' + S.com.otra] ? 'Un momento…' : 'Dejar fuera'}</button></div>` : ''}`;
+}
+function vComunidad(){
+  const d = S.com.datos;
+  const cab = `<div class="row" style="margin-bottom:10px;flex-wrap:nowrap"><button class="btn" onclick="volverLista()">← Bandeja</button>
+      <h2 style="margin:0 0 0 6px;flex:1">Comunidad</h2>
+      ${d ? `<button class="btn" ${comLeyendo() ? 'disabled' : ''} onclick="comCargar()">Actualizar</button>` : ''}</div>`;
+  if(!d){
+    if(S.com.err) return cab + `<div class="card"><p>No se ha podido leer la comunidad: ${esc(S.com.err)}</p>
+      <p class="sm">Si el puente todavía no es la v4.15, la comunidad no está. La bandeja sigue funcionando igual.</p>
+      <button class="btn pri" onclick="comCargar()">Reintentar</button></div>`;
+    return cab + '<div class="card"><p class="mut">Leyendo la comunidad…</p></div>';
+  }
+  const x = comCtx(), ps = comPubs();
+  const conMot = ps.map(p => ({p: p, mot: comMotivo(p, x)}));
+  const nMuro = conMot.filter(y => !y.mot).length, nOc = ps.filter(esOculta).length;
+  const nDentro = comDentro(x);
+  const nMbr = Object.keys(x.ms).length + Object.keys(x.excl).filter(c => !x.ms[c]).length;
+  const f = S.com.filtro;
+  let vis = f === 'muro' ? conMot.filter(y => !y.mot) : f === 'ocultas' ? conMot.filter(y => esOculta(y.p)) : conMot;
+  if(S.com.quien) vis = vis.filter(y => y.p.cliente === S.com.quien);
+  const pag = vis.slice(0, S.com.n);
+  const nomQ = S.com.quien ? ((x.ms[S.com.quien] || {}).alias || nombreDe(S.com.quien)) : '';
+  return cab + `<div class="card"><p style="margin:0"><b>${nMuro}</b> en el muro · <b>${nOc}</b> ${nOc === 1 ? 'oculta' : 'ocultas'} · <b>${nDentro}</b> dentro</p>
+      <p class="sm" style="margin:2px 0 0">Sale al momento, sin pasar por ti. Aquí ocultas lo que no quieras que se vea.
+        ${comLeyendo() ? 'Actualizando…' : S.com.err ? 'No se pudo actualizar (' + esc(S.com.err) + '): es lo de la última vez' + (S.com.t ? ', ' + esc(cuando(new Date(S.com.t).toISOString())) : '') + '.' : ''}</p>
+      ${x.sabeExcl ? '' : '<p class="sm" style="margin:6px 0 0"><b>No sé quién está fuera: hace falta el puente v4.15.</b> Hasta entonces nadie sale como «Fuera», aunque lo esté.</p>'}</div>
+    ${vFijado()}
+    <div class="fil envuelve"><button class="${f==='muro'?'on':''}" onclick="comFiltro('muro')">Muro ${nMuro}</button>
+      <button class="${f==='ocultas'?'on':''}" onclick="comFiltro('ocultas')">Ocultas ${nOc}</button>
+      <button class="${f==='todo'?'on':''}" onclick="comFiltro('todo')">Todo ${ps.length}</button>
+      <button class="${f==='miembros'?'on':''}" onclick="comFiltro('miembros')">Miembros ${nMbr}</button></div>
+    ${f === 'miembros' ? vMiembros(x, ps) : `
+      ${S.com.quien ? `<p class="sm" style="margin:-4px 0 10px">Solo lo de <b>${esc(nomQ)}</b> · <a href="#" onclick="S.com.quien=''; pinta(); return false">ver a todas</a></p>` : ''}
+      ${f === 'todo' && !S.com.quien ? '<p class="sm" style="margin:-4px 0 10px">También lo que no sale: lo oculto, lo de quien salió, está fuera o en pausa y lo de más de 30 días. Lo que ella borra ya no está.</p>' : ''}
+      ${pag.length ? pag.map(y => vPub(y.p, x)).join('')
+        : `<div class="card"><p class="mut" style="margin:0">${f === 'ocultas' ? 'No hay nada oculto.' : f === 'muro' ? 'El muro está vacío.' : 'No hay publicaciones.'}</p></div>`}
+      ${vis.length > pag.length ? `<button class="btn" style="width:100%" onclick="S.com.n += 40; pinta()">Ver más (quedan ${vis.length - pag.length})</button>` : ''}`}`;
+}
+function abrirComunidad(){
+  S.yLista = scrollY; S.com.abierta = true; S.com.filtro = 'muro'; S.com.quien = ''; S.com.n = 40; S.com.editando = false;
+  try{ history.pushState({com: 1}, ''); }catch(e){}
+  pinta(); scrollTo(0, 0); comCargar();
 }
 function pinta(){
   const app = document.getElementById('app');
@@ -217,7 +615,8 @@ function pinta(){
   if(S.err && !S.datos){ app.innerHTML = `<div class="card"><p>No se ha podido leer: ${esc(S.err)}</p>
     <div class="row"><button class="btn pri" onclick="cargar()">Reintentar</button>
     <button class="btn" onclick="S.k=''; LS.set('k',''); pinta()">Cambiar la clave</button></div></div>`; return; }
-  app.innerHTML = (S.cargando ? '<p class="sm">Actualizando…</p>' : '') + (S.cliente ? vCliente() : vLista());
+  app.innerHTML = S.cliente ? (S.cargando ? '<p class="sm">Actualizando…</p>' : '') + vCliente()
+    : S.com.abierta ? vComunidad() : (S.cargando ? '<p class="sm">Actualizando…</p>' : '') + vLista();
 }
 /* 13 oct (Salvador): dentro de una clienta, deslizar el dedo de lado vuelve a la
    bandeja, a la misma altura en la que estaba. Tambien el gesto de atras del movil. */
@@ -227,15 +626,15 @@ function abrirCliente(id){
   pinta(); scrollTo(0, 0);
 }
 function volverLista(desdeHistoria){
-  if(!S.cliente) return;
-  if(!desdeHistoria && history.state && history.state.c){ history.back(); return; }
-  S.cliente = null; pinta(); scrollTo(0, S.yLista || 0);
+  if(!S.cliente && !S.com.abierta) return;
+  if(!desdeHistoria && history.state && (history.state.c || history.state.com)){ history.back(); return; }
+  S.cliente = null; S.com.abierta = false; pinta(); scrollTo(0, S.yLista || 0);
 }
 addEventListener('popstate', () => volverLista(true));
 let toque = null;
 addEventListener('touchstart', e => {
   const t = e.target;
-  toque = (!S.cliente || e.touches.length > 1 || /^(TEXTAREA|INPUT)$/.test(t.tagName)) ? null
+  toque = (!(S.cliente || S.com.abierta) || e.touches.length > 1 || /^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName)) ? null
         : {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now()};
 }, {passive: true});
 addEventListener('touchend', e => {
