@@ -249,6 +249,28 @@ td.d,th.d{text-align:right}
 .mbr>div{min-width:0;overflow-wrap:anywhere}
 .mbr .btn{white-space:nowrap;flex:none}
 
+/* alimentación (pantalla 9): señales, alergias y lo escrito a mano, arriba y marcado */
+.ali-ojo{border:1px solid var(--ambar);border-left-width:5px;background:var(--ambar-s);color:var(--tinta);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.ali-ojo>.tipo{color:var(--ambar-t)}
+.ali-ojo ul,.ali-mal ul,.ali-pl ul{margin:6px 0 0;padding-left:18px}
+.ali-ojo li,.ali-mal li,.ali-pl li{margin:4px 0;overflow-wrap:anywhere;white-space:pre-line}
+.ali-ojo .tag.a,.ali-res .mano .tag.a{border-color:currentColor}
+.ali-ojo .sm{color:var(--txt2)}
+.ali-pl{border:1px solid var(--linea);border-radius:12px;padding:12px;margin:10px 0}
+.ali-pl>.row.sep{flex-wrap:nowrap;align-items:flex-start}
+.ali-pl .dat>span:last-child{max-width:62%}
+.ali-res .dat{align-items:flex-start}
+.ali-res .dat>span:last-child{max-width:64%;white-space:pre-line}
+.ali-res .dat.mano{background:var(--ambar-s);margin:0 -8px;padding:9px 8px;border-radius:8px;border-top-color:transparent}
+.ali-res .dat.mano>span:first-child{color:var(--ambar-t)}
+.ali-t{font-size:14px;font-weight:700;margin:14px 0 4px}
+.ali-mal{border-left:5px solid var(--rojo);background:var(--rojo-s);color:var(--tinta);border-radius:10px;padding:10px 12px;font-size:14px}
+dialog .ali-ojo{margin:0;font-size:14px}
+dialog textarea.cod{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:130px}
+button.cli{font:inherit}
+@media (min-width:900px){section.sec[id]{scroll-margin-top:106px}}
+@media (min-width:1180px){.ali-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}}
+
 /* hoja que sube desde abajo */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;border-radius:18px 18px 0 0;background:var(--sup);color:var(--tinta)}
 dialog::backdrop{background:rgba(10,16,13,.5)}
@@ -590,6 +612,7 @@ function aplicaInicio(j, g){
   else { const x = j.crm || {}; C.crm = CRM0(); Object.keys(C.crm).forEach(h => { C.crm[h] = (Array.isArray(x[h]) ? x[h] : []).filter(f => f && String(f.ESTADO || '') !== 'borrado'); }); C.dinero = true; }
   if(!viejo || !C.soli) C.soli = Array.isArray(j.solicitudes) && !j.solicitudes_motivo ? j.solicitudes.map(normSoli) : null;
   C.aviso = String(j.aviso || ''); C.marcas = j.marcas && typeof j.marcas === 'object' ? j.marcas : null;
+  if(!viejo || !C.ali) C.ali = j.alimentacion && typeof j.alimentacion === 'object' && !Array.isArray(j.alimentacion) ? j.alimentacion : null;
   const rs = j.resumen && typeof j.resumen === 'object' ? j.resumen : {};
   Object.keys(rs).forEach(c => { const mio = C.res[c], x = rs[c]; if(!x || typeof x !== 'object') return;
     if(!mio || tms(x.t) > tms(mio.t)) meteRes(c, x);
@@ -809,8 +832,8 @@ async function verFoto(cli, id){
 
 /* ===================== AVISOS: quien necesita algo de ti (criterio nuestro: los plazos no salen del metodo) ===================== */
 const PLAZO = {cobro: 14, bloque: 14, anota: 5, anotaMal: 10, comp: 21, viaje: 21, vieja: 48, molestia: 7, papeles: 5};
-const TIPOS = {molestia: 'Molestias', cobro: 'Cobros', pregunta: 'Preguntas de más de 48 h', anota: 'No anotan', seg: 'Seguimientos', bloque: 'Bloques', papel: 'PAR-Q+ y entrevista', cita: 'Agenda', comp: 'Competiciones', viaje: 'Viajes', record: 'Récords', soli: 'Solicitudes', lectura: 'Sin leer'};
-const TIPO1 = {molestia: 'Molestia', cobro: 'Cobro', pregunta: 'Pregunta', anota: 'No anota', seg: 'Seguimiento', bloque: 'Bloque', papel: 'Papeles', cita: 'Agenda', comp: 'Competición', viaje: 'Viaje', record: 'Récord', soli: 'Solicitud', lectura: 'Sin leer'};
+const TIPOS = {molestia: 'Molestias', cobro: 'Cobros', pregunta: 'Preguntas de más de 48 h', anota: 'No anotan', seg: 'Seguimientos', bloque: 'Bloques', papel: 'PAR-Q+ y entrevista', cita: 'Agenda', comp: 'Competiciones', viaje: 'Viajes', record: 'Récords', soli: 'Solicitudes', ali: 'Alimentación', lectura: 'Sin leer'};
+const TIPO1 = {molestia: 'Molestia', cobro: 'Cobro', pregunta: 'Pregunta', anota: 'No anota', seg: 'Seguimiento', bloque: 'Bloque', papel: 'Papeles', cita: 'Agenda', comp: 'Competición', viaje: 'Viaje', record: 'Récord', soli: 'Solicitud', ali: 'Alimentación', lectura: 'Sin leer'};
 const NIV = ['Urgente', 'Hoy', 'Esta semana', 'Más adelante'];
 const nivel = n => n < 0 ? 0 : n === 0 ? 1 : n <= 7 ? 2 : 3;
 const posp = () => LS.get('pospuestos', {});
@@ -852,6 +875,8 @@ function avisos(){
       const rec = (r.records || []).filter(x => x.nuevo && !F[kRec(cli, x)]);
       if(rec.length) pon({...b, id: 'rec~' + cli + rec.map(x => x.fecha).sort().pop(), tipo: 'record', niv: 2, f: rec[0].fecha, que: esc(nomEj(recTop(rec))) + ', ' + esc(txRec(recTop(rec))) + (rec.length > 1 ? ' <span class="sm">y ' + (rec.length - 1) + ' más en su ficha</span>' : ''), cu: plu(rec.length, 'récord nuevo', 'récords nuevos'), bt: [['Felicitar', 'felicitar']], fu: 'Sale solo de REGISTRO: más kg, o más reps con los mismos kg, en los últimos 14 días.'});
     } else if(C.fallos[cli]) pon({...b, id: 'lect~' + cli, tipo: 'lectura', niv: 2, f: h, que: 'Su hoja no se pudo leer', cu: 'ahora', bt: [['Reintentar', 'releer']], fu: esc(C.fallos[cli])});
+    const al = (C.ali || {})[cli];
+    if(aliPorMirar(al)) pon({...b, id: 'ali~' + cli + al.enviada + (al.enviada_hora || ''), tipo: 'ali', niv: -faltan(al.enviada) >= 5 ? 0 : 1, f: al.enviada, que: 'Envió su cuestionario de alimentación', cu: rel(al.enviada), bt: [['Ver', 'aliVer']], fu: 'Sale solo cuando llega su cuestionario, sin nada de lo que contestó. Se quita al pegar su plan. Rojo a los 5 días: se le dijo de 2 a 5.'});
     if(!papelOk(fp.PARQ) || !papelOk(fp.ENTREVISTA)) sinPapeles.push({p, fp, que: [!papelOk(fp.PARQ) && 'PAR-Q+', !papelOk(fp.ENTREVISTA) && 'entrevista'].filter(Boolean).join(' y ')});
     if(p.evento && /\d{4}-\d\d-\d\d/.test(typeof p.evento === 'string' ? p.evento : JSON.stringify(p.evento))){
       const ev = typeof p.evento === 'string' ? p.evento : JSON.stringify(p.evento), f = ev.match(/\d{4}-\d\d-\d\d/)[0], d = faltan(f);
@@ -1131,7 +1156,7 @@ function vFicha(p){
       ${porSesion(cli) ? `<p class="sm" style="margin-top:8px">${txSesMes(cli)}</p>` : ''}
       ${A.length ? A.map(a => `<div class="lin"><div><span class="tipo">${TIPO1[a.tipo]}</span> <span class="sm">· ${esc(a.cu)}</span><div class="mut">${a.que}</div></div><div>${a.bt[0][1] === 'ficha' || a.bt[0][1] === 'escribir' ? '' : botones({...a, bt: a.bt.slice(0, 1)}, true)}</div></div>`).join('') : act && hay ? '<p class="sm" style="margin-top:10px">No tiene nada pendiente.</p>' : ''}
       ${fuente('Días sin entrenar: desde la última fila «realizada» de REGISTRO. Seguidos: hasta hoy o ayer. Semana cumplida: todas las sesiones no opcionales, o 3 días o más. Criterio nuestro.')}</section>
-   <div class="saltos"><div class="fil" style="margin-bottom:0" role="group" aria-label="Ir a" data-scr="saltos">${hay ? salto('f-cal', 'Calendario') + salto('f-rec', 'Récords') + salto('f-ses', 'Sesiones') : ''}${c ? salto('f-preg', 'Preguntas' + (pd.length ? ' ' + pd.length : '')) : ''}${hay ? salto('f-seg', 'Seguimientos') : ''}${salto('f-cob', 'Cobros')}${salto('f-ag', 'Agenda')}${salto('f-not', 'Notas')}</div></div>
+   <div class="saltos"><div class="fil" style="margin-bottom:0" role="group" aria-label="Ir a" data-scr="saltos">${hay ? salto('f-cal', 'Calendario') + salto('f-rec', 'Récords') + salto('f-ses', 'Sesiones') : ''}${c ? salto('f-preg', 'Preguntas' + (pd.length ? ' ' + pd.length : '')) : ''}${hay ? salto('f-seg', 'Seguimientos') : ''}${salto('f-cob', 'Cobros')}${salto('f-ag', 'Agenda')}${salto('f-not', 'Notas')}${C.ali && !p.sinApp ? salto('f-ali', 'Alimentación') : ''}</div></div>
    <div class="secs">
    ${hay ? sec('Calendario', r.sem28 != null ? `<span class="sm">${esc(r.sem7)} en 7 días · ${esc(r.sem28)} en 28</span>` : '', vCalendario(cli) + (cum.length ? `<div style="margin-top:12px"><span class="mut">Sesiones hechas por semana</span> <span class="sm">(8 semanas, sin opcionales)</span><div class="cons">${cum.slice(-8).map(x => { const pc = num(x.plan) ? Math.min(100, Math.round(100 * x.hechas / x.plan)) : 0; return `<div title="${esc(x.hechas)} de ${esc(x.plan)}"><div class="pista" aria-hidden="true"><i style="height:${pc}%"></i></div><b>${esc(x.hechas)}/${esc(x.plan)}</b><br>${esc(semTxt(x.sem))}</div>`; }).join('')}</div></div>` : ''), 'Sale solo: REGISTRO contra SEMANA. Calendario: 12 semanas. Cumplimiento: las últimas 8, sin contar opcionales.', 'f-cal') : ''}
    ${hay ? sec('Récords', rec.some(x => x.nuevo && !felic()[kRec(cli, x)]) && act ? btn('Felicitar', 'felicitar', {id: cli}, 'pri') : '', rec.length ? rec.slice(0, nRec).map(x => dato(`<b style="color:var(--tinta)">${esc(x.ej)}</b>${x.nuevo ? ' <span class="tag v">Nuevo</span>' : ''}<br><span class="sm">${fc(x.fecha)}${x.antes ? ' · antes ' + esc(txRec(x.antes)) + (x.antes.fecha ? ' (' + fc(x.antes.fecha) + ')' : '') : ''}</span>`, `<b class="nw">${esc(txRec(x))}</b>`)).join('') + (rec.length > nRec ? `<button type="button" class="btn peq" style="width:100%;margin-top:8px" data-a="masRec"${at({id: cli})}>Ver más (quedan ${rec.length - nRec})</button>` : '') : '<p class="sm">Todavía no hay.</p>', 'Sale solo de REGISTRO: más kg; a igual kg, más reps; sin kg, más reps. «Nuevo»: últimos 14 días.', 'f-rec') : ''}
@@ -1155,7 +1180,8 @@ function vFicha(p){
    ${p.sinApp && clase(cli) === 'posible' ? '' : sec('Papeles', '', papel('PARQ', 'PAR-Q+') + papel('CONSENTIMIENTO', 'Consentimiento') + papel('ENTREVISTA', 'Entrevista') + dato('Revisión de salud', btn(si(fp.REVISION) ? 'Sí' : 'No', 'rev', {id: cli})) + '<p class="sm" style="margin-top:6px">Sólo la fecha. El detalle está en su ficha del método.</p>', 'Lo marcas tú. PERSONAS.')}
    ${sec('Datos y enlaces', btn('Cambiar', 'datos', {id: cli}), (fp.TELEFONO ? dato('Teléfono', tel.length > 7 ? `<a href="https://wa.me/${tel}" target="_blank" rel="noopener noreferrer" class="ln">${esc(fp.TELEFONO)}</a>` : esc(fp.TELEFONO)) : '') + (fp.EMAIL ? dato('Correo', esc(fp.EMAIL)) : '') + (fp.INSTAGRAM ? dato('Instagram', esc(fp.INSTAGRAM)) : '') + (fp.ORIGEN ? dato('Llegó por', esc(fp.ORIGEN)) : '') + (esF(fp.BAJA) ? dato('Baja', fc(fp.BAJA) + (fp.MOTIVO_BAJA ? '<br><span class="sm">' + esc(fp.MOTIVO_BAJA) + '</span>' : '')) : '')
       + `<div class="row" style="margin-top:8px">${app ? `<a class="btn peq" href="${esc(app)}" target="_blank" rel="noopener noreferrer">Su app</a>` : ''}${hojaU ? `<a class="btn peq" href="${esc(hojaU)}" target="_blank" rel="noopener noreferrer">Su hoja</a>` : ''}</div>`, p.sinApp ? 'Lo escribes tú. PERSONAS.' : 'El enlace a su app va sin su clave. El estado (activa, pausa) se cambia donde siempre: SALVA - Clientes.')}
-   </div>`;
+   </div>
+   ${vAliFicha(p)}`;
 }
 const porSesion = cli => { const f = filaP(cli), p = pers(cli); return esAct(p) && (f.CADA === 'sesion' || clase(cli) === 'metropolitan'); };
 function sesMes(cli, m){ return C.crm.MOVIMIENTOS.filter(x => x.TIPO === 'sesion' && (!cli || String(x.CLIENTE) === cli) && String(x.FECHA || '').slice(0, 7) === m); }
@@ -1263,10 +1289,11 @@ function vMas(b, x){
   if(b === 'agenda' && conCrm()) return `<div class="estrecho">${cab('Agenda', btn('+ Añadir', 'agNueva', {}, 'pri'))}${vAgenda()}</div>`;
   if(b === 'seguimientos' && conCrm()) return `<div class="estrecho">${cab('Seguimientos')}${vSeguimientos()}</div>`;
   if(b === 'exportar' && conCrm()) return `<div class="estrecho">${cab('Exportar cobros')}${vExportar()}</div>`;
+  if(b === 'alimentacion' && conCrm()) return `<div class="estrecho">${cab('Alimentación')}${vAliLista()}</div>`;
   const fal = activas().filter(p => (C.res[p.cliente] || {}).falta_checkin).length, nv = (C.soli || []).filter(s => s.estado === 'Nueva').length, ag = agenda().filter(a => esF(a.DESDE) && !si(a.HECHO) && faltan(a.DESDE) <= 7).length;
   const it = (h, t, d, n, cls) => `<a class="cli" href="#mas/${h}"><span><b>${t}</b><br><span class="sm">${d}</span></span><span class="badge ${n ? cls || 'n1' : ''}">${n || '›'}</span></a>`;
   return `<div class="estrecho"><h2 style="margin-bottom:10px">Más</h2>${conCrm() ? it('seguimientos', 'Seguimientos', 'Quién respondió esta semana y quién falta', fal) + it('solicitudes', 'Solicitudes de la web', C.soli ? plu(C.soli.filter(abierta).length, 'abierta', 'abiertas') : 'No se pueden leer ahora', nv, 'n0') + it('agenda', 'Agenda', 'Llamadas, competiciones, viajes', ag) : ''}
-    ${it('comunidad', 'Comunidad', esc(comResumen()), 0)}${conCrm() ? it('exportar', 'Exportar cobros', 'Un archivo CSV para tu hoja de cálculo', 0) : ''}${it('ajustes', 'Ajustes', 'Tu clave, claro u oscuro, importes', 0)}</div>`;
+    ${conCrm() && C.ali ? it('alimentacion', 'Alimentación', 'Cuestionarios y planes de cada persona', activas().filter(p => aliPorMirar(C.ali[p.cliente])).length) : ''}${it('comunidad', 'Comunidad', esc(comResumen()), 0)}${conCrm() ? it('exportar', 'Exportar cobros', 'Un archivo CSV para tu hoja de cálculo', 0) : ''}${it('ajustes', 'Ajustes', 'Tu clave, claro u oscuro, importes', 0)}</div>`;
 }
 function vSeguimientos(){
   const P = activas().sort((a, b) => String(a.nombre || a.cliente).localeCompare(String(b.nombre || b.cliente), 'es')), ult = p => ((C.res[p.cliente] || {}).checkin || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
@@ -1708,6 +1735,278 @@ function vComunidad(){
 }
 function entraComunidad(){ S.com.filtro = 'muro'; S.com.quien = ''; S.com.n = 40; S.com.editando = false; comCargar(); }
 
+/* ===================== ALIMENTACION (contrato: app/ALIMENTACION-ESPEC.md §3) =====================
+   Las respuestas son datos de salud: se piden con un toque, viven sólo en ALI (memoria) y se olvidan al salir de la ficha.
+   Nada de ALI va al teléfono (LS), a los borradores (BORR) ni a lo guardado del CRM. C.ali es lo de «inicio», sin contenido:
+   {cliente: {modo, enviada, enviada_hora, plan}}; null = el puente todavía no trae alimentación, y aquí no sale nada. */
+const ALI = {cli: '', d: null, leyendo: false, err: '', gen: 0, listaErr: '', listaLee: false};
+const ALI_N = {"yogur":"yogur griego","skyr":"skyr","quesof":"queso fresco batido","requeson":"requesón","leche":"leche semidesnatada o bebida de soya","whey":"proteína en polvo","avena":"avena","pan":"pan integral","tortilla":"tortilla de maíz","wrap":"wrap","platano":"plátano","fruta":"fruta","rojos":"frutos rojos","miel":"miel","huevo":"huevo","clara":"clara de huevo","pavo":"pavo","aguacate":"aguacate","mani":"crema de maní","nuez":"nueces","pollo":"pollo","carne":"carne magra","salmon":"salmón","blanco":"pescado blanco","atun":"atún","gamba":"gambas","lomo":"lomo","arroz":"arroz","pasta":"pasta","quinoa":"quinoa","papa":"papa","camote":"camote","lenteja":"lentejas","frijol":"frijoles","verdura":"verdura o ensalada","aceite":"aceite de oliva","pavoa":"pavo","bistec":"bistec","solom":"solomillo","merluza":"merluza","tilapia":"tilapia","sardina":"sardinas","jamonc":"jamón cocido","jamons":"jamón serrano","quesofr":"queso fresco","mozza":"mozzarella","cottage":"cottage","cottagel":"cottage","tofu":"tofu","tempeh":"tempeh","seitan":"seitán","soya":"soya texturizada","edamame":"edamame","arrozi":"arroz integral","pastasg":"pasta sin gluten","pastal":"pasta de lenteja","fideos":"fideos de arroz","panb":"pan blanco","pansg":"pan sin gluten","arepa":"arepa","yuca":"yuca","pverde":"plátano verde","pmad":"plátano maduro","maiz":"maíz","garbanzo":"garbanzos","alubia":"alubias","arveja":"arvejas","mango":"mango","papaya":"papaya","pina":"piña","durazno":"durazno","almendra":"almendras","manicr":"maní","soyab":"bebida de soya natural"};                                          // los nombres de los alimentos (alimentacion-datos.json, CORTO)
+const ALI_MODO = {pronto: 'Pronto', aviso: 'Con aviso', entrada: 'Sin aviso'};
+const ALI_VE = {pronto: 've «Muy pronto»', aviso: 've el cuestionario, con un aviso al abrir', entrada: 've el cuestionario, sin aviso'};
+const ALI_EST = {plan: 'Plan listo para ver', revision: 'Hablar antes', falta: 'Falta información'};
+const ALI_OBJ = {rendir: 'Rendir', grasa: 'Perder grasa', rendir_definir: 'Rendir y verme mejor', musculo: 'Ganar músculo', mantener: 'Mantenerme', estabilizar: 'Ordenar lo que como', otra: 'Otra'};
+const ALI_DIETA = {todo: 'Como de todo', vegetariana: 'Vegetariana', vegana: 'Vegana', sin_cerdo: 'Sin cerdo', pescetariana: 'Pescetariana'};
+const ALI_HAMBRE = {manana: 'Mañana', mediodia: 'Mediodía', tarde: 'Tarde', noche: 'Noche', todo: 'Todo el día', poca: 'Casi no tengo'};
+const ALI_TIEMPO = {rapido: 'Menos de 15 min', medio: '15-30 min', largo: 'Más de 30 min'};
+const ALI_COM = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'];
+/* Lo mismo que mira herramientas/plan_alimentacion.py. */
+const ALI_CUIDA = [['enfermedad_medicacion', 'Enfermedad diagnosticada o medicación'], ['ciclo', 'Embarazo, lactancia o más de 3 meses seguidos sin regla'], ['relacion_comida', 'Relación difícil con la comida, el peso o contar calorías'], ['mareos', 'Mareos, desmayos o un cansancio que no se va'], ['hueso', 'Fractura o lesión de hueso por estrés']];
+const ALI_ALER = {'frutos secos': 'frutos', 'mani': 'maní', 'leche': 'leche', 'huevo': 'huevo', 'pescado': 'pescado', 'mariscos': 'crustáceos', 'soya': 'soya', 'gluten o celiaquia': 'gluten'};
+const ALI_MOT = {enfermedad: 'enfermedad o medicación', regla_90: 'embarazo, lactancia o más de 3 meses sin regla', tca: 'relación difícil con la comida', mareos: 'mareos o cansancio que no se va', osea: 'lesión de hueso por estrés', alergia: 'alergia', perdida_no_buscada: 'pérdida de peso no buscada'};
+const ALI_CHIPS = {'comes.digestion': ['no', 'hinchazon', 'ardor o reflujo', 'estrenimiento', 'diarrea'], 'no.cae_mal': ['lacteos', 'gluten', 'legumbres', 'huevo', 'picante', 'cafe'], 'no.alergias': ['no'].concat(Object.keys(ALI_ALER)),
+  'tu.peso3m': ['bajo', 'igual', 'subio'], 'buscas.tiempo_fuerza': ['menos de 1 ano', '1-3 anos', 'mas de 3'], 'dia.sueno': ['menos de 6', '6-7', '7-8', 'mas de 8'], 'comes.fuera': ['casi nunca', '1 a 3', '4 o mas'],
+  'cuidarte.enfermedad_medicacion': ['no', 'si'], 'cuidarte.ciclo': ['no', 'si', 'no aplica'], 'cuidarte.relacion_comida': ['no', 'si', 'prefiero hablarlo'], 'cuidarte.mareos': ['no', 'si'], 'cuidarte.hueso': ['no', 'si']};
+const ALI_M = 'mano';
+/* Cada respuesta: [ruta, etiqueta, opciones | ALI_M (siempre escrita a mano) | unidad]. Lo que no esté aquí sale igual, al final. */
+const ALI_Q = [
+  ['Tú', [['tu.edad', 'Edad', 'años'], ['tu.altura', 'Altura', 'cm'], ['tu.peso', 'Peso', 'kg'], ['tu.sexo', 'Sexo', {M: 'Mujer', H: 'Hombre'}], ['tu.peso3m', 'Su peso en los últimos 3 meses'],
+    ['tu.medicion.grasa_pct', 'Grasa', '%'], ['tu.medicion.grasa_kg', 'Grasa', 'kg'], ['tu.medicion.musculo_pct', 'Músculo', '%'], ['tu.medicion.musculo_kg', 'Músculo', 'kg'], ['tu.medicion.maquina', 'Máquina', ALI_M], ['tu.medicion.fecha', 'Fecha de la medición']]],
+  ['Lo que buscas', [['buscas.objetivo', 'Objetivo', ALI_OBJ], ['buscas.objetivo_otra', 'Otro objetivo', ALI_M], ['buscas.fecha_importante', 'Competición o fecha', ALI_M], ['buscas.tiempo_fuerza', 'Tiempo entrenando fuerza']]],
+  ['Tu día', [['dia.trabajo', 'Fuera del entrenamiento', {sentado: 'Casi siempre sentada/o', de_pie: 'De pie o moviéndome', fisico: 'Trabajo físico'}], ['dia.pasos', 'Pasos al día', ''], ['dia.hora_entreno', 'Hora a la que entrena', ALI_M], ['dia.otra_actividad', 'Otra actividad', ALI_M], ['dia.sueno', 'Horas de sueño']]],
+  ['Cómo comes', [['comes.comidas', 'Comidas y horas', ALI_M], ['comes.dia_normal', 'Un día normal', ALI_M], ['comes.fin_semana', 'El fin de semana', ALI_M], ['comes.tiempo', 'Tiempo para cada comida', ALI_TIEMPO],
+    ['comes.cocina', 'Cómo cocina', {dia: 'Cada día', hecho: 'Dejo hecho para varios días', otro: 'Cocina otra persona', no: 'Casi no cocino', otra: 'Otra'}], ['comes.cocina_otra', 'Cómo cocina, otra', ALI_M], ['comes.fuera', 'Veces por semana que come fuera'], ['comes.bascula', 'Báscula de cocina'], ['comes.hambre', 'Más hambre', ALI_HAMBRE], ['comes.digestion', 'Digestión']]],
+  ['Lo que te gusta', [].concat(...ALI_COM.map(c => [['gusta.' + c + '.P', c + ': proteínas', ALI_N], ['gusta.' + c + '.P_otra', c + ': otras proteínas', ALI_M], ['gusta.' + c + '.C', c + ': carbohidratos', ALI_N], ['gusta.' + c + '.C_otra', c + ': otros carbohidratos', ALI_M]]))],
+  ['Lo que no', [['no.no_gusta', 'No le gusta o no quiere', ALI_M], ['no.cae_mal', 'No le cae bien'], ['no.cae_mal_otra', 'No le cae bien, otra', ALI_M], ['no.cae_mal_que', 'Qué le pasa', ALI_M], ['no.alergias', 'Alergias'], ['no.alergias_otra', 'Otra alergia', ALI_M], ['no.alergia_reaccion', 'Reacción', ALI_M], ['no.dieta', 'Dieta', ALI_DIETA], ['no.suplementos', 'Suplementos', ALI_M]]],
+  ['Para cuidarte', ALI_CUIDA.map(x => ['cuidarte.' + x[0], x[1]])]];
+/* Arriba, primero lo que el motor no filtra solo; después, el resto. */
+const ALI_ORDEN = ['no.no_gusta', 'no.cae_mal', 'no.cae_mal_otra', 'no.cae_mal_que', 'no.dieta', 'no.suplementos', 'comes.digestion', 'buscas.objetivo_otra', 'buscas.fecha_importante', 'dia.otra_actividad'];
+
+const aliEsO = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const aliNum = x => typeof x === 'number' && isFinite(x);
+const aliDa = (o, r) => String(r).split('.').reduce((a, k) => aliEsO(a) ? a[k] : undefined, o);
+const aliL = v => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]).filter(x => x != null && String(x).trim() !== '');
+const aliSi = v => ['', 'no', 'no aplica', 'none', 'false'].indexOf(pl(v)) < 0;
+const aliMil = n => aliNum(n) ? String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.') : '—';
+const aliImc = t => aliNum(t.peso) && aliNum(t.altura) && t.altura ? t.peso / Math.pow(t.altura / 100, 2) : null;
+const aliVacio = () => ({modo: 'pronto', enviada: '', enviada_hora: '', plan: null});
+const aliDe = cli => (C.ali && C.ali[cli]) || aliVacio();
+const aliCuando = x => fc(x.enviada) + (x.enviada_hora ? ', ' + esc(x.enviada_hora) : '');
+/* Envió respuestas y no hay ningún plan igual de nuevo: hay que mirarlas. viejo: las envió después de ese plan, también el mismo día. */
+const aliPorMirar = x => !!x && esF(x.enviada) && !(x.plan && !x.plan.viejo && (x.plan.estado === 'activo' || String(x.plan.borrador || x.plan.fecha || '') >= x.enviada));
+/* En qué va cada persona, sin contenido. */
+function aliVa(x){
+  const p = x.plan || {};
+  if(p.estado === 'activo') return p.borrador ? ['activar', 'Plan nuevo por activar', 'n1'] : ['activo', 'Activo', 'n2'];
+  if(aliPorMirar(x)) return ['mirar', 'Por mirar', 'n1'];
+  if(p.estado === 'borrador') return ['activar', 'Por activar', 'n1'];
+  if(p.estado === 'inactivo') return ['inactivo', 'Desactivado', ''];
+  return x.modo === 'pronto' ? ['pronto', 'Pronto', ''] : ['espera', 'Sin responder', ''];
+}
+const aliPlanTx = p => !p ? 'sin plan' : p.estado === 'activo' ? 'plan activo desde el ' + fc(p.fecha) + (p.borrador ? ', otro por activar' : '') : p.estado === 'borrador' ? 'plan del ' + fc(p.fecha) + ', sin activar' : 'plan desactivado';
+
+/* ---- pedir y olvidar ---- */
+async function aliPide(accion, datos, sale){
+  const r = await red(API, Object.assign(CUERPO({token: S.k, alimentacion: Object.assign({}, datos, {coach: true, accion: accion})}, sale), {cache: 'no-store'}));
+  const j = await r.json(); if(!j || typeof j !== 'object') throw new Error('respuesta vacía');
+  if(j.error){ const e = new Error(String(j.error)); e.codigo = String(j.codigo || ''); e.falta = Array.isArray(j.falta) ? j.falta : []; throw e; }
+  if(j.ok !== true) throw new Error('el puente no lo entendió');
+  return j;
+}
+const ALI_FAL = {numeros: 'la marca de que lleva números (numeros: true)', 'base.E': 'el gasto (base.E)', 'base.mk': 'el coste medio de la semana (base.mk)', 'base.aj': 'el ajuste (base.aj)', 'base.mp': 'el reparto del ajuste (base.mp)', 'base.pct': 'el porcentaje de ajuste (base.pct)', 'base.suelo': 'el suelo (base.suelo)', 'base.peso': 'el peso (base.peso)', 'base.ref': 'el peso de referencia (base.ref)', 'base.P': 'la proteína (base.P)', 'base.sexo': 'el sexo (base.sexo)', quita: 'lo que no come y sus alergias (quita)'};
+const aliFal = k => ALI_FAL[k] || k;
+const aliErrTx = e => e.codigo === 'sin_libro' || (/no te reconozco/i.test(e.message) && C.modo === 'crm') ? 'Alimentación todavía no está conectada al puente.'
+  : /failed to fetch|load failed|networkerror|network request/i.test(e.message) ? 'No hay conexión.' : e.message + (e.falta && e.falta.length ? ' Falta: ' + e.falta.map(aliFal).join(', ') + '.' : '');
+function aliOlvida(){
+  ALI.gen++; ALI.cli = ''; ALI.d = null; ALI.leyendo = false; ALI.err = '';
+  if(hoja.dataset.ali){ delete hoja.dataset.ali; hojaFn = null; if(hoja.open) cierraHoja(); hoja.innerHTML = ''; hojaAntes = ''; }
+}
+/* Sólo una ficha a la vez. Lo que llega tarde (ya saliste) se tira. */
+function aliLee(cli){
+  if(ALI.cli !== cli){ aliOlvida(); ALI.cli = cli; }
+  const g = ++ALI.gen; ALI.leyendo = true; ALI.err = ''; pinta();
+  return aliPide('detalle', {cliente: cli}).then(j => {
+    if(g !== ALI.gen) return false;
+    if(j.cliente !== cli) throw new Error('el puente contestó otra cosa');
+    ALI.d = j;
+    if(C.ali){ const r = j.respuestas, p = j.plan, a = j.plan_activo || (p && p.estado === 'activo' ? p : null), m = a || p, f = r ? String(r.fecha || '') : '';
+      C.ali[cli] = {modo: j.modo || 'pronto', enviada: f.slice(0, 10), enviada_hora: f.slice(11, 16), plan: m ? Object.assign({estado: m.estado, fecha: String(m.fecha || '').slice(0, 10)}, j.plan_activo && p && p.estado === 'borrador' ? {borrador: String(p.fecha || '').slice(0, 10)} : {}, !a && m.viejo === true ? {viejo: true} : {}) : null}; }
+    return true;
+  }).catch(e => { if(g === ALI.gen) ALI.err = aliErrTx(e); return false; }).then(ok => { if(g === ALI.gen){ ALI.leyendo = false; pintaLuego(); } return ok; });
+}
+function aliLeeLista(){
+  if(ALI.listaLee || !S.k) return; ALI.listaLee = true; ALI.listaErr = '';
+  return aliPide('lista', {}).then(j => { const o = {}; (Array.isArray(j.personas) ? j.personas : []).forEach(p => { if(p && p.cliente) o[p.cliente] = {modo: p.modo || 'pronto', enviada: p.enviada || '', enviada_hora: p.enviada_hora || '', plan: p.plan || null}; }); C.ali = o; },
+    e => { ALI.listaErr = aliErrTx(e); }).then(() => { ALI.listaLee = false; pintaLuego(); });
+}
+/* Una escritura: avisa, guarda, vuelve a leer el detalle (si sigues en la ficha). Devuelve true o el error. */
+function aliGuarda(cli, accion, datos, msg, atras){
+  const k = 'ali~' + cli; if(C.ocupado[k]) return Promise.resolve(false); C.ocupado[k] = 1; toast('Guardando…', null, ESPERA);
+  return escribe(async () => {
+    try{ await aliPide(accion, Object.assign({cliente: cli}, datos), true); }
+    catch(e){ delete C.ocupado[k]; const t = aliErrTx(e); toast('No se pudo: ' + t); if(ALI.cli === cli && /^(otro_borrador|respuestas_nuevas|sin_borrador)$/.test(e.codigo)) aliLee(cli); return t; }
+    delete C.ocupado[k]; toast(msg, atras || null); if(ALI.cli === cli) await aliLee(cli); return true;
+  });
+}
+
+/* ---- qué es señal, qué es alergia y qué está escrito a mano ---- */
+function aliMira(R){
+  const t = aliEsO(R.tu) ? R.tu : {}, cu = aliEsO(R.cuidarte) ? R.cuidarte : {}, no = aliEsO(R.no) ? R.no : {}, c = aliEsO(R.comes) ? R.comes : {}, b = aliEsO(R.buscas) ? R.buscas : {}, sen = [], ojo = [];
+  const sin = ALI_CUIDA.filter(x => cu[x[0]] == null || cu[x[0]] === '');
+  if(sin.length) sen.push({k: 'falta', t: 'Falta la parte de salud', r: sin.map(x => x[1]).join('; ')});
+  ALI_CUIDA.forEach(x => { if(aliSi(cu[x[0]])) sen.push({k: x[0], t: x[1], r: cu[x[0]] === true ? 'Sí' : String(cu[x[0]])}); });
+  const aler = aliL(no.alergias).filter(x => pl(x) !== 'no').map(x => ({t: String(x), mano: !ALI_ALER[pl(x)]})).concat(aliL(no.alergias_otra).map(x => ({t: String(x), mano: true})));
+  if(aler.length) sen.push({k: 'alergia', t: 'Alergia', r: aler.map(x => x.t).join(', ')});
+  const imc = aliImc(t), baja = b.objetivo === 'grasa' || b.objetivo === 'rendir_definir', di = aliL(c.digestion).filter(x => pl(x) !== 'no');
+  if(aliNum(t.edad) && t.edad < 18) ojo.push('Menor de 18: fuera de los básicos');
+  if(imc != null && imc < 18.5) ojo.push('IMC ' + coma(imc.toFixed(1)) + ', bajo: fuera de los básicos');
+  if(imc != null && imc >= 35) ojo.push('IMC ' + coma(imc.toFixed(1)) + ': fuera de los básicos');
+  if(baja && imc != null && imc < 20) ojo.push('Quiere bajar con IMC ' + coma(imc.toFixed(1)) + ': hablar antes');
+  if(baja && aliNum(t.edad) && t.edad >= 65) ojo.push('Quiere bajar con 65 o más: hablar antes');
+  if(/^bajo/.test(pl(t.peso3m))) ojo.push('Su peso bajó en 3 meses: pregúntale si lo buscaba. El motor no lo mira');
+  if(c.hambre === 'todo' || c.hambre === 'poca') ojo.push('Hambre: ' + ALI_HAMBRE[c.hambre].toLowerCase() + '. Pregúntale');
+  if(di.length) ojo.push('Digestión: ' + di.join(', '));
+  if(no.dieta === 'vegana') ojo.push('Vegana: pocos desayunos; no es de los básicos todavía');
+  return {sen, ojo, aler, reac: String(no.alergia_reaccion || '').trim(), imc, mano: aliMano(R)};
+}
+/* Una respuesta escrita a mano: la de los campos libres y la opción que no está en la lista. */
+function aliEsMano(r, v, op){
+  if(op === ALI_M) return aliL(v).length > 0;
+  if(aliEsO(op) && op !== ALI_N) return aliL(v).some(x => !(String(x) in op));
+  return ALI_CHIPS[r] ? aliL(v).some(x => ALI_CHIPS[r].indexOf(pl(x).trim()) < 0) : false;
+}
+function aliTodas(R){
+  const ya = {v: 1, fecha: 1, acepta: 1}, S2 = ALI_Q.map(([t, L]) => ({t, L: L.map(([r, l, op]) => { ya[r] = 1; return {r, l, op, v: aliDa(R, r)}; }).filter(x => aliL(x.v).length || x.v === false)}));
+  const sobra = [], baja = (o, r) => Object.keys(o).forEach(k => { const q = r ? r + '.' + k : k; if(ya[q]) return; if(aliEsO(o[k])) baja(o[k], q); else if(aliL(o[k]).length) sobra.push({r: q, l: q, op: ALI_M, v: o[k]}); });
+  baja(R, ''); if(sobra.length) S2.push({t: 'Otras respuestas', L: sobra});
+  return S2.map(s => Object.assign(s, {L: s.L.map(x => Object.assign(x, {mano: aliEsMano(x.r, x.v, x.op)}))})).filter(s => s.L.length);
+}
+const aliTx = x => typeof x.v === 'boolean' ? (x.v ? 'Sí' : 'No') : aliL(x.v).map(v => aliEsO(x.op) ? (Object.prototype.hasOwnProperty.call(x.op, v) ? x.op[v] : String(v)) : typeof v === 'number' ? (v >= 1000 ? aliMil(v) : coma(v)) : String(v)).join(', ') + (typeof x.op === 'string' && x.op && x.op !== ALI_M ? ' ' + x.op : '');
+function aliMano(R){
+  const L = [].concat(...aliTodas(R).map(s => s.L)).filter(x => x.mano && !/^no\.alergia/.test(x.r) && !/^cuidarte\./.test(x.r)), n = r => { const i = ALI_ORDEN.indexOf(r); return i > -1 ? i : /_otra$/.test(r) ? 50 : 99; };
+  return L.map((x, i) => [x, i]).sort((a, b) => n(a[0].r) - n(b[0].r) || a[1] - b[1]).map(x => x[0]);
+}
+
+/* ---- el plan pegado: se entiende, está entero y es de esta persona ---- */
+/* Los objetos JSON que haya en el texto, aunque lleven algo alrededor. */
+function aliObjetos(t){
+  const L = []; let i = 0, corto = false, roto = false;
+  while((i = t.indexOf('{', i)) > -1){
+    let n = 0, s = false, j = i; for(; j < t.length; j++){ const c = t[j]; if(s){ if(c === '\\') j++; else if(c === '"') s = false; } else if(c === '"') s = true; else if(c === '{') n++; else if(c === '}' && !--n) break; }
+    if(j >= t.length){ corto = true; break; }
+    try{ L.push(JSON.parse(t.slice(i, j + 1))); }catch(e){ roto = true; }
+    i = j + 1;
+  }
+  return {L, corto, roto};
+}
+const ALI_CONN = ['base', 'gasto', 'margen', 'reposo', 'kcal', 'datos'];
+/* Lo mismo que exige el puente para activar. */
+function aliIncompleto(p){
+  const f = [], b = aliEsO(p.base) ? p.base : {}, q = p.quita;
+  if(p.numeros !== true) f.push('numeros');
+  ['E', 'mp', 'suelo', 'peso', 'ref', 'P'].forEach(k => { if(!(aliNum(b[k]) && b[k] > 0)) f.push('base.' + k); });
+  ['mk', 'aj', 'pct'].forEach(k => { if(!aliNum(b[k])) f.push('base.' + k); });
+  if(b.sexo !== 'M' && b.sexo !== 'H') f.push('base.sexo');
+  if(!aliEsO(q) || !Array.isArray(q.no) || !Array.isArray(q.alergia) || !Object.prototype.hasOwnProperty.call(ALI_DIETA, q.dieta)) f.push('quita');
+  return f;
+}
+/* El plan contra sus respuestas. mal: no se guarda ni se activa. ojo: lo dice y decides tú. */
+function aliCompara(p, R){
+  const mal = [], ojo = [];
+  if(!aliEsO(p) || p.estado !== 'plan') return {mal, ojo};
+  if(!aliEsO(R)){ ojo.push('No hay respuestas suyas con las que compararlo.'); return {mal, ojo}; }
+  const t = aliEsO(R.tu) ? R.tu : {}, no = aliEsO(R.no) ? R.no : {}, b = aliEsO(p.base) ? p.base : {}, q = aliEsO(p.quita) ? p.quita : {}, d = aliEsO(p.datos) ? p.datos : {}, m = aliMira(R);
+  const dif = [['edad', 'años'], ['altura', 'cm'], ['peso', 'kg']].filter(x => aliNum(d[x[0]]) && aliNum(t[x[0]]) && d[x[0]] !== t[x[0]]).map(x => coma(d[x[0]]) + ' ' + x[1] + ' y contestó ' + coma(t[x[0]]));
+  if((b.sexo === 'M' || b.sexo === 'H') && t.sexo && b.sexo !== t.sexo) dif.unshift((b.sexo === 'M' ? 'mujer' : 'hombre') + ' y contestó ' + (t.sexo === 'M' ? 'mujer' : 'hombre'));
+  if(dif.length) ojo.push('Puede ser de otra persona, o de respuestas viejas: el plan dice ' + dif.join('; ') + '.');
+  const ya = aliL(q.alergia), falta = aliL(no.alergias).filter(x => ALI_ALER[pl(x)] && ya.indexOf(ALI_ALER[pl(x)]) < 0);
+  if(falta.length) mal.push('Marcó alergia a ' + falta.join(', ').toLowerCase() + ' y el plan no lo quita.');
+  if(['vegetariana', 'vegana', 'sin_cerdo'].indexOf(no.dieta) > -1 && q.dieta !== no.dieta) mal.push('Su dieta es «' + ALI_DIETA[no.dieta] + '» y el plan no la sigue.');
+  const cm = aliL(no.cae_mal).map(pl); if(cm.indexOf('lacteos') > -1 && q.lactosa !== true) mal.push('No le caen bien los lácteos y el plan no los cambia.');
+  if(cm.indexOf('gluten') > -1 && q.gluten !== true) mal.push('No le cae bien el gluten y el plan no lo quita.');
+  if(m.sen.some(x => x.k === 'falta')) mal.push('Falta su parte de salud: no puede llevar números.');
+  else if(m.sen.length){ if(aliNum(b.pct) && b.pct !== 0) mal.push('Tiene señales y el plan ' + (b.pct < 0 ? 'baja' : 'sube') + ' calorías: con señales, sólo mantener o estabilizar.'); else ojo.push('Tiene señales. Actívalo sólo si ya hablaron.'); }
+  const raras = m.aler.filter(x => x.mano).map(x => x.t); if(raras.length) ojo.push('Alergia escrita a mano (' + raras.join(', ') + '): el motor no la filtra.');
+  return {mal, ojo};
+}
+/* {plan, avisos, mal, ojo} de lo que se pega. avisos: el resumen que sale por pantalla (JSON) o líneas sueltas. */
+function aliPegado(tp, ta, R){
+  const z = {plan: null, avisos: [], mal: [], ojo: []}, a = String(tp || '').trim(), b = String(ta || '').trim(), x = aliObjetos(a), y = aliObjetos(b), todo = x.L.concat(y.L);
+  if(!a && !b){ z.mal.push('No pegaste nada. Va el contenido del archivo que saca plan_alimentacion.py.'); return z; }
+  const planes = todo.filter(o => aliEsO(o) && 'estado' in o && ('v' in o || 'base' in o || 'quita' in o)), inf = todo.find(o => aliEsO(o) && planes.indexOf(o) < 0 && 'estado' in o && 'avisos' in o);
+  if(todo.some(o => aliEsO(o) && ('cuidarte' in o || 'acepta' in o))) z.mal.push('Eso son las respuestas del cuestionario, no el plan. Con ellas se calcula el plan; pega lo que sale.');
+  else if(!planes.length) z.mal.push(x.corto ? 'Está cortado: empieza bien, pero le falta el final. Cópialo entero.' : x.roto && /[“”]/.test(a) ? 'Tiene comillas curvas (“ ”) y así no se lee. Copia el archivo tal cual, sin pasarlo por notas ni mensajes.' : x.roto ? 'No se lee: hay algo cambiado dentro (una coma, una comilla). Copia el archivo tal cual.'
+    : inf ? 'Eso es el resumen que sale por pantalla (los avisos). Falta el plan: el contenido del archivo de salida.' : a ? 'Eso no es un plan: no encuentro el JSON que saca plan_alimentacion.py.' : 'Falta el plan. Pegaste sólo los avisos.');
+  else if(planes.length > 1) z.mal.push('Hay más de un plan pegado. Deja uno.');
+  else {
+    const p = planes[0];
+    if(p.v !== 1) z.mal.push('Es de otra versión (v: ' + String(p.v === undefined ? 'sin decir' : JSON.stringify(p.v)).slice(0, 20) + ') y aquí se entiende la 1.');
+    if(!Object.prototype.hasOwnProperty.call(ALI_EST, p.estado)) z.mal.push('El estado no existe: «' + String(p.estado).slice(0, 30) + '». Tiene que ser plan, revision o falta.');
+    else if(p.estado !== 'plan'){ const n = ALI_CONN.filter(k => p[k] !== undefined && p[k] !== null); if(p.numeros === true || n.length) z.mal.push('Dice «' + ALI_EST[p.estado] + '» y lleva números (' + (n.join(', ') || 'numeros') + '). Con señales o sin datos no puede llevar ninguno.'); }
+    else { const f = aliIncompleto(p); if(f.length) z.mal.push('Le falta: ' + f.map(aliFal).join(', ') + '.'); }
+    if(JSON.stringify(p).length > 130000) z.mal.push('Es demasiado largo para ser un plan.');
+    if(!z.mal.length){ const c = aliCompara(p, R); z.mal = c.mal; z.ojo = c.ojo; }
+    if(inf){ if(inf.estado !== p.estado || (aliNum(inf.kcal) && aliNum(p.kcal) && Math.abs(inf.kcal - p.kcal) > 1)) z.ojo.push('Los avisos parecen de otro cálculo: no cuadran con este plan.'); z.avisos = aliInforme(inf); }
+    z.plan = p;
+  }
+  if(!inf && b && !y.L.length){ if(y.corto || y.roto) z.mal.push('Los avisos no se leen: cópialos enteros, o déjalos vacíos.'); else z.avisos = b.split('\n').map(s => s.replace(/^[\s\-•*]+/, '').trim()).filter(Boolean).slice(0, 60); }
+  if(z.mal.length) z.plan = null;
+  return z;
+}
+const aliInforme = i => [].concat(aliL(i.motivos).map(m => Array.isArray(m) ? (ALI_MOT[m[0]] || m[0]) + (m[1] ? ' → ' + m[1] : '') : String(m)), aliL(i.faltan).map(f => 'falta: ' + (f === 'senales' ? 'la parte de salud del cuestionario' : f)), aliL(i.avisos).map(String)).slice(0, 60);
+
+/* ---- lo que se ve ---- */
+const aliUl = L => `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
+function aliArriba(R){
+  const m = aliMira(R), mano = ' <span class="tag a">a mano</span>';
+  return `${m.sen.length ? `<div class="ali-ojo" role="group" aria-label="Señales"><div class="tipo">Señales · hablar antes</div>${aliUl(m.sen.map(x => `<b>${esc(x.t)}</b>: ${esc(x.r)}`))}</div>` : '<p class="sm" style="margin-bottom:10px">No marcó ninguna señal.</p>'}
+    ${m.aler.length || m.reac ? `<div class="ali-ojo" role="group" aria-label="Alergias"><div class="tipo">Alergias</div>${aliUl(m.aler.map(x => `<b>${esc(x.t)}</b>${x.mano ? mano + ' <span class="sm">el motor no la filtra</span>' : ''}`).concat(m.reac ? [`Reacción: «${esc(m.reac)}»${mano}`] : []))}</div>` : ''}
+    ${m.mano.length ? `<div class="ali-ojo" role="group" aria-label="Escrito a mano"><div class="tipo">Escrito a mano · el motor no lo lee todo</div>${aliUl(m.mano.map(x => `<span class="sm">${esc(x.l)}</span>\n${esc(aliTx(x))}`))}</div>` : ''}
+    ${m.ojo.length ? `<div class="ali-ojo" role="group" aria-label="Mira también"><div class="tipo">Mira también</div>${aliUl(m.ojo.map(esc))}</div>` : ''}`;
+}
+const aliQuien = R => { const t = aliEsO(R.tu) ? R.tu : {}, b = aliEsO(R.buscas) ? R.buscas : {}; return [t.sexo === 'M' ? 'mujer' : t.sexo === 'H' ? 'hombre' : '', aliNum(t.edad) ? t.edad + ' años' : '', aliNum(t.peso) ? coma(t.peso) + ' kg' : '', aliNum(t.altura) ? t.altura + ' cm' : '', b.objetivo ? 'pidió: ' + (ALI_OBJ[b.objetivo] || b.objetivo).toLowerCase() + (b.objetivo === 'otra' && b.objetivo_otra ? ' («' + b.objetivo_otra + '»)' : '') : ''].filter(Boolean).join(' · '); };
+function aliCuenta(p){ if(!aliNum(p.gasto) || !aliNum(p.kcal)) return ''; const d = Math.round(p.kcal - p.gasto); return [p.categoria, 'gasto ' + aliMil(p.gasto) + (aliNum(p.margen) ? ' (±' + aliMil(p.margen) + ')' : ''), 'plan ' + aliMil(p.kcal) + ' (' + (d < 0 ? '−' : '+') + aliMil(Math.abs(d)) + ')'].filter(Boolean).join(' · '); }
+function aliLleva(p){
+  const q = aliEsO(p.quita) ? p.quita : {}, nom = L => aliL(L).map(k => ALI_N[k] || k).join(', '), gus = g => aliEsO(g) ? ALI_COM.map(c => aliL(g[c]).length ? c + ': ' + nom(g[c]) : '').filter(Boolean).join('\n') : '';
+  return [['Objetivo', ALI_OBJ[p.objetivo] || (p.objetivo === 'recomposicion' ? 'Recomposición' : p.objetivo)], ['Proteína al día', aliEsO(p.base) && aliNum(p.base.P) ? aliMil(p.base.P) + ' g' : ''], ['Semana', PERF[p.perfil === 'flexible' ? 'libre' : p.perfil] || p.perfil], ['Más hambre', ALI_HAMBRE[p.hambre]], ['Tiempo', ALI_TIEMPO[p.tiempo]], ['Deja hecho', p.hecho === true ? 'sí' : ''],
+    ['Quita por alergia', aliL(q.alergia).join(', ')], ['Quita', nom(q.no)], ['Dieta', q.dieta && q.dieta !== 'todo' ? ALI_DIETA[q.dieta] || q.dieta : ''], ['Sin lactosa', q.lactosa ? 'sí' : ''], ['Sin gluten', q.gluten ? 'sí' : ''], ['Proteínas', gus(p.gustaP)], ['Carbohidratos', gus(p.gustaC)]].filter(x => x[1]).map(x => dato(x[0], esc(x[1]))).join('');
+}
+/* La tarjeta de la pantalla 9. */
+function aliPlanH(cli, g, R, otro){
+  const p = aliEsO(g.json) ? g.json : null, act = g.estado === 'activo', bor = g.estado === 'borrador', c = p && bor ? aliCompara(p, R) : {mal: [], ojo: []}, per = pers(cli), esc1 = per && esAct(per);
+  return `<div class="ali-pl"><div class="row sep"><div style="min-width:0"><h3>${otro ? 'El que ve ahora' : act ? 'Su plan' : bor ? 'Plan por activar' : 'Último plan'}</h3><p class="sm">${esc([fc(g.fecha), R ? aliQuien(R) : ''].filter(Boolean).join(' · '))}</p></div><span class="tag ${act ? 'v' : 'a'}">${act ? 'Activo' : bor ? ALI_EST[(p || {}).estado] || 'No se lee' : 'Desactivado'}</span></div>
+    ${!p ? '<p style="margin-top:6px">El plan guardado no se pudo leer. Pégalo otra vez.</p>' : `${act && p.estado !== 'plan' ? `<p style="margin-top:6px">${esc(ALI_EST[p.estado] || '')}: ve «Salva quiere hablar contigo», sin ningún número.</p>` : ''}${aliCuenta(p) ? `<p class="num" style="margin-top:6px">${esc(aliCuenta(p))}</p>` : ''}`}
+    ${(g.avisos || []).length ? `<div class="tipo" style="margin-top:8px">Avisos</div>${aliUl(g.avisos.map(esc))}` : p ? '<p class="sm" style="margin-top:6px">Sin avisos apuntados.</p>' : ''}
+    ${c.mal.length || c.ojo.length ? `<div class="ali-ojo" style="margin:10px 0 0"><div class="tipo">Antes de activar</div>${aliUl(c.mal.concat(c.ojo).map(esc))}</div>` : ''}
+    ${p && p.estado === 'plan' ? plega('ali-lleva-' + cli + (otro ? '2' : ''), 'Qué lleva', aliLleva(p), false) : ''}
+    ${g.viejo && !act ? '<p style="margin-top:8px"><b>Envió respuestas después de este plan.</b> Vuelve a calcularlo y pégalo otra vez.</p>' : ''}
+    ${!bor && !act ? '<p class="sm" style="margin-top:8px">Para volver a activarlo hay que pegarlo otra vez.</p>' : ''}
+    <div class="row" style="margin-top:10px">${bor && p && !g.viejo && !c.mal.length ? btn(p.estado === 'plan' ? 'Ver y activar' : 'Activar sin números', 'aliActiva', {id: cli}, p.estado === 'plan' ? 'pri' : '') : ''}${act ? btn('Desactivar', 'aliQuita', {id: cli}, 'r') : ''}${!otro && p && p.estado !== 'plan' && esc1 ? btn(p.estado === 'revision' ? 'Escribirle' : 'Pedirle lo que falta', 'escribir', {id: cli}, 'pri') : ''}</div></div>`;
+}
+function aliRespH(cli, r, ant){
+  const R = r.datos;
+  return `<div class="ali-t">Respuestas</div><p class="sm">Enviadas el ${fx(r.fecha)}${/ \d\d:\d\d/.test(r.fecha) ? ', ' + esc(String(r.fecha).slice(11, 16)) : ''}.${ant.length ? ' Antes: ' + ant.map(f => fc(f)).join(', ') + '. Vale la última.' : ''}</p>
+    <div class="row" style="margin:8px 0">${btn('Copiar JSON', 'aliCopia', {id: cli})}</div>
+    <div class="ali-res">${aliTodas(R).map(s => plega('ali-' + s.t, `<b style="color:var(--tinta)">${esc(s.t)}</b> · ${s.L.length}${s.L.some(x => x.mano) ? ' <span class="tag a">a mano</span>' : ''}`, s.L.map(x => `<div class="dat${x.mano ? ' mano' : ''}"><span>${esc(x.l)}</span><span>${esc(aliTx(x))}</span></div>`).join(''), false)).join('')}</div>`;
+}
+const aliCuerpoH = L => `<div class="ali-t">Su cuerpo</div>` + (L.length ? L.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 12).map(x => { const par = (a, b, t) => aliNum(x[a]) || aliNum(x[b]) ? t + ' ' + [aliNum(x[a]) ? coma(x[a]) + ' %' : '', aliNum(x[b]) ? coma(x[b]) + ' kg' : ''].filter(Boolean).join(', ') : '';
+  return dato(`<span class="nw">${fc(x.fecha)}</span>` + (x.maquina ? `<br><span class="sm">${esc(x.maquina)}</span>` : ''), esc([aliNum(x.peso) ? coma(x.peso) + ' kg' : '', par('grasa_pct', 'grasa_kg', 'grasa'), par('musculo_pct', 'musculo_kg', 'músculo')].filter(Boolean).join(' · '))); }).join('') : '<p class="sm">No apuntó ninguna medida. Es opcional.</p>');
+/* La sección de la ficha. Sin abrir, sólo en qué va; lo que contestó se pide al tocar. */
+function vAliFicha(p){
+  if(!C.ali || p.sinApp) return '';
+  const cli = p.cliente, x = aliDe(cli), v = aliVa(x), mia = ALI.cli === cli, d = mia ? ALI.d : null, R = d && d.respuestas && aliEsO(d.respuestas.datos) ? d.respuestas.datos : null;
+  const cuerpo = `<div class="dat"><span class="nw">Qué ve</span><span>${ALI_MODO[x.modo] || esc(x.modo)}<br><span class="sm">${x.plan && x.plan.estado === 'activo' ? 've su guía' : ALI_VE[x.modo] || ''}</span></span></div>`
+    + dato('Cuestionario', esF(x.enviada) ? 'enviado el ' + aliCuando(x) : 'sin enviar') + dato('Plan', aliPlanTx(x.plan)) + `<div class="row" style="margin-top:10px">${mia ? '' : btn(esF(x.enviada) ? 'Ver respuestas y plan' : 'Abrir', 'aliAbre', {id: cli}, 'pri')}${btn('Cambiar lo que ve', 'aliModo', {id: cli})}</div>`;
+  const abierto = !mia ? `<p class="sm" style="margin-top:8px">Sus respuestas no se guardan en este teléfono: al salir de la ficha se olvidan.</p>`
+    : !d ? (ALI.leyendo ? '<p class="sm" style="margin-top:10px" role="status">Leyendo…</p>' : `<p style="margin-top:10px" role="status">No se pudo leer: ${esc(ALI.err)}</p><div class="row" style="margin-top:8px">${btn('Reintentar', 'aliAbre', {id: cli}, 'pri')}${btn('Cerrar', 'aliCierra', {id: cli})}</div>`)
+    : `<div style="height:12px"></div>${ALI.leyendo ? '<p class="sm" role="status">Leyendo…</p>' : ALI.err ? `<p class="sm" role="status">No se pudo actualizar: ${esc(ALI.err)}</p>` : ''}<div class="ali-2"><div>${R ? aliArriba(R) : d.respuestas ? '<p>Las respuestas guardadas no se pudieron leer.</p>' : '<p class="sm">Todavía no envió el cuestionario.</p>'}</div><div>
+        ${d.plan ? aliPlanH(cli, d.plan, R) : '<p class="sm">Todavía no hay plan.</p>'}${d.plan_activo ? aliPlanH(cli, d.plan_activo, null, true) : ''}
+        <div class="row" style="margin:10px 0">${btn(d.plan ? 'Pegar otro plan' : 'Pegar el plan', 'aliPega', {id: cli}, d.plan ? '' : 'pri')}</div>
+        ${R ? aliRespH(cli, d.respuestas, d.anteriores || []) : ''}${aliCuerpoH(Array.isArray(d.cuerpo) ? d.cuerpo : [])}</div></div>
+      <div class="row" style="margin-top:12px">${btn('Cerrar', 'aliCierra', {id: cli})}</div>`;
+  return sec('Alimentación', `<span class="tag ${v[2] === 'n2' ? 'v' : v[2] ? 'a' : ''}">${v[1]}</span>`, cuerpo + abierto, 'Sale del libro «SALVA - Alimentacion», que sólo abres tú. Quién ve qué, pegar y activar: lo decides tú.', 'f-ali');
+}
+function vAliLista(){
+  if(!C.ali) return `<div class="card vacio">${ALI.listaLee || C.cargando ? 'Leyendo…' : esc(ALI.listaErr || 'Alimentación todavía no está conectada al puente.')}</div>`;
+  const G = {mirar: [], activar: [], activo: [], espera: [], inactivo: [], pronto: []}, P = C.personas.slice().sort((a, b) => String(a.nombre || a.cliente).localeCompare(String(b.nombre || b.cliente), 'es'));
+  P.forEach(p => { const x = aliDe(p.cliente); G[aliVa(x)[0]].push({p, x}); }); G.mirar.sort((a, b) => a.x.enviada < b.x.enviada ? -1 : 1);
+  const fila = ({p, x}) => { const v = aliVa(x); return `<button type="button" class="cli"${at({a: 'aliVer', id: p.cliente})}><span><b>${esc(p.nombre || p.cliente)}</b>${esAct(p) ? '' : ` <span class="tag">${EST[p.estado] || esc(p.estado)}</span>`}<br><span class="sm">${[ALI_MODO[x.modo] || esc(x.modo), esF(x.enviada) ? 'enviado el ' + aliCuando(x) : 'sin enviar', aliPlanTx(x.plan)].join(' · ')}</span></span><span class="badge ${v[2]}">${v[1]}</span></button>`; };
+  const grupo = (k, t, n) => G[k].length ? `<div class="grp g${n}">${t} · ${G[k].length}</div>${G[k].map(fila).join('')}` : '';
+  return `${ALI.listaErr ? `<div class="card"><p class="sm">No se pudo actualizar: ${esc(ALI.listaErr)}</p></div>` : ''}<div class="card"><p><b>${G.mirar.length}</b> por mirar · <b>${G.activar.length}</b> por activar · <b>${G.activo.length}</b> con plan activo</p><p class="sm" style="margin-top:4px">Toca a una persona para ver lo suyo. Aquí no sale nada de lo que contestó.</p></div>
+    ${grupo('mirar', 'Enviaron su cuestionario', 1)}${grupo('activar', 'Plan por activar', 1)}${grupo('activo', 'Con plan activo', 2)}${grupo('espera', 'Pueden rellenarlo y no lo enviaron', 3)}${grupo('inactivo', 'Plan desactivado', 3)}${G.pronto.length ? plega('ali-pronto', 'Ven «Muy pronto» (' + G.pronto.length + ')', `<div style="margin-top:8px">${G.pronto.map(fila).join('')}</div>`, G.pronto.length === P.length) : ''}${fuente('Sale solo del libro «SALVA - Alimentacion». Quién ve qué lo cambias en cada ficha.')}`;
+}
+/* Una hoja con datos de salud: se vacía al salir de la ficha. */
+const aliHoja = o => { pideD(o); hoja.dataset.ali = '1'; };
+
 /* ===================== GUARDAR EN EL LIBRO «SALVA - CRM» ===================== */
 const nid = p => p + '~' + Date.now().toString(36) + '~' + Math.floor(Math.random() * 1e9).toString(36);   // mv | ag | nt | mc, como crmId_
 /* Un importe escrito a mano, o null si no esta claro. «1.200» y «150.000» son miles; «99,5», decimales; «1.200,50», las dos cosas. */
@@ -1783,11 +2082,12 @@ function deshaceCobro(id, cli, antes){
 const hoja = $('hoja');
 let hojaFn = null;
 function pideD(o){
+  delete hoja.dataset.ali;
   const z = document.querySelector('.toasts'); if(z) document.body.appendChild(z);
-  hoja.innerHTML = `<form method="dialog"><h2 id="hoja-t">${esc(o.t)}</h2>${o.d ? `<p class="sm">${esc(o.d)}</p>` : ''}
+  hoja.innerHTML = `<form method="dialog"><h2 id="hoja-t">${esc(o.t)}</h2>${o.d ? `<p class="sm">${esc(o.d)}</p>` : ''}${o.mal ? `<div class="ali-mal" role="alert"><b>No se guardó</b>${aliUl(o.mal.map(esc))}</div>` : ''}${o.extra || ''}
     ${(o.campos || []).map(c => c.tipo === 'personas' ? `<fieldset><legend>${esc(c.l)}</legend>${c.ops.map(p => `<label class="chk"><input type="checkbox" name="${c.k}" value="${esc(p.cliente)}" ${(c.v || []).indexOf(p.cliente) > -1 ? 'checked' : ''}>${esc(p.nombre || p.cliente)}</label>`).join('')}</fieldset>`
       : `<label>${esc(c.l)}${c.ops ? `<select name="${c.k}">${c.ops.map(x => { const [v, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}" ${v === c.v ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select>`
-        : c.tipo === 'texto' ? `<textarea name="${c.k}" maxlength="2000">${esc(c.v || '')}</textarea>`
+        : c.tipo === 'texto' ? `<textarea name="${c.k}" maxlength="${c.max || 2000}"${c.cod ? ' class="cod" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"' : ''}>${esc(c.v || '')}</textarea>`
         : `<input name="${c.k}" type="${c.tipo === 'importe' ? 'text' : c.tipo || 'text'}" ${c.tipo === 'importe' ? 'inputmode="decimal" autocomplete="off"' : 'maxlength="300"'} value="${esc(c.v == null ? '' : c.v)}" ${c.op ? '' : 'required'}>${c.tipo === 'importe' ? `<span class="prev" data-prev="${c.k}" data-mon="${esc(c.mon || '')}" aria-live="polite"></span>` : ''}`}</label>`).join('')}
     <div class="row">${o.botones ? o.botones.map((b, i) => `<button class="btn ${b[2] || ''}" value="${esc(b[0])}">${esc(b[1])}</button>`).join('') : `<button class="btn pri" value="ok">${esc(o.ok || 'Guardar')}</button>`}<button class="btn" value="" formnovalidate>Cancelar</button></div></form>`;
   hojaFn = v => { const fd = new FormData(hoja.querySelector('form')), x = {_: v};
@@ -1914,6 +2214,28 @@ const A = {
     fn: r => { if(r.h && r.h < r.d){ toast('«Hasta» es antes que la fecha.'); return false; } return guardarFila('AGENDA', {ID: nid('ag'), CLIENTE: cli || r.c || '', TIPO: r.t, TITULO: r.q, DESDE: r.d, HASTA: r.h, HORA: r.r, PAREJA: r.p, HECHO: '', NOTA: r.n}, 'Apuntado.'); }}); },
   agHecho(x){ const a = C.crm.AGENDA.find(y => String(y.ID) === x.x); if(a) return guardarFila('AGENDA', {ID: a.ID, HECHO: 'si'}, (HECHO[a.TIPO] || 'Hecho') + '.', {ID: a.ID, HECHO: ''}); },
   agBorra(x){ const a = C.crm.AGENDA.find(y => String(y.ID) === x.x); if(a && confirm('¿Quitar «' + (a.TITULO || TAG[a.TIPO] || '') + '» de la agenda?')) return borraFila('AGENDA', a.ID, 'Quitado.'); },
+  /* alimentación */
+  aliVer(x){ ir('p/' + x.id); if(ALI.cli !== x.id) aliLee(x.id); const e = $('f-ali'); if(e) e.scrollIntoView({block: 'start'}); },
+  aliAbre(x){ return aliLee(x.id); },
+  aliCierra(){ aliOlvida(); pinta(); },
+  aliModo(x){ const antes = aliDe(x.id).modo, act = (aliDe(x.id).plan || {}).estado === 'activo'; pideD({t: 'Qué ve ' + nombre(x.id) + ' en Alimentación', d: 'Ahora: ' + (ALI_MODO[antes] || antes) + '.' + (act ? ' Con su plan activo ve su guía, elijas lo que elijas.' : ' Pronto: «Muy pronto», sin cuestionario. Con aviso: el cuestionario, y un aviso al abrir una sola vez. Sin aviso: el cuestionario, en el menú.'), botones: Object.keys(ALI_MODO).map(k => [k, ALI_MODO[k], k === antes ? 'pri' : '']),
+    fn: async r => { if(r._ === antes) return true; const pon = (m, q) => aliGuarda(x.id, 'modo', {modo: m}, nombre(x.id) + ': ' + ALI_MODO[m].toLowerCase() + '.', q).then(ok => { if(ok === true && C.ali){ C.ali[x.id] = Object.assign(aliDe(x.id), {modo: m}); C.av = null; pintaLuego(); } return ok; }); await pon(r._, () => pon(antes)); return true; }}); },
+  async aliCopia(x){ const r = ALI.cli === x.id && ALI.d && ALI.d.respuestas; if(!r) return; const t = JSON.stringify(r.datos);
+    try{ await navigator.clipboard.writeText(t); toast('Copiado. Son datos de salud: pégalo sólo donde calculas el plan.'); }
+    catch(e){ aliHoja({t: 'Respuestas en JSON', d: 'Selecciónalo todo y cópialo.', campos: [{k: 'j', l: 'JSON', tipo: 'texto', max: 60000, cod: 1, v: t}], botones: [], fn: () => true}); const a = hoja.querySelector('textarea'); if(a && a.select){ a.readOnly = true; a.focus(); a.select(); } } },
+  aliPega(x){ const cli = x.id, R = () => ALI.cli === cli && ALI.d && ALI.d.respuestas ? ALI.d.respuestas.datos : null; if(ALI.cli !== cli || !ALI.d) return;
+    const o = {t: 'Pegar el plan de ' + nombre(cli), d: 'Se guarda sin activar: no ve nada hasta que lo actives.', campos: [{k: 'p', l: 'Plan (el archivo que saca plan_alimentacion.py)', tipo: 'texto', max: 140000, cod: 1, v: ''}, {k: 'a', l: 'Avisos (lo que sale por pantalla al calcularlo)', tipo: 'texto', max: 30000, cod: 1, v: ''}], ok: 'Guardar sin activar',
+      fn: async r => { if(ALI.cli !== cli) return true; const otra = () => { if(ALI.cli === cli && !hoja.open){ o.campos.forEach(c => { c.v = r[c.k]; }); aliHoja(o); } return true; }, z = aliPegado(r.p, r.a, R());
+        if(z.mal.length){ o.mal = z.mal; return otra(); } o.mal = null;
+        if(z.ojo.length && !confirm('Antes de guardarlo:\n\n' + z.ojo.map(t => '• ' + t).join('\n') + '\n\n¿Lo guardo igual, sin activar?')) return otra();
+        const ok = await aliGuarda(cli, 'plan', {json: JSON.stringify(z.plan), avisos: z.avisos}, 'Plan guardado, sin activar. Míralo y actívalo.');
+        if(ok !== true){ o.mal = [typeof ok === 'string' ? ok : 'Se está guardando otra cosa. Espera un momento.']; return otra(); }
+        if(!hoja.open) hoja.innerHTML = ''; return true; }};
+    aliHoja(o); },
+  aliActiva(x){ const cli = x.id, d = ALI.cli === cli ? ALI.d : null, g = d && d.plan; if(!g || g.estado !== 'borrador' || !aliEsO(g.json)) return; const R = d.respuestas ? d.respuestas.datos : null, p = g.json, c = aliCompara(p, R), L = c.ojo.concat(g.avisos || []);
+    aliHoja({t: '¿Activar el plan de ' + nombre(cli) + '?', d: p.estado === 'plan' ? 'Verá su guía con cantidades al abrir la app.' + (aliCuenta(p) ? ' ' + aliCuenta(p) + '.' : '') : 'Verá «Salva quiere hablar contigo», sin ningún número.', extra: (d.plan_activo ? '<p class="sm">Cambia el que ve ahora.</p>' : '') + (L.length ? `<div class="ali-ojo"><div class="tipo">Avisos</div>${aliUl(L.map(esc))}</div>` : ''), botones: [['si', p.estado === 'plan' ? 'Sí, activar' : 'Sí, activar sin números', 'pri']],
+      fn: async () => { await aliGuarda(cli, 'activar', {id: g.id}, 'Activado: ' + nombre(cli) + ' ya lo ve.'); return true; }}); },
+  aliQuita(x){ const cli = x.id; aliHoja({t: '¿Desactivar el plan de ' + nombre(cli) + '?', d: 'Deja de ver su guía. Para volver a activarlo hay que pegar el plan otra vez.', botones: [['si', 'Sí, desactivar', 'r']], fn: async () => { await aliGuarda(cli, 'desactivar', {}, 'Desactivado: ' + nombre(cli) + ' ya no ve su guía.'); return true; }}); },
   /* más */
   solFil(x){ U.sol = x.x; pinta(); },
   soliEst(x){ const s = (C.soli || []).find(y => y.id === x.id); if(!s || s.estado === x.x) return; const antes = s.estado; s.estado = x.x; pinta();
@@ -1922,7 +2244,7 @@ const A = {
   tema(x){ LS.set('tema', x.x); if(x.x) document.documentElement.dataset.tema = x.x; else delete document.documentElement.dataset.tema; pinta(); },
   entrar(){ const v = $('k') ? $('k').value.trim() : ''; if(!v){ toast('Escribe tu clave'); return; } S.k = v; LS.set('k', v); S.err = C.err = ''; C.modo = ''; pinta(); cargarTodo(true, true); },
   clave(){ A.entrar(); },
-  otraClave(){ S.k = ''; LS.set('k', ''); pinta(); },
+  otraClave(){ aliOlvida(); C.ali = null; S.k = ''; LS.set('k', ''); pinta(); },
   salir(){ if(!confirm('¿Salir de este teléfono? Se borra la clave, lo leído y lo que tengas a medio escribir. Los «Ya está» se quedan.')) return; borraLeido(); ['borr', 'molestias', 'felic', 'pospuestos', 'enviados'].forEach(LS.quita); clearTimeout(tBorr); BORR = {}; S.enviados = []; S.sobre = {}; S.k = ''; LS.set('k', ''); pinta(); },
   borraCache(){ if(C.cargando || S.cargando){ toast('Espera a que termine de actualizar.'); return; } borraLeido(true); pinta(); cargarTodo(true); }
 };
@@ -1941,7 +2263,7 @@ const masMin = (h, n) => { const m = +h.slice(0, 2) * 60 + +h.slice(3) + n; retu
 const CAMPOS_SUELTO = () => [{k: 'q', l: 'Qué', v: ''}, {k: 'n', l: 'Importe de cada una', tipo: 'importe', v: ''}, {k: 'm', l: 'Moneda', ops: MONEDAS, v: 'EUR'}, {k: 't', l: 'Tipo', ops: [['suelto', 'Cosa suelta, por cobrar'], ['devolucion', 'Devolución (ya hecha)']], v: 'suelto'}, {k: 'v', l: 'Que lo pague antes del (o fecha de la devolución)', tipo: 'date', v: mas(HOY(), 14)}];
 /* lista: en «sólo bandeja» se quedan los nombres, sin nada dentro; si no, habría que pedir la bandeja entera (el iPhone la cortaba). */
 function borraLeido(lista){ const L = lista && C.modo !== 'crm' && S.datos ? S.datos.map(c => ({cliente: c.cliente, nombre: c.nombre, items: [], mensajes: [], sinLeer: 1})) : null, ent = LS.get('entera', 0);
-  ['cache', 'crm', 'res', 'com', 'entera', 'modo'].forEach(LS.quita); S.datos = L; if(L){ guarda(); LS.set('entera', ent); } C.marcas = null; C.fallos = {}; C.fallosT = {}; C.personas = []; C.crm = CRM0(); C.res = {}; C.vivo = {}; C.soli = null; C.extra = {}; C.dinero = false; C.modo = ''; C.t = 0; S.com.datos = null; S.com.t = 0; S.fotos = {}; }
+  ['cache', 'crm', 'res', 'com', 'entera', 'modo'].forEach(LS.quita); S.datos = L; if(L){ guarda(); LS.set('entera', ent); } aliOlvida(); C.ali = null; C.marcas = null; C.fallos = {}; C.fallosT = {}; C.personas = []; C.crm = CRM0(); C.res = {}; C.vivo = {}; C.soli = null; C.extra = {}; C.dinero = false; C.modo = ''; C.t = 0; S.com.datos = null; S.com.t = 0; S.fotos = {}; }
 
 /* ===================== PINTAR ===================== */
 const ICO = {hoy: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/>', preguntas: '<path d="M4 5.500h16v11H10.500L6 20v-3.500H4z"/><path d="M8 9.700h8M8 12.700h5"/>', personas: '<circle cx="9" cy="8" r="3.400"/><path d="M2.800 20c.5-3.600 3-5.600 6.200-5.600s5.700 2 6.200 5.600M16 5.200a3.200 3.200 0 0 1 0 6M18 14.800c1.900.8 3 2.600 3.300 5.200"/>', entrenos: '<path d="M2.500 12h2M19.500 12h2M5 8.500v7M19 8.500v7M8 6v12M16 6v12M8 12h8"/>', cobros: '<rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h3"/>', mas: '<circle cx="5.500" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18.500" cy="12" r="1.300"/>'};
@@ -2037,6 +2359,8 @@ try{ history.scrollRestoration = 'manual'; }catch(e){}
 function entra(){
   const r = ruta(), cli = r.a === 'p' ? r.b : r.a === 'preguntas' && r.b === 'p' ? r.c : '';
   if(r.a === 'preguntas') S.filtro = 'pend';
+  if(ALI.cli && !(r.a === 'p' && r.b === ALI.cli)) aliOlvida();
+  if(r.a === 'mas' && r.b === 'alimentacion') aliLeeLista();
   if(r.a === 'mas' && r.b === 'comunidad') entraComunidad();
   if(cli && C.modo === 'crm' && pers(cli) && !pers(cli).sinApp && pers(cli).con_hoja !== false){ const x = C.res[cli], v = esAct(pers(cli)) ? 5 : 60; if(!x || !bandejaDe(cli) || Date.now() - tms(x.t) > v * 6e4) leeUno(cli).then(() => { pintaEstado(); pintaLuego(); }); }
 }
@@ -2083,6 +2407,7 @@ addEventListener('pointerdown', () => { tocando = true; ultToque = Date.now(); c
 let eraAncho = ancho(); addEventListener('resize', () => { if(ancho() !== eraAncho){ eraAncho = ancho(); pintaLuego(); } });
 document.addEventListener('selectionchange', () => { if(pendRep && !seleccionando()) pintaLuego(); });
 addEventListener('pagehide', () => { if(S.k) LS.set('borr', BORR); });
+addEventListener('pagehide', () => { if(ALI.cli){ aliOlvida(); pinta(); } });
 document.addEventListener('visibilitychange', () => { if(document.hidden){ if(S.k) LS.set('borr', BORR); return; } if(S.k && Date.now() - C.tIni > (C.marcas ? 1 : 3) * 6e4) cargarTodo(false, true); });
 setInterval(() => { if(!document.hidden && S.k && C.modo === 'crm' && (ruta().a === 'hoy' || ruta().a === 'preguntas') && Date.now() - C.tIni > 300e3) cargarTodo(false); }, 60e3);
 
