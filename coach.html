@@ -415,6 +415,14 @@ const ESTX = {activa: 'activo', prueba: 'prueba', pendiente: 'pendiente', pausa:
 const deX = f => ({cliente: String(f.CLIENTE), nombre: f.NOMBRE || String(f.CLIENTE).replace(/^x-/, '').replace(/-/g, ' '), estado: ESTX[String(f.ESTADO_CRM || 'activa').toLowerCase()] || 'activo', alta: f.DESDE || '', sinApp: true});
 const sinApp = () => C.crm.PERSONAS.filter(f => /^x-/.test(String(f.CLIENTE || ''))).map(deX);
 const gente = () => C.personas.concat(sinApp());
+const YO = 'salva';   // el plan de Salva: se ve en Personas, pero no avisa (1 dic)
+/* ¿La solicitud es de alguien que ya está? Nombre y apellido iguales, sí; una sola palabra (un «posible» sin apellido), puede ser. */
+function yaEs(s){
+  const T = x => pl(x).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(del|las|los)$/.test(w)), a = T(s.nombre); let q = null;
+  if(a.length) gente().forEach(p => { const b = T(p.nombre), n = b.filter(w => a.indexOf(w) > -1).length;
+    if(n >= 2) q = {p, seguro: true}; else if(!q && n === 1 && b.length === 1 && b[0] === a[0]) q = {p, seguro: false}; });
+  return q;
+}
 const pers = cli => C.personas.find(p => p.cliente === cli) || (/^x-/.test(cli || '') ? sinApp().find(p => p.cliente === cli) : null) || null;
 const CLASES = {metropolitan: 'Metropolitan', online: 'Online', fuera: 'Fuera del Met', posible: 'Posibles'};
 const clase = cli => String(filaP(cli).TIPO || '').trim().toLowerCase();
@@ -439,6 +447,10 @@ function diasSin(cli){
   return Math.max(0, entre(u, h));
 }
 const vivoDe = cli => C.vivo && C.vivo[cli] || null;
+/* Lo que está haciendo, con el nombre de la sesión si se conoce (el puente sólo manda el día en corto) */
+const txVivo = (c, v) => { const r = C.res[c] || {}, pd = (r.plan_dias || {})[v.fecha || HOY()], o = typeof pd === 'string' ? {ses: pd} : pd && !Array.isArray(pd) ? pd : r.toca_hoy && {ses: r.toca_hoy.sesion, dia: r.toca_hoy.dia};
+  const d = String(v.dia || '').replace(/-/g, ' '), ig = x => pl(x).replace(/[^a-z0-9]+/g, ' ').trim(), libre = /^libre /.test(d), q = !libre && o && o.ses && ig(o.dia) === ig(d) ? o.ses : '';
+  return [libre ? 'Sesión libre' : d.charAt(0).toUpperCase() + d.slice(1), q, v.semana ? semTxt(v.semana) : ''].filter(Boolean).join(' · ') || 'Entreno'; };
 const vivoHoy = v => !!v && (v.fecha ? v.fecha === HOY() : diaDe(v.t) === HOY());
 const ahoraMismo = cli => { const v = vivoDe(cli); return !!v && !v.fin && Date.now() - tms(v.t) < 45 * 6e4; };
 const diasR = cli => (C.res[cli] && C.res[cli].dias) || {};
@@ -518,7 +530,7 @@ const vencidos = () => porCobrar().filter(x => x.f < HOY());
 const deudas = cli => vencidos().concat(vencidasFuera()).filter(x => x.cli === cli);
 
 /* ===================== LECTURA ===================== */
-const limpia = c => { c.items = (c.items || []).filter(i => i && !/^fotos~/.test(i.id) && !/prueba/i.test(i.id)); return c; };
+const limpia = c => { c.items = (c.items || []).filter(i => i && !/^fotos~/.test(i.id) && !/prueba/i.test(i.id)).map((i, n) => [i, n]).sort((a, b) => { const x = llego(a[0]) || String(a[0].fecha || ''), y = llego(b[0]) || String(b[0].fecha || ''); return x < y ? 1 : x > y ? -1 : a[1] - b[1]; }).map(x => x[0]); return c; };
 async function pide(extra){
   const r = await red(API + '?bandeja=1&dias=30&k=' + encodeURIComponent(S.k) + extra);
   const j = await r.json(); if(j.error) throw new Error(j.error);
@@ -713,6 +725,14 @@ async function subeVistos(){
   }
   S.subiendo = false;
 }
+/* 1 dic (Salva): «saber cuándo exactamente me mandaron el mensaje». La hora de un mensaje va en su ID (mc~milisegundos); la de una
+   nota, una observación, un extra, el seguimiento o un vídeo es cuando llegó (puente v4.18). Lo de antes sólo tiene día. En Madrid. */
+const madrid = t => { try{ return new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date(t)).replace(',', ''); }catch(e){ return ahoraTx(new Date(t)); } };
+const msId = x => { const m = /^mc~(\d{13})(?!\d)/.exec(String(x || '')); return m ? +m[1] : 0; };
+const llego = it => msId(it.id) ? madrid(msId(it.id)) : /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(it.hora || '') ? it.hora : '';
+const tmIt = it => msId(it.id) || tms(llego(it) || it.fecha);
+const txCuando = it => { const s = llego(it); if(!s) return fecha(it.fecha); const d = s.slice(0, 10), t = fx(d) + ', ' + s.slice(11, 16);
+  return msId(it.id) || d === String(it.fecha).slice(0, 10) ? t : fecha(it.fecha) + ' · llegó el ' + t; };
 const pendCon = (c, v) => (c.items || []).filter(i => !i.respondido && !((i.tipo === 'video' || i.tipo === 'foto') && i.respuesta) && !v[c.cliente + '|' + i.id]);
 const pendItems = c => c ? pendCon(c, vistos()) : [];
 const pendientes = c => pendItems(c).length;
@@ -720,7 +740,7 @@ const itemDe = (cli, id) => { const c = bandejaDe(cli); return c ? (c.items || [
 /* «Todas»: lo pendiente de todas las personas, de lo mas antiguo a lo mas nuevo. */
 function todasPend(datos, v){
   const L = []; (datos || []).forEach(c => pendCon(c, v).forEach(it => L.push({c, it})));
-  return L.sort((a, b) => tms(a.it.fecha) - tms(b.it.fecha));
+  return L.sort((a, b) => tmIt(a.it) - tmIt(b.it));
 }
 /* Lo que quedaba a medio escribir en una tarjeta que se va: pasa a «Aviso suelto», no se pierde de vista. */
 const borrador = kb => { const e = campo(kb); return String(e ? e.value : BORR[kb] || '').trim(); };
@@ -812,11 +832,11 @@ function avisos(){
   const L = [], h = HOY(), pon = o => L.push(o), F = felic(), MV = molVistas(), sinPapeles = [];
   C.personas.forEach(p => {
     const cli = p.cliente, act = esAct(p), r = C.res[cli], fp = filaP(cli), b = {cli, n: nombre(cli)};
-    if(!act) return;
+    if(!act || cli === YO) return;
     const c = bandejaDe(cli);
     // preguntas de mas de 48 h: roja si es un mensaje, un seguimiento o lleva «?»
-    if(c){ const V = pendItems(c).filter(i => Date.now() - tms(i.fecha) > PLAZO.vieja * 36e5);
-      if(V.length){ const seria = V.some(i => i.tipo === 'mensaje' || i.tipo === 'seguimiento' || /\?/.test(i.texto || '')), v0 = V.reduce((a, i) => tms(i.fecha) < tms(a.fecha) ? i : a);
+    if(c){ const V = pendItems(c).filter(i => Date.now() - tmIt(i) > PLAZO.vieja * 36e5);
+      if(V.length){ const seria = V.some(i => i.tipo === 'mensaje' || i.tipo === 'seguimiento' || /\?/.test(i.texto || '')), v0 = V.reduce((a, i) => tmIt(i) < tmIt(a) ? i : a);
         pon({...b, id: 'preg~' + cli, tipo: 'pregunta', niv: seria ? 0 : 1, f: diaDe(v0.fecha), que: '«' + esc(String(v0.texto || tipoDe(v0)).slice(0, 80)) + (String(v0.texto || '').length > 80 ? '…' : '') + '»' + (V.length > 1 ? ' <span class="sm">y ' + (V.length - 1) + ' más</span>' : ''), cu: 'sin responder, ' + rel(diaDe(v0.fecha)), bt: [['Responder', 'responderA', v0.id]], fu: 'Sale solo de la bandeja. Se quita al responder o con «Ya está».'}); } }
     if(r){
       (r.molestias || []).forEach(m => { const n = -faltan(m.fecha); if(!esF(m.fecha) || n > PLAZO.molestia || MV[kMol(cli, m)]) return;
@@ -853,7 +873,8 @@ function avisos(){
     if(!si(a.HECHO) && d <= 7) pon({...b, id: 'ag~' + a.ID, tipo: 'cita', niv: nivel(d), que: d < 0 ? tit + ': ¿se hizo?' : tit + (a.HORA ? ' a las ' + esc(a.HORA) : ''), cu: rel(a.DESDE), bt: [['Hecho', 'agHecho', a.ID]], fu: 'Lo escribes tú (AGENDA).'});
   });
   (C.soli || []).forEach(s => { if(s.estado !== 'Nueva' && s.estado !== 'Llamada hecha' && s.estado !== 'Contactada') return; const t = tms(s.fecha), hh = t ? Math.round((Date.now() - t) / 36e5) : 0;
-    if(s.estado === 'Nueva') pon({sid: s.id, n: s.nombre, id: 'soli~' + s.id, tipo: 'soli', niv: hh > 24 ? 0 : 1, f: diaDe(s.fecha) || h, que: 'Solicitud nueva' + [s.ciudad, s.objetivo].filter(Boolean).map(x => ' · ' + esc(x)).join(''), cu: hace(s.fecha) + (hh > 24 ? ' (le dijimos 24 h)' : ''), bt: [['Ya le escribí', 'soliEst', 'Contactada']], fu: 'Sale solo de la hoja «Solicitudes»; el estado lo cambias tú.'}); });
+    const ya = s.estado === 'Nueva' ? yaEs(s) : null, es = ya && ya.seguro && clase(ya.p.cliente) !== 'posible';
+    if(s.estado === 'Nueva') pon({sid: s.id, n: s.nombre, id: 'soli~' + s.id, tipo: 'soli', niv: ya ? 1 : hh > 24 ? 0 : 1, f: diaDe(s.fecha) || h, que: (es ? 'Ya está contigo: ' + esc(ya.p.nombre) + '. ' : ya ? 'Puede ser ' + esc(ya.p.nombre) + ', que ya tienes. ' : '') + 'Solicitud nueva' + [s.ciudad, s.objetivo].filter(Boolean).map(x => ' · ' + esc(x)).join(''), cu: hace(s.fecha) + (hh > 24 && !ya ? ' (le dijimos 24 h)' : ''), bt: [es ? ['Es cliente', 'soliEst', 'Cliente'] : ['Ya le escribí', 'soliEst', 'Contactada']], fu: 'Sale solo de la hoja «Solicitudes»; el estado lo cambias tú.'}); });
   const P = posp();
   C.todosAv = L;
   C.av = L.filter(a => !(P[a.id] && P[a.id] > h)).sort((a, b) => a.niv - b.niv || (b.tipo === 'molestia') - (a.tipo === 'molestia') || (b.tipo === 'papel') - (a.tipo === 'papel') || (a.f < b.f ? -1 : a.f > b.f ? 1 : 0));
@@ -889,7 +910,7 @@ function vItem(c, it, o){
   const rs = (o.resp || respDe(c))[it.id], k = c.cliente + '|' + it.id, d = at({c: c.cliente, i: it.id}), ft = S.fotos[k] || {}, enl = urlOk(it.enlace);
   return `<div class="card it ${it.respondido ? 'hecho' : ''}" data-card="${esc(k)}">
     ${o.nombre ? `<div style="margin-bottom:4px"><a class="lk" href="${href('preguntas/p/' + c.cliente)}">${esc(c.nombre || c.cliente)}</a></div>` : ''}
-    <div class="tipo">${esc(tipoDe(it))} · ${esc(fecha(it.fecha))}</div>
+    <div class="tipo">${esc(tipoDe(it))} · ${esc(txCuando(it))}</div>
     ${it.que ? (it.tipo === 'mensaje' ? `<div class="cita" style="margin-top:4px">${esc(it.que)}</div>` : `<div class="que">${esc(it.que)}</div>`) : ''}
     <div class="tx">${esc(it.texto || '(sin texto)')}</div>
     ${it.tipo === 'foto' ? `<div style="margin:8px 0 0">${ft.src ? `<img src="${esc(ft.src)}" alt="Foto del reloj" style="width:100%;border-radius:10px">` : ft.cargando ? '<p class="sm">Cargando la foto…</p>'
@@ -918,6 +939,7 @@ function quitaTarjeta(cli, id){
 function gruposHoy(){
   const G = {vivo: [], si: [], toca: [], desc: [], libre: [], sin: []}, h = HOY();
   activas().forEach(p => { const c = p.cliente, r = C.res[c];
+    if(c === YO && !entrenoHoy(c) && !ahoraMismo(c)) return;
     if(ahoraMismo(c)) G.vivo.push(c); else if(entrenoHoy(c)) G.si.push(c);
     else if(!r) G.sin.push(c); else if(enViaje(c)) G.desc.push(c);
     else if(r.perfil === 'fijo'){ if(diaDe(r.t) !== h && !r.plan_dias){ G.sin.push(c); return; } const k = estadoDia(c, h).k; (k === 'toca' ? G.toca : k === 'hecho' ? G.si : G.desc).push(c); }
@@ -935,7 +957,7 @@ const chip = (c, extra, cls, pre) => `<a class="chip ${cls || ''}" href="${href(
 function vQuienHoy(){
   const G = gruposHoy(), n = activas().length; if(!n) return '';
   const fila = (t, L, f, k) => !L.length ? '' : k ? plega('hoy-' + k, t + ' · ' + L.length, `<div class="chips">${L.map(f).join('')}</div>`, false) : `<div class="tipo">${t} · ${L.length}</div><div class="chips">${L.map(f).join('')}</div>`;
-  return `${G.vivo.length ? `<section class="card"><h3 style="margin-bottom:8px">Entrenando ahora</h3>${G.vivo.map(c => { const v = vivoDe(c); return `<div class="lin"><div><a class="lk" href="${href('p/' + c)}"><span class="vivo" aria-hidden="true"></span> ${esc(nombre(c))}</a><div class="sm">${esc([v.dia, v.bloque, v.semana ? semTxt(v.semana) : ''].filter(Boolean).join(' · ') || 'Entreno')}</div></div><div class="sm" style="text-align:right">${num(v.n) ? plu(num(v.n), 'anotación', 'anotaciones') + '<br>' : ''}última ${esc(hace(v.t))}</div></div>`; }).join('')}${fuente('Sale solo: llegó algo suyo hace menos de 45 min y todavía no la valoración.')}</section>` : ''}
+  return `${G.vivo.length ? `<section class="card"><h3 style="margin-bottom:8px">Entrenando ahora</h3>${G.vivo.map(c => { const v = vivoDe(c); return `<div class="lin"><div><a class="lk" href="${href('p/' + c)}"><span class="vivo" aria-hidden="true"></span> ${esc(nombre(c))}</a><div class="sm">${esc(txVivo(c, v))}</div></div><div class="sm" style="text-align:right">${num(v.n) ? plu(num(v.n), 'anotación', 'anotaciones') + '<br>' : ''}última ${esc(hace(v.t))}</div></div>`; }).join('')}${fuente('Sale solo: llegó algo suyo hace menos de 45 min y todavía no la valoración.')}</section>` : ''}
     <section class="card"><h3 style="margin-bottom:8px">El día de hoy</h3>
       ${fila('✓ Entrenaron', G.si, c => chip(c, '', 'v')) || '<p class="sm" style="margin-bottom:10px">Todavía nadie terminó un entreno hoy.</p>'}
       ${fila('Les toca y no han anotado', G.toca, c => chip(c, '', 'a'))}
@@ -1023,7 +1045,7 @@ function vConversacion(c){
     ${S.filtro === 'hist'
       ? (hist.length ? hist.map(m => `<div class="msj ${m.DE === 'cliente' ? 'cliente' : ''}">
           ${m.CITA ? `<div class="cita">${esc(m.CITA)}</div>` : ''}<div style="white-space:pre-line">${esc(m.TEXTO)}</div>
-          <div class="sm" style="margin-top:4px">${m.DE === 'cliente' ? esc(c.nombre || 'Ella') : 'Tú'} · ${esc(m.FECHA)}${m.DE === 'salva' ? (m.LEIDO ? ' · leído ' + esc(m.LEIDO) : ' · sin leer') : ''}</div></div>`).join('')
+          <div class="sm" style="margin-top:4px">${m.DE === 'cliente' ? esc(c.nombre || 'Ella') : 'Tú'} · ${esc(m.DE === 'cliente' ? txCuando({id: m.ID, fecha: m.FECHA}) : fecha(m.FECHA))}${m.DE === 'salva' ? (m.LEIDO ? ' · leído ' + esc(m.LEIDO) : ' · sin leer') : ''}</div></div>`).join('')
         : '<div class="card"><p class="mut">Todavía no hay mensajes.</p></div>')
       : (items.length ? items.map(it => vItem(c, it, o)).join('') : '<div class="card"><p class="mut">Nada sin responder.</p></div>')}`;
 }
@@ -1041,8 +1063,8 @@ function filaPersona(p, A, sel, ancha){
   return `<a class="cli pe ${sel === cli ? 'on' : ''}" data-ancla="pe~${esc(cli)}" href="${href('p/' + cli)}"><b>${esc(p.nombre || cli)}</b>${av}<span class="sm ab">${sub}${D.length ? ' · debe ' + txL(D) : ''}${C.fallos[cli] ? ' · no se pudo leer' : ''}</span>${act && r && !ancho() ? '<span class="ab">' + tira(cli) + '</span>' : ''}</a>`;
 }
 const FILTROP = {
-  activo: p => esAct(p), anota: p => esAct(p) && (diasSin(p.cliente) == null ? !!C.res[p.cliente] : diasSin(p.cliente) >= PLAZO.anota), cobrar: p => deben(p.cliente),
-  papeles: p => esAct(p) && !p.sinApp && (!papelOk(filaP(p.cliente).PARQ) || !papelOk(filaP(p.cliente).ENTREVISTA)), pausa: p => p.estado === 'pausa' || p.estado === 'salud', fin: p => p.estado === 'fin', todas: () => true};
+  activo: p => esAct(p), anota: p => esAct(p) && p.cliente !== YO && (diasSin(p.cliente) == null ? !!C.res[p.cliente] : diasSin(p.cliente) >= PLAZO.anota), cobrar: p => deben(p.cliente),
+  papeles: p => esAct(p) && !p.sinApp && p.cliente !== YO && (!papelOk(filaP(p.cliente).PARQ) || !papelOk(filaP(p.cliente).ENTREVISTA)), pausa: p => p.estado === 'pausa' || p.estado === 'salud', fin: p => p.estado === 'fin', todas: () => true};
 function listaPersonas(sel){
   const A = avisos(), q = pl(U.q.trim()), P = gente().filter(p => FILTROP[U.est](p) && deClase(p.cliente) && (U.clase === 'posible' || U.est === 'todas' || clase(p.cliente) !== 'posible') && (!q || pl(p.nombre + ' ' + p.cliente).includes(q)));
   const peor = p => { const n = diasSin(p.cliente); return p.sinApp ? -1 : n == null ? 999 : n; }, ancha = ancho() && !sel;
@@ -1180,7 +1202,7 @@ function vCobros(){
   if(U.sub === 'sueltas') return tabs + vSueltas();
   if(U.sub === 'cuotas') return tabs + vCuotas();
   const fu = vencidasFuera().filter(x => deClaseC(x.cli)), L = porCobrar().filter(x => deClaseC(x.cli)), v = L.filter(x => x.f < h), s = L.filter(x => x.f >= h && faltan(x.f) <= 7), r = L.filter(x => faltan(x.f) > 7);
-  const sinPlan = gente().filter(p => esAct(p) && clase(p.cliente) !== 'posible' && deClaseC(p.cliente) && !filaP(p.cliente).PLAN), nv = new Set(v.map(x => x.cli)).size;
+  const sinPlan = gente().filter(p => esAct(p) && p.cliente !== YO && clase(p.cliente) !== 'posible' && deClaseC(p.cliente) && !filaP(p.cliente).PLAN), nv = new Set(v.map(x => x.cli)).size;
   const g = (t, X, cls) => X.length ? `<div class="grp ${cls}">${t} · ${X.length} <span style="margin-left:auto">${txL(X)}</span></div><div class="card">${X.map(lineaCobro).join('')}</div>` : '';
   return tabs + `<div class="estrecho">${g('Vencido' + (nv && nv !== v.length ? ', de ' + plu(nv, 'persona', 'personas') : ''), v, 'g0')}${g('Hoy y esta semana', s, 'g1')}${r.length ? `<details data-d="cob-r" ${U.abre['cob-r'] !== false ? 'open' : ''}><summary class="grp g2">Más adelante · ${r.length}</summary><div class="card">${r.map(lineaCobro).join('')}</div></details>` : ''}
     ${fu.length ? `<div class="grp">En pausa o terminaron, con cuota vencida · ${fu.length} <span style="margin-left:auto">${txL(fu)}</span></div><div class="card">${fu.map(lineaCobro).join('')}</div>` : ''}
