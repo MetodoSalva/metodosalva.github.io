@@ -263,8 +263,11 @@ td.d,th.d{text-align:right}
 .ali-res .dat>span:last-child{max-width:64%;white-space:pre-line}
 .ali-res .dat.mano{background:var(--ambar-s);margin:0 -8px;padding:9px 8px;border-radius:8px;border-top-color:transparent}
 .ali-res .dat.mano>span:first-child{color:var(--ambar-t)}
+.ali-res .dat>span:last-child,.ali-pl .dat>span:last-child{flex:none}
 .ali-t{font-size:14px;font-weight:700;margin:14px 0 4px}
 .ali-mal{border-left:5px solid var(--rojo);background:var(--rojo-s);color:var(--tinta);border-radius:10px;padding:10px 12px;font-size:14px}
+.ali-rev{margin:10px 0 0}
+.ali-rev>.sm{margin-top:4px}
 dialog .ali-ojo{margin:0;font-size:14px}
 dialog textarea.cod{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:130px}
 button.cli{font:inherit}
@@ -1740,7 +1743,7 @@ function entraComunidad(){ S.com.filtro = 'muro'; S.com.quien = ''; S.com.n = 40
    Nada de ALI va al teléfono (LS), a los borradores (BORR) ni a lo guardado del CRM. C.ali es lo de «inicio», sin contenido:
    {cliente: {modo, enviada, enviada_hora, plan}}; null = el puente todavía no trae alimentación, y aquí no sale nada. */
 const ALI = {cli: '', d: null, leyendo: false, err: '', gen: 0, listaErr: '', listaLee: false};
-const ALI_N = {"yogur":"yogur griego","skyr":"skyr","quesof":"queso fresco batido","requeson":"requesón","leche":"leche semidesnatada o bebida de soya","whey":"proteína en polvo","avena":"avena","pan":"pan integral","tortilla":"tortilla de maíz","wrap":"wrap","platano":"plátano","fruta":"fruta","rojos":"frutos rojos","miel":"miel","huevo":"huevo","clara":"clara de huevo","pavo":"pavo","aguacate":"aguacate","mani":"crema de maní","nuez":"nueces","pollo":"pollo","carne":"carne magra","salmon":"salmón","blanco":"pescado blanco","atun":"atún","gamba":"gambas","lomo":"lomo","arroz":"arroz","pasta":"pasta","quinoa":"quinoa","papa":"papa","camote":"camote","lenteja":"lentejas","frijol":"frijoles","verdura":"verdura o ensalada","aceite":"aceite de oliva","pavoa":"pavo","bistec":"bistec","solom":"solomillo","merluza":"merluza","tilapia":"tilapia","sardina":"sardinas","jamonc":"jamón cocido","jamons":"jamón serrano","quesofr":"queso fresco","mozza":"mozzarella","cottage":"cottage","cottagel":"cottage","tofu":"tofu","tempeh":"tempeh","seitan":"seitán","soya":"soya texturizada","edamame":"edamame","arrozi":"arroz integral","pastasg":"pasta sin gluten","pastal":"pasta de lenteja","fideos":"fideos de arroz","panb":"pan blanco","pansg":"pan sin gluten","arepa":"arepa","yuca":"yuca","pverde":"plátano verde","pmad":"plátano maduro","maiz":"maíz","garbanzo":"garbanzos","alubia":"alubias","arveja":"arvejas","mango":"mango","papaya":"papaya","pina":"piña","durazno":"durazno","almendra":"almendras","manicr":"maní","soyab":"bebida de soya natural"};                                          // los nombres de los alimentos (alimentacion-datos.json, CORTO)
+const ALI_N = {"yogur":"yogur griego","skyr":"skyr","quesof":"queso fresco batido","requeson":"requesón","leche":"leche semidesnatada","whey":"proteína en polvo","avena":"avena","pan":"pan integral","tortilla":"tortilla de maíz","wrap":"wrap","platano":"plátano","fruta":"fruta","rojos":"frutos rojos","miel":"miel","huevo":"huevo","clara":"clara de huevo","pavo":"pavo","aguacate":"aguacate","mani":"crema de maní","nuez":"nueces","pollo":"pollo","carne":"carne magra","salmon":"salmón","blanco":"pescado blanco","atun":"atún","gamba":"gambas","lomo":"lomo","arroz":"arroz","pasta":"pasta","quinoa":"quinoa","papa":"papa","camote":"camote (boniato)","lenteja":"lentejas","frijol":"frijoles","verdura":"verdura o ensalada","aceite":"aceite de oliva","pavoa":"pavo","bistec":"bistec","solom":"solomillo","merluza":"merluza","tilapia":"tilapia","sardina":"sardinas","jamonc":"jamón cocido","jamons":"jamón serrano","quesofr":"queso fresco","mozza":"mozzarella","cottage":"cottage","cottagel":"cottage bajo en lactosa","tofu":"tofu","tempeh":"tempeh","seitan":"seitán","soya":"soya texturizada","edamame":"edamame","arrozi":"arroz integral","pastasg":"pasta sin gluten","pastal":"pasta de lenteja","fideos":"fideos de arroz","panb":"pan blanco","pansg":"pan sin gluten","arepa":"arepa","yuca":"yuca","pverde":"plátano verde","pmad":"plátano maduro","maiz":"maíz","garbanzo":"garbanzos","alubia":"alubias","arveja":"arvejas","mango":"mango","papaya":"papaya","pina":"piña","durazno":"durazno","almendra":"almendras","manicr":"maní","soyab":"bebida de soya natural"};                                          // los nombres de los alimentos (alimentacion-datos.json, CORTO)
 const ALI_MODO = {pronto: 'Pronto', aviso: 'Con aviso', entrada: 'Sin aviso'};
 const ALI_VE = {pronto: 've «Muy pronto»', aviso: 've el cuestionario, con un aviso al abrir', entrada: 've el cuestionario, sin aviso'};
 const ALI_EST = {plan: 'Plan listo para ver', revision: 'Hablar antes', falta: 'Falta información'};
@@ -1754,9 +1757,21 @@ const ALI_CUIDA = [['enfermedad_medicacion', 'Enfermedad diagnosticada o medicac
 const ALI_ALER = {'frutos secos': 'frutos', 'mani': 'maní', 'leche': 'leche', 'huevo': 'huevo', 'pescado': 'pescado', 'mariscos': 'crustáceos', 'soya': 'soya', 'gluten o celiaquia': 'gluten'};
 const ALI_MOT = {enfermedad: 'enfermedad o medicación', regla_90: 'embarazo, lactancia o más de 3 meses sin regla', tca: 'relación difícil con la comida', mareos: 'mareos o cansancio que no se va', osea: 'lesión de hueso por estrés', alergia: 'alergia', perdida_no_buscada: 'pérdida de peso no buscada'};
 const ALI_CHIPS = {'comes.digestion': ['no', 'hinchazon', 'ardor o reflujo', 'estrenimiento', 'diarrea'], 'no.cae_mal': ['lacteos', 'gluten', 'legumbres', 'huevo', 'picante', 'cafe'], 'no.alergias': ['no'].concat(Object.keys(ALI_ALER)),
-  'tu.peso3m': ['bajo', 'igual', 'subio'], 'buscas.tiempo_fuerza': ['menos de 1 ano', '1-3 anos', 'mas de 3'], 'dia.sueno': ['menos de 6', '6-7', '7-8', 'mas de 8'], 'comes.fuera': ['casi nunca', '1 a 3', '4 o mas'],
+  'tu.peso3m': ['bajo', 'igual', 'subio'], 'buscas.tiempo_fuerza': ['menos de 1 ano', '1-3 anos', 'mas de 3'], 'dia.sueno': ['menos de 6', '6-7', '7-8', 'mas de 8'], 'comes.fuera': ['casi nunca', '1 a 3', '4 o mas'], 'comes.dieta_antes': ['no', 'si, por mi cuenta', 'si, con un profesional'],
   'cuidarte.enfermedad_medicacion': ['no', 'si'], 'cuidarte.ciclo': ['no', 'si', 'no aplica'], 'cuidarte.relacion_comida': ['no', 'si', 'prefiero hablarlo'], 'cuidarte.mareos': ['no', 'si'], 'cuidarte.hueso': ['no', 'si']};
+/* Las dietas que el motor entiende, también escritas a mano (DIETAS de plan_alimentacion.py). Cualquier otra: se come de todo y hay que mirarlo. aliDn: cómo las compara el motor (lo que no dice nada es «todo»). */
+const ALI_DIETAS = {todo: 'todo', 'como de todo': 'todo', vegetariana: 'vegetariana', vegetariano: 'vegetariana', ovolactovegetariana: 'vegetariana', vegana: 'vegana', vegano: 'vegana', sin_cerdo: 'sin_cerdo', 'sin cerdo': 'sin_cerdo', halal: 'sin_cerdo', pescetariana: 'pescetariana', pescetariano: 'pescetariana', pescatariana: 'pescetariana', pescatariano: 'pescetariana', pescovegetariana: 'pescetariana', kosher: 'sin_cerdo', 'sin gluten': 'todo', celiaca: 'todo', celiaco: 'todo', 'sin lactosa': 'todo', 'sin lacteos': 'todo', 'gluten free': 'todo', 'gluten-free': 'todo', 'dairy free': 'todo', 'lactose free': 'todo', coeliac: 'todo', celiac: 'todo', 'soy celiaca': 'todo', 'soy celiaco': 'todo', vegan: 'vegana', 'soy vegana': 'vegana', 'soy vegano': 'vegana', vegetarian: 'vegetariana', 'soy vegetariana': 'vegetariana', 'soy vegetariano': 'vegetariana', pescatarian: 'pescetariana', pescetarian: 'pescetariana', normal: 'todo', no: 'todo', ninguna: 'todo', ninguno: 'todo', 'de todo': 'todo', omnivora: 'todo', omnivoro: 'todo', none: 'todo'};
+const aliDn = d => { const n = pl(d).replace(/\s+/g, ' ').replace(/^[ .]+|[ .]+$/g, ''); return n && aliNada(n) ? 'todo' : n; };
+const ALI_SING = /^(sin gluten|gluten[ -]free)$/, ALI_CELI = /celia[cq]|coeliac/, ALI_SINL = /^(sin lactosa|sin lacteos|dairy free|lactose free)$/;
+/* Lo que lleva gluten (ALI_T.GLU). Si en la llamada dijo que algo sí le sienta bien («permite»), el plan no trae gluten: true sino lo demás en «no». */
+const ALI_GLU = ['arepa', 'avena', 'pan', 'panb', 'pasta', 'seitan', 'wrap'];
+const aliGluten = q => { const L = q.gluten === true ? [] : ALI_GLU.filter(k => aliL(q.no).indexOf(k) < 0); return {deja: L, mal: L.some(k => k !== 'avena' && k !== 'arepa')}; };
+/* «revisar» de la salida del motor: [etiqueta, de dónde sale]. «platos» y «gustos» no son algo sin filtrar (ALI_REVP): una comida que se queda sin ninguno y algo escrito en los gustos que no es un gusto. */
+const ALI_REV = {platos: ['Sin ningún plato', ''], alergia: ['Alergia', 'no.alergias_otra'], dieta: ['Dieta', 'no.dieta'], 'no le cae bien': ['Lo que no le cae bien', 'no.cae_mal_otra'], 'no le gusta': ['Lo que no le gusta', 'no.no_gusta'], gustos: ['En los gustos escribió algo que no es un gusto (no se suma)', '']}, ALI_REVP = ['platos', 'gustos'];
+const ALI_SINP = /^([^:]+): NINGÚN plato\b/;
 const ALI_M = 'mano';
+/* Las verduras (ALI_T.VERDS y las «v:…» que quita el plan), con su nombre. */
+const ALI_VN = {ensalada: 'ensalada', lechuga: 'lechuga', tomate: 'tomate', zanahoria: 'zanahoria', pepino: 'pepino', pimiento: 'pimiento', brocoli: 'brócoli', coliflor: 'coliflor', calabacin: 'calabacín', berenjena: 'berenjena', 'judias verdes': 'judías verdes', espinaca: 'espinaca', acelga: 'acelgas', champinon: 'champiñones', esparrago: 'espárragos', calabaza: 'calabaza', col: 'col', repollo: 'repollo'};
 /* Cada respuesta: [ruta, etiqueta, opciones | ALI_M (siempre escrita a mano) | unidad]. Lo que no esté aquí sale igual, al final. */
 const ALI_Q = [
   ['Tú', [['tu.edad', 'Edad', 'años'], ['tu.altura', 'Altura', 'cm'], ['tu.peso', 'Peso', 'kg'], ['tu.sexo', 'Sexo', {M: 'Mujer', H: 'Hombre'}], ['tu.peso3m', 'Su peso en los últimos 3 meses'],
@@ -1764,8 +1779,8 @@ const ALI_Q = [
   ['Lo que buscas', [['buscas.objetivo', 'Objetivo', ALI_OBJ], ['buscas.objetivo_otra', 'Otro objetivo', ALI_M], ['buscas.fecha_importante', 'Competición o fecha', ALI_M], ['buscas.tiempo_fuerza', 'Tiempo entrenando fuerza']]],
   ['Tu día', [['dia.trabajo', 'Fuera del entrenamiento', {sentado: 'Casi siempre sentada/o', de_pie: 'De pie o moviéndome', fisico: 'Trabajo físico'}], ['dia.pasos', 'Pasos al día', ''], ['dia.hora_entreno', 'Hora a la que entrena', ALI_M], ['dia.otra_actividad', 'Otra actividad', ALI_M], ['dia.sueno', 'Horas de sueño']]],
   ['Cómo comes', [['comes.comidas', 'Comidas y horas', ALI_M], ['comes.dia_normal', 'Un día normal', ALI_M], ['comes.fin_semana', 'El fin de semana', ALI_M], ['comes.tiempo', 'Tiempo para cada comida', ALI_TIEMPO],
-    ['comes.cocina', 'Cómo cocina', {dia: 'Cada día', hecho: 'Dejo hecho para varios días', otro: 'Cocina otra persona', no: 'Casi no cocino', otra: 'Otra'}], ['comes.cocina_otra', 'Cómo cocina, otra', ALI_M], ['comes.fuera', 'Veces por semana que come fuera'], ['comes.bascula', 'Báscula de cocina'], ['comes.hambre', 'Más hambre', ALI_HAMBRE], ['comes.digestion', 'Digestión']]],
-  ['Lo que te gusta', [].concat(...ALI_COM.map(c => [['gusta.' + c + '.P', c + ': proteínas', ALI_N], ['gusta.' + c + '.P_otra', c + ': otras proteínas', ALI_M], ['gusta.' + c + '.C', c + ': carbohidratos', ALI_N], ['gusta.' + c + '.C_otra', c + ': otros carbohidratos', ALI_M]]))],
+    ['comes.cocina', 'Cómo cocina', {dia: 'Cada día', hecho: 'Dejo hecho para varios días', otro: 'Cocina otra persona', no: 'Casi no cocino', otra: 'Otra'}], ['comes.cocina_otra', 'Cómo cocina, otra', ALI_M], ['comes.fuera', 'Veces por semana que come fuera'], ['comes.bascula', 'Báscula de cocina'], ['comes.hambre', 'Más hambre', ALI_HAMBRE], ['comes.digestion', 'Digestión'], ['comes.dieta_antes', 'Dietas o planes antes'], ['comes.dieta_antes_que', 'Cuál, cuándo y cómo le fue', ALI_M]]],
+  ['Lo que te gusta', [].concat(...ALI_COM.map(c => [['gusta.' + c + '.P', c + ': proteínas', ALI_N], ['gusta.' + c + '.P_otra', c + ': otras proteínas', ALI_M], ['gusta.' + c + '.C', c + ': carbohidratos', ALI_N], ['gusta.' + c + '.C_otra', c + ': otros carbohidratos', ALI_M]]), [['gusta.Verduras.V', 'Verduras y ensaladas', ALI_VN], ['gusta.Verduras.V_otra', 'Otras verduras', ALI_M]])],
   ['Lo que no', [['no.no_gusta', 'No le gusta o no quiere', ALI_M], ['no.cae_mal', 'No le cae bien'], ['no.cae_mal_otra', 'No le cae bien, otra', ALI_M], ['no.cae_mal_que', 'Qué le pasa', ALI_M], ['no.alergias', 'Alergias'], ['no.alergias_otra', 'Otra alergia', ALI_M], ['no.alergia_reaccion', 'Reacción', ALI_M], ['no.dieta', 'Dieta', ALI_DIETA], ['no.suplementos', 'Suplementos', ALI_M]]],
   ['Para cuidarte', ALI_CUIDA.map(x => ['cuidarte.' + x[0], x[1]])]];
 /* Arriba, primero lo que el motor no filtra solo; después, el resto. */
@@ -1839,13 +1854,14 @@ function aliGuarda(cli, accion, datos, msg, atras){
 }
 
 /* ---- qué es señal, qué es alergia y qué está escrito a mano ---- */
-function aliMira(R){
+function aliMira(R, avisos){
   const t = aliEsO(R.tu) ? R.tu : {}, cu = aliEsO(R.cuidarte) ? R.cuidarte : {}, no = aliEsO(R.no) ? R.no : {}, c = aliEsO(R.comes) ? R.comes : {}, b = aliEsO(R.buscas) ? R.buscas : {}, sen = [], ojo = [];
   const sin = ALI_CUIDA.filter(x => cu[x[0]] == null || cu[x[0]] === '');
   if(sin.length) sen.push({k: 'falta', t: 'Falta la parte de salud', r: sin.map(x => x[1]).join('; ')});
   ALI_CUIDA.forEach(x => { if(aliSi(cu[x[0]])) sen.push({k: x[0], t: x[1], r: cu[x[0]] === true ? 'Sí' : String(cu[x[0]])}); });
-  const aler = aliL(no.alergias).filter(x => pl(x) !== 'no').map(x => ({t: String(x), mano: !ALI_ALER[pl(x)]})).concat(aliL(no.alergias_otra).map(x => ({t: String(x), mano: true})));
+  const aler = aliL(no.alergias).filter(x => pl(x) !== 'no').map(x => ({t: String(x), mano: !ALI_ALER[pl(x)]})).concat(aliL(no.alergias_otra).filter(x => !aliNada(x)).map(x => ({t: String(x), mano: true})));
   if(aler.length) sen.push({k: 'alergia', t: 'Alergia', r: aler.map(x => x.t).join(', ')});
+  else if(!aliNada(no.alergia_reaccion)) sen.push({k: 'alergia', t: 'Alergia', r: 'escribió una reacción y no marcó ninguna: pregúntale'});
   const imc = aliImc(t), baja = b.objetivo === 'grasa' || b.objetivo === 'rendir_definir', di = aliL(c.digestion).filter(x => pl(x) !== 'no');
   if(aliNum(t.edad) && t.edad < 18) ojo.push('Menor de 18: fuera de los básicos');
   if(imc != null && imc < 18.5) ojo.push('IMC ' + coma(imc.toFixed(1)) + ', bajo: fuera de los básicos');
@@ -1855,13 +1871,74 @@ function aliMira(R){
   if(/^bajo/.test(pl(t.peso3m))) ojo.push('Su peso bajó en 3 meses: pregúntale si lo buscaba. El motor no lo mira');
   if(c.hambre === 'todo' || c.hambre === 'poca') ojo.push('Hambre: ' + ALI_HAMBRE[c.hambre].toLowerCase() + '. Pregúntale');
   if(di.length) ojo.push('Digestión: ' + di.join(', '));
+  if(aliSi(c.dieta_antes)) ojo.push('Dietas o planes antes: ' + String(c.dieta_antes).toLowerCase());
+  const vac = aliSinGustos(R); if(vac.length) ojo.push('No marcó gustos en ' + vac.join(', '));
   if(no.dieta === 'vegana') ojo.push('Vegana: pocos desayunos; no es de los básicos todavía');
+  if(aliCeliaca(no) && !aliDijoAler(avisos)) ojo.push('Escribió «' + String(no.dieta).trim() + '» en la dieta y no marcó la alergia: pregúntale');
+  ojo.push(...aliDice(R, aliMarco(no), avisos));
   return {sen, ojo, aler, reac: String(no.alergia_reaccion || '').trim(), imc, mano: aliMano(R)};
 }
+/* La segunda barrera: lo que escribe en cualquier sitio y suena a alergia, celiaquía o reacción, a una intolerancia o una dieta, o un «no» entre los gustos. El motor ya lo mira: las listas
+   son las suyas (ZONA, PASA, REAC, REAC2, COME y NIEGA de texto_libre.py; la prueba las compara) y no se repite lo que ya dicen sus avisos. No es señal (las señales son las del motor): sólo avisa.
+   q = lo que ya quita el plan o, sin plan, lo que marcó. avisos = los del cálculo, si los hay. */
+const ALI_ZONA = '(?:boca|labios?|lengua|garganta|cara|ojos?|piel|parpados?|mouth|lips?|tongue|throat|face|eyes?|skin)', ALI_PASA = '(?:hinch|inflam|\\bpic(?:an?|aba|o|or|on|aron)\\b|picaz|comez|rasquin|hormigue|cierr|cerr[oa]|brot(?!es de )|rojec|ronch|manch(?!eg)|itch|tingl|swell|swoll|clos(?:e|ing)|\\btap(?:a|an|o|aba|aban|aron)\\b|\\b(?:pon\\w*|pus\\w*) gord|\\btight)';
+const ALI_REAC = 'alergi|allerg|anafil|anaphyl|urticari|habon|\\bhives\\b|\\brash\\b|sarpullid|ronch|picazon|comezon|adrenalin|epipen|epinefrin|\\bno (?:puedo|podia|pude) respirar|\\b(?:can.?t|couldn.?t) breathe|se me (?:cierra|cerro|hinch\\w*|inflam\\w*) (?:la |los |el )?(?:boca|cara|labios?|lengua|garganta|ojos?)|' + ALI_PASA + '[^,;.\\n]{0,40}\\b' + ALI_ZONA + '\\b|\\b' + ALI_ZONA + '\\b[^,;.\\n]{0,40}' + ALI_PASA;
+const ALI_DICE = new RegExp(ALI_REAC + '|celia[cq]|coeliac|[sz]eliac|celeac');
+const ALI_DICE2 = /\basma\b|\basthma\b|\bahog|\bshock\b|\burgencias\b|\bhospital\b|emergency room|\b(?:cuesta|costaba|costo|costaron) respirar|\bfalta(?:ba)? (?:el )?aire|short(?:ness)? of breath|(?:hard|difficult) to breathe|trouble breathing/;      // REAC2: en «Lo que no» y en los gustos, siempre; en otro sitio, sólo si la frase nombra un alimento o el comer (aliReac2), como condiciones()
+const ALI_COME = /\b(?:comer|comi|comio|comida|comiendo|probe|ate|eat|eating|after eating)\b/;
+const ALI_NIEGA = /\b(?:no|nunca|jamas) (?:soy|tengo|padezco|he tenido|he sido|tuve|fui)( ninguna?)? ?(?:alergi\w*|intoleran\w*|celiac\w*|vegan\w*|vegetarian\w*)( a nada)?|\bningun[ao]? (?:alergi|intoleran)\w*(?: conocid\w*)?|\bsin (?:alergias?|intolerancias?)(?: conocid\w*)?|\b(?:fui|era|deje de ser|solia ser|used to be|was)(?: \w+)? (?:vegan\w*|vegetarian\w*|pesc[ae]tarian\w*)|\bno (?:known )?allerg\w*|\bnot allergic|(?:don'?t|do not) have (?:any )?allerg\w*/g;
+/* Las palabras de alimentos del motor (FAM y ALERT de texto_libre.py, sin lookbehind): las pone monta_panel.py. Sin ellas, sólo cuenta el comer. */
+const ALI_COMIDA = new RegExp("\\b(?:hydrated textured soy|pescados? azul(?:es)?|tortilla de patatas?|habichuelas? verdes?|mantequilla de mani|tortillas? de trigo|tortilla de huevos?|leche de almendras?|crema de cacahuate|frutos? de cascara|pasta de lentejas?|tortillas? de maiz|tortilla de papas?|carnes? de chancho|carnes? de marrano|carnes? de ternera|pescados? blancos?|gluten-free pasta|whole-grain bread|gluten-free bread|tortilla francesa|tortilla espanola|proteina en polvo|carnes? de puerco|carnes? de vacuno|judias? blancas?|soya texturizada|soja texturizada|fideos? de arroz|pasta sin gluten|red lentil pasta|wholegrain bread|carnes? de cerdo|carnes? de pollo|porotos? verdes?|corn on the cob|bebida de avena|carnes? de vaca|aceite de oliva|judias? verdes?|frijoles verdes|frutos? secos?|frutas? secas?|bebida de soya|bebida de soja|arroz integral|pan sin gluten|sweet potatoes|green plantain|platano maduro|leche de arroz|leche de avena|cottage cheese|protein powder|carnes? de res|carnes? de ave|carnes? rojas?|camaron(?:es)?|crema de mani|peanut butter|leche de soya|leche de soja|rice noodles?|corn tortilla|platano macho|platano verde|ripe plantain|leche de vaca|leche de coco|protein shake|black beans?|white beans?|textured soy|lentil pasta|pan integral|sweet potato|cow.?s? milk|coconut milk|queso fresco|fresh cheese|carne molida|carne picada|langostinos?|strawberries|frutos rojos|frijol verde|green beans?|soy protein|white bread|egg whites?|almond milk|ground beef|minced beef|ojo de bife|crustaceos?|melocotones|blueberries|calabacines|chile dulce|bell pepper|champinones|cauliflower|swiss chard|vegetables?|tree nuts?|habichuela|soy beans?|brown rice|pan blanco|wheat wrap|corn arepa|mozzarella|cold cuts?|tenderloin|white fish|shell fish|strawberry|calabacita|cacahuate|cacahuete|soy sauce|soybeans?|soy drink|firm tofu|espagueti|spaghetti|omelette?|rice milk|deli meat|pork loin|solomillo|oily fish|mariscos?|shellfish|olive oil|pineapple|melocoton|blueberry|frambuesa|zanahoria|calabacin|zapallito|courgette|vainitas?|chauchas?|champinon|berenjena|aubergine|esparrago|asparagus|verduras?|vegetales|almendra|frijoles|garbanzo|chickpea|guisante|chicharo|legumbre|legumes?|soy milk|macarron|tortilla|porridge|potatoes|mandioca|plantain|oat milk|requeson|yoghourt|embutido|red meat|shrimps?|aguacate|frutilla|arandano|ensalada|jitomate|tomatoes|broccoli|zucchini|pimiento|pimenton|morrones|peppers?|espinaca|mushroom|cucumber|coliflor|eggplant|calabaza|lenteja|caraota|judias?|alverja|arverja|edamame|tostada|mazorca|oatmeal|boniato|cassava|platano|banano?|claras?|lactosa|lactose|cottage|ricotta|yogurt?|yoghurt|yogourt|yogurth|chicken|fiambre|lonchas|chancho|ternera|bacalao|pescado|seafood|sardina|sardine|merluza|tilapia|gambas?|prawns?|avocado|lechosa|durazno|manzana|naranja|citrico|berries|frutas?|lechuga|lettuce|brocoli|ejotes?|spinach|zapallo|pumpkin|repollo|cabbage|manies|peanut|nueces|nuezes|nueses|walnut|almond|lentil|frijol|frejol|poroto|beans?|hummus|alubia|arveja|tempeh|seitan|noodle|harina|choclo|quinoa|quinua|patata|potato|camote|batata|banana|guineo|cambur|lacteo|cheese|batido|turkey|puerco|vacuno|bistec|bifes?|salmon|aceite|papaya|orange|citrus|tomate|tomato|carrot|brecol|morron|pepino|acelga|auyama|squash|nuts?|peas?|arroz|pasta|fideo|bread|toast|trigo|wheat|flour|elote|arepa|avena|huevo|eggs?|leche|dairy|queso|honey|pollo|jamon|cerdo|steak|carne|palta|mango|anana|peach|apple|fresa|berry|fruit|salad|hongo|chard|ayote|mani|nuez|soya|soja|tofu|rice|wrap|maiz|corn|papa|yuca|milk|skyr|whey|miel|pavo|pork|lomo|vaca|beef|meat|fish|atun|tuna|hake|pina|pera|pear|mora|seta|pan|oat|ham|res|cod|oil|col)(?:e?s)?\\b|\\bleches?\\b(?! de (coco|almendra|arroz|avena|soya|soja))|lacte[oa]|casein|suero de leche|\\bmilk|dairy|\\bqueso|\\byogh?o?u?rt?h?|\\bskyr|\\bwhey|\\bcheese|mantequilla(?! de (mani|cacahu|almendra))|\\bbutter|\\bnata\\b|mozzarella|requeson|ricotta|\\bcottage|\\bbatido|proteina en polvo|protein (?:powder|shake)|\\bcrema\\b(?! de (mani|cacahu|almendra|avellan|calabac|calabaza|verdura|coco|zanahoria))|huevo|\\bclaras?\\b|\\beggs?\\b|\\begg whites?|mayonesa|\\bmayo\\b|tortilla (?:francesa|espanola|de papas?|de patatas?)|omelett?e?|pescado|\\bfish|salmon|\\batun|\\btuna|merluza|\\bhake|bacalao|\\bcod\\b|sardin|tilapia|anchoa|boqueron|trucha|\\btrout|lubina|dorada|seafood|marisc|crustac|gamba|camaron|langost|shrimp|shell ?fish|prawn|cangrejo|\\bcrabs?\\b|lobster|seafood|mejillon|almeja|calamar|pulpo|\\bostra|oyster|mussel|squid|\\bclams?\\b|soya|soja|tofu|tempeh|edamame|\\bsoy ?(?:milk|sauce|beans?|protein|allerg\\w*|drink)|\\bsoy\\s*(?:$|[,;.])|gluten|trigo|celia[cq]|coeliac|\\bwheat|cebada|centeno|\\bbarley|\\brye\\b|espelta|\\bspelt\\b|seitan|\\bharinas?\\b(?! de (maiz|arroz|garbanzo|almendra|avena|coco|yuca|mandioca))|\\bflour\\b|\\bmani\\b|\\bmanies\\b|cacahu|peanut|frutos? secos?|frutas? secas?|frutos? de cascara|\\bnuez\\b|\\bnue[czs]es\\b|\\bnuezes\\b|almendra|avellana|pistac|anacardo|macadamia|\\bnuts?\\b|almond|walnut|cashew|pecan|hazelnut|pecana");
+/* Lo que no es un problema suyo con la comida, como limpia() de texto_libre.py (copias letra por letra; la prueba las compara): lo que tolera (BIEN: «tolero bien la lactosa») en
+   cualquier sitio; y, con otros (fuera de «Lo que no» y de los gustos), lo que cuenta de otra persona (OTRO, salvo que se incluya: YO) o la piel por el sol o el sudor (AMB) si la
+   frase no nombra un alimento. Así no avisa de lo que el motor da por no suyo. */
+const ALI_HASTA = "(?:(?!\\b(?:pero|but|excepto|salvo|menos|except|y|and)\\b)[^,;.\\n])*";
+const ALI_BIEN = new RegExp("\\b(?:tolero bien|toleramos bien|i tolerate|(?:sin|no tengo|no tiene|ningun|no hay) problemas? con|no problems? with|no issues? with)\\b" + ALI_HASTA + "|" + ALI_HASTA + "\\b(?:me|le|nos) (?:sienta|sientan|cae|caen|va|van) (?:muy )?bien\\b", 'g');
+const ALI_OTRO = /\b(?:mi|mis|my|our|nuestr[oa]s?)\s+(?:hij[oa]s?|nen[ea]s?|bebes?|guaguas?|chiquit[oa]s?|madre|mama|mami|padre|papa|papi|marido|esposo|esposa|mujer|pareja|novi[oa]|herman[oa]s?|familia|abuel[oa]s?|suegr[oa]s?|prim[oa]s?|ti[oa]s?|sobrin[oa]s?|amig[oa]s?|companer[oa]s?|jefe|jefa|sons?|daughters?|kids?|children|child|baby|husband|wife|partner|boyfriend|girlfriend|mom|mum|mother|dad|father|family|sisters?|brothers?|friends?)\b|\blos ninos\b|\blas ninas\b/;
+const ALI_YO = /\b(?:yo|soy|tengo|estoy|padezco|sufro|me|tambien|ambos|ambas|nosotr[oa]s|los dos|las dos|i|i'?m|we|both|too|also)\b/;
+const ALI_AMB = /\b(?:sol|calor|frio|sun|sunburn|heat|cold|sudor|sweat|roce|rozaduras?|cloro|chlorine|neopreno|wetsuit|depila\w*|afeit\w*|humedad|playa|piscina|pileta|polvo|polen|acaros|dust|pollen|latex|perfume|detergente)\b/;
+const aliLimpia = (t, otros) => { const z = String(t).replace(ALI_BIEN, ' '); if(!otros) return z; const og = new RegExp(ALI_OTRO.source, 'g');
+  return z.split(/([,.;\n]|\bpero\b|\bbut\b)/).map(x => (ALI_OTRO.test(x) && !ALI_YO.test(x.replace(og, ' '))) || (ALI_AMB.test(x) && !(!!ALI_COMIDA && ALI_COMIDA.test(x))) ? ' ' : x).join(''); };
+/* REAC2 (asma, urgencias, «me falta el aire»…) fuera de «Lo que no» y de los gustos: sólo si en la misma frase nombra un alimento o el comer, como condiciones() (puede ser su trabajo o el correr). */
+const aliReac2 = t => String(t).split(/[.;\n]/).some(x => ALI_DICE2.test(x) && (ALI_COME.test(x) || (!!ALI_COMIDA && ALI_COMIDA.test(x))));
+/* Suena a alergia o celiaquía, como condiciones(): t ya normalizado y sin lo que niega. siempre = en «Lo que no» o en los gustos (ahí REAC2 vale sola). */
+const aliSuena = (t, siempre) => ALI_DICE.test(t) || (siempre ? ALI_DICE2.test(t) : aliReac2(t));
+/* Celíaca en la dieta, sin «No soy celíaca» (como plan(), que quita NIEGA antes de mirarlo). */
+const aliCel = d => ALI_CELI.test(pl(d).replace(/’/g, "'").replace(ALI_NIEGA, ' '));
+const ALI_NEG = /\b(no|nada|nunca|menos|excepto|salvo|evito|odio|detesto|not|don'?t|doesn'?t|without|but|except|hate)\b|\bsin (?!gluten|lactosa|azucar|sal\b|piel|grasa)|(cae|caen|sienta|sientan) (mal|pesad)|\bhacen? (?:muy )?(?:dano|mal)\b|\bhurts?\b|makes me sick|alergi|allerg|intoleran|celia[cq]/;      // «el pan me hace daño»: el motor aún lo suma como favorito
+const aliPlano = t => pl(t).replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+/* Lo que el motor ya dijo. Que en lo escrito habla de alergia sin marcarla (entonces es señal); y este texto, citado (el puente corta los avisos a 300 letras). */
+const aliDijoAler = avisos => aliL(avisos).some(a => /^habla de alergia o celiaquia/.test(aliPlano(a)));
+const aliCitado = (avisos, v) => { const t = aliPlano(v); return aliL(avisos).some(a => { const z = /^en (?:los gustos \(|«).*? escribio «([\s\S]*)$/.exec(aliPlano(a)); return !!z && (z[1].indexOf(t + '»') === 0 || (z[1].length > 150 && t.indexOf(z[1]) === 0)); }); };
+/* O, en «Lo que no», tomado como alergia: uno de sus trozos en «escribió (alergia): «…» → se quitó …» o en «ESCRITO A MANO (alergia), …: …». */
+const aliTomado = (avisos, v) => { const T = aliTrozos(v); return aliL(avisos).some(a => { const s = aliPlano(a), z = /^escrito a mano \(alergia[^)]*\), el motor no lo filtra: (.+)$/.exec(s), k = /^escribio \(alergia[^)]*\): /.test(s) ? (s.match(/«[^»]*»(?= → )/g) || []).map(x => x.slice(1, -1)) : [];
+  return k.concat(z ? z[1].replace(/ \([^()]*\)/g, '').split(', ') : []).some(x => T.indexOf(x) > -1); }); };
+const aliCita = v => '«' + (v.length > 90 ? v.slice(0, 88) + '…' : v) + '»';
+function aliDice(R, q, avisos){
+  const out = [], qd = String(q.dieta || ''), lac = q.lactosa === true || aliL(q.alergia).indexOf('leche') > -1, glu = q.gluten === true, dieta = aliL(avisos).some(a => /^(menciona una dieta en lo que escribio|escribio que es )/.test(aliPlano(a)));
+  [].concat(...aliTodas(R).map(s => s.L)).filter(x => x.mano && !/^no\.(alergia|dieta)|^cuidarte\./.test(x.r)).forEach(x => aliL(x.v).forEach(y => {
+    const no = /^no\.(no_gusta|cae_mal|cae_mal_otra|cae_mal_que)$/.test(x.r), gu = /^gusta\./.test(x.r);
+    const v = String(y).trim(), t = aliLimpia(pl(v).replace(/’/g, "'"), !no && !gu).replace(ALI_NIEGA, ' '); if(aliNada(v) || aliNada(t) || aliCitado(avisos, v)) return;
+    const donde = '«' + x.l + '»: ' + aliCita(v), veg = /\bvegan/.test(t) ? qd !== 'vegana' : /\bvegetarian/.test(t) && qd !== 'vegana' && qd !== 'vegetariana';
+    if(aliSuena(t, no || gu)){ if(!no || !(aliDijoAler(avisos) || aliTomado(avisos, v))) out.push('Puede ser una alergia o celiaquía. ' + donde + '. Pregúntale y mira que el plan lo quite.'); }
+    else if(!/^no\.(no_gusta|cae_mal)/.test(x.r) && ((/lactos|\bdairy|(intoleran|\bsin )[^,;.]*(leche|lacteo)/.test(t) && !lac) || (/\bgluten/.test(t) && !glu) || (/intoleran/.test(t) && !/lact|leche|gluten/.test(t)) || (veg && !dieta))) out.push('Puede ser una intolerancia o su dieta. ' + donde + '. Pregúntale y mira que el plan la siga.');
+    if(/^gusta\./.test(x.r) && ALI_NEG.test(t)) out.push('En los gustos puede haber escrito lo que no quiere. ' + donde + '. Mira que el plan no lo tenga como favorito.');
+  }));
+  return out;
+}
+/* Lo que marcó, con la forma de «quita». */
+function aliMarco(no){
+  const d = aliDn(no.dieta), cm = aliL(no.cae_mal).map(pl), al = aliL(no.alergias).map(pl);
+  return {lactosa: cm.indexOf('lacteos') > -1 || al.indexOf('leche') > -1 || ALI_SINL.test(d), gluten: cm.indexOf('gluten') > -1 || al.indexOf('gluten o celiaquia') > -1 || ALI_SING.test(d) || aliCel(d), dieta: Object.prototype.hasOwnProperty.call(ALI_DIETAS, d) ? ALI_DIETAS[d] : ''};
+}
+/* Celíaca, escrito en la dieta y sin marcarlo en «Alergias». */
+const aliCeliaca = no => aliCel(no.dieta) && !aliL(no.alergias).some(x => ALI_ALER[pl(x)] === 'gluten');
+/* Las comidas en las que no marcó ni escribió nada. */
+const aliSinGustos = R => ALI_COM.filter(c => !['P', 'C', 'P_otra', 'C_otra'].some(w => aliL(aliDa(R, 'gusta.' + c + '.' + w)).length));
 /* Una respuesta escrita a mano: la de los campos libres y la opción que no está en la lista. */
 function aliEsMano(r, v, op){
   if(op === ALI_M) return aliL(v).length > 0;
-  if(aliEsO(op) && op !== ALI_N) return aliL(v).some(x => !(String(x) in op));
+  if(aliEsO(op) && op !== ALI_N && op !== ALI_VN) return aliL(v).some(x => !(String(x) in op));
   return ALI_CHIPS[r] ? aliL(v).some(x => ALI_CHIPS[r].indexOf(pl(x).trim()) < 0) : false;
 }
 function aliTodas(R){
@@ -1899,8 +1976,79 @@ function aliIncompleto(p){
   if(!aliEsO(q) || !Array.isArray(q.no) || !Array.isArray(q.alergia) || !Object.prototype.hasOwnProperty.call(ALI_DIETA, q.dieta)) f.push('quita');
   return f;
 }
+/* Lo escrito a mano, como lo lee el motor (texto_libre.py; la prueba compara los dos): lo que no dice nada (nada(): sin puntuación) y los trozos de escrito(). Lo de «sólo, menos, excepto»
+   sólo se parte igual en las alergias; en lo demás el motor mira qué alimentos nombra, y aquí va entero (sólo se usa para saber si hay algo). */
+const ALI_NADA = /^(?:(?=.*\b(?:no|nada|nop|nope|ningun[ao]?|nunca|jamas|sin|none|nothing|never|not|don.?t|cero|nel)\b)(?:(?:no|nada|nop|nope|ningun[ao]?|nunca|jamas|sin|none|nothing|never|not|don.?t|cero|nel|gracias|a|dios|que|yo|sepa|soy|he|tenido|tuve|tengo|padezco|alergic[oa]s?|alergias?|alergenos?|intolerante|intolerancias?|reaccion|reacciones|conocid[ao]s?|todo|bien|hasta|ahora|de|momento|el|la|por|known|allergy|allergies|allergic|reactions?|i|i.?m|am|have|any|that|know|of|to|anything|aplica|ha|pasado|me|en|especial|particular|thanks?|bueno|pues|creo)(?: +|$))+|todo(?: bien)?|como de todo|de todo|me gusta todo|todo me gusta|n\/?a|x+)$/;
+const aliNada = t => { const z = pl(t).replace(/’/g, "'").replace(/[^a-z0-9\/' ]+/g, ' ').replace(/ +/g, ' ').trim(); return !/[a-z0-9]/.test(z) || ALI_NADA.test(z); };
+const ALI_SALVO = /\b(?:excepto|salvo|menos|except|but)\b/, ALI_SOLO = /\b(?:solo|solamente|unicamente|only)\b/, ALI_TODO = /\b(?:todo|todos|todas|everything|anything|cualquier)\b/;
+const aliParte = z => z.split(/[,;.\n\/+()]| y | e | ni | o | u | and | or /).map(s => s.replace(/^[ \-:¿?¡!"'«»]+|[ \-:¿?¡!"'«»]+$/g, '')).filter(Boolean);
+function aliTrozos(t, que){
+  let z = aliLimpia(pl(t).replace(/’/g, "'"), false); if(que !== 'no le gusta') z = z.replace(/\b(me )?(salen?|salieron|salio|dan|dieron)( unos| muchos)? granos?( en (la|el|los|las) \w+)?/g, ' ');      // como escrito(): sin lo que tolera
+  z = z.replace(/\bno (soy|tengo|padezco)( ninguna?)? ?(alergi\w*|intoleran\w*|celiac\w*)( a nada)?/g, ' ');
+  return [].concat(...z.split(/[,;.\n\/()]/).map(s => { const m = ALI_SALVO.exec(s) || ALI_SOLO.exec(s); if(!m) return aliParte(s); const a = s.slice(0, m.index), b = s.slice(m.index + m[0].length);
+    return !que || que === 'alergia' ? aliParte(a).concat(aliParte(b)) : ALI_SALVO.test(m[0]) && ALI_TODO.test(a) ? aliParte(b) : [s.trim()]; })).filter(s => !aliNada(s));
+}
+const aliSing = s => pl(s).trim().replace(/e?s$/, '');
+/* Lo que de una alergia escrita a mano no quita este plan. Quitado es que está en «quita», o que un aviso dice que se quitó y lo que nombra está de verdad en «quita». */
+function aliAlerSin(p, t, avisos){
+  const q = aliEsO(p.quita) ? p.quita : {}, al = aliL(q.alergia).map(pl), ya = [], dicho = [];
+  aliL(q.no).forEach(k => { const n = String(k).replace(/^v:/, ''); ya.push(aliSing(n), aliSing(Object.prototype.hasOwnProperty.call(ALI_N, k) ? ALI_N[k] : n)); });
+  Object.keys(ALI_ALER).forEach(k => { if(al.indexOf(pl(ALI_ALER[k])) > -1) ya.push(...k.split(' o ').map(aliSing)); });
+  if(q.gluten === true) ya.push('gluten', 'celiaca', 'celiaco', 'celiaquia');
+  aliL(avisos).forEach(a => { const re = /«([^»]*)» → se quito ([^;]+)/g, s = pl(a); let z; while((z = re.exec(s))) if(z[2].split(',').every(n => ya.indexOf(aliSing(n)) > -1)) dicho.push(z[1].trim()); });
+  const leche = al.indexOf('leche') > -1, L = aliTrozos(t), sin = L.filter(s => /lacte|casein|suero de leche/.test(s) && !leche || ya.indexOf(aliSing(s)) < 0 && dicho.indexOf(s) < 0 && !(leche && /^(l[ao]s? )?(lacteos?|caseinas?|suero de leche)$/.test(s)));   // como alergia, lo lácteo es la leche entera (también la de sin lactosa)
+  return sin.length && sin.length === L.length ? [String(t).trim()] : sin;
+}
+/* De una alergia escrita a mano, lo que el plan quita a medias: un alimento del grupo («mozzarella») sin la alergia entera (siguen el yogur y la leche). Los grupos, AL de alimentacion-datos.json. */
+const ALI_GR = {leche: ['cottage', 'cottagel', 'leche', 'mozza', 'quesof', 'quesofr', 'requeson', 'skyr', 'whey', 'yogur'], huevo: ['clara', 'huevo'], gluten: ['pan', 'panb', 'pasta', 'seitan', 'wrap'], frutos: ['almendra', 'nuez'], 'maní': ['mani', 'manicr'], pescado: ['atun', 'blanco', 'merluza', 'salmon', 'sardina', 'tilapia'], soya: ['edamame', 'soya', 'soyab', 'tempeh', 'tofu']};
+function aliAlerParte(p, t, avisos){
+  const q = aliEsO(p.quita) ? p.quita : {}, al = aliL(q.alergia), no = aliL(q.no), sin = aliAlerSin(p, t, avisos), de = {};
+  if(sin[0] === String(t).trim()) return [];                                     // de eso ya se dice que no se quita
+  aliL(avisos).forEach(a => { const re = /«([^»]*)» → se quito ([^;]+)/g, s = pl(a); let z; while((z = re.exec(s))) de[z[1].trim()] = z[2].split(',').map(aliSing); });
+  const es = (k, n) => n === aliSing(k) || n === aliSing(ALI_N[k] || k), nom = s => de[s] || [aliSing(s)];
+  return aliTrozos(t).filter(s => sin.indexOf(s) < 0 && !/lactos/.test(s) && Object.keys(ALI_GR).some(g => al.indexOf(g) < 0 && !(g === 'gluten' && q.gluten === true)
+    && ALI_GR[g].some(k => no.indexOf(k) > -1 && nom(s).some(n => es(k, n))) && ALI_GR[g].concat(g === 'gluten' ? ALI_GLU : []).some(k => no.indexOf(k) < 0)));
+}
+/* Los trozos de una línea del motor: «a, b (no entendió: x, y), c»; las comas de dentro de un paréntesis o de unas comillas no parten. */
+function aliPartes(s){
+  const out = []; let d = 0, i0 = 0;
+  for(let i = 0; i < s.length; i++){ const c = s[i]; if(c === '(' || c === '«') d++; else if(c === ')' || c === '»') d = Math.max(0, d - 1); else if(!d && c === ',' && s[i + 1] === ' '){ out.push(s.slice(i0, i)); i0 = i + 2; } }
+  return out.concat(s.slice(i0)).map(x => x.trim()).filter(Boolean);
+}
+/* Lo que el motor dice que quitó de cada trozo en «escribió (rot): «trozo» → se quitó …; …». */
+const aliQuitoDe = (avisos, ok) => { const o = {}; aliL(avisos).forEach(a => { const s = String(a), r = /^escribió \(([^)]*)\): /.exec(s); if(!r || !ok(r[1])) return; const re = /«([^»]*)» → se quitó ([^;]+)/g; let z; while((z = re.exec(s))) o[z[1].trim()] = z[2].trim(); }); return o; };
+const ALI_COMPR = ' (compruébalo: dice «sólo», «menos» o «excepto»)';
+/* «Revisa a mano»: lo que el motor no filtró, o filtró y hay que preguntar ({L: [{k, t: [...]}], resto}), aunque los avisos se peguen sueltos o sean de antes de «revisar». Un «, en «dieta»» de la línea pasa al texto. */
+function aliRevisar(avisos, R){
+  const L = [], resto = [], o = Object.keys(ALI_REV), n = k => o.indexOf(k) < 0 ? 9 : o.indexOf(k), pon = (k, t) => { let x = L.find(y => y.k === k); if(!x) L.push(x = {k, t: []}); if(t && x.t.indexOf(t) < 0) x.t.push(t); };
+  aliL(avisos).forEach(a => { const s = String(a); let z;
+    if((z = /^Revisa a mano: (.+)$/.exec(s))) pon(z[1].trim());
+    else if((z = /^ESCRITO A MANO \(([^),]+)(, en «[^»]*»)?\), el motor no lo filtra: (.+)$/.exec(s))){      // con «sólo», «menos» o «excepto» puede que sí lo quitara: lo dice su «→ se quitó»
+      const rot = z[1] + (z[2] || ''), q = aliQuitoDe(avisos, x => x === rot);
+      pon(z[1], aliPartes(z[3]).map(w => { const u = w.slice(0, -ALI_COMPR.length); return w.slice(-ALI_COMPR.length) === ALI_COMPR && q[u] ? u + ALI_COMPR.slice(0, -1) + '; de momento se quitó ' + q[u] + ')' : w; }).join(', ') + (z[2] ? ' (' + z[2].slice(2) + ')' : '')); }
+    else if((z = /^ESCRITO A MANO \(([^),]+)(, en «[^»]*»)?\): ([\s\S]+); pregúntale$/.exec(s))) z[3].split(/ · (?=«)/).forEach(w => pon(z[1], w + (z[2] ? ' (' + z[2].slice(2) + ')' : '')));      // «pan»: ¿es por el trigo o por el gluten? De momento se quitó el gluten
+    else if((z = ALI_SINP.exec(s))) pon('platos', z[1].trim());
+    else if((z = /^en los gustos \(([^)]*)\) escribió «([\s\S]*)»: (no se suma como favorito|sólo se suma como favorito «[^»]*»); míralo$/.exec(s))){      // y lo que de eso quitó el plan
+      const g = aliPlano(z[2]), q = aliQuitoDe(avisos, x => /, en «gustos»$/.test(x)), qn = [], y = [];
+      Object.keys(q).filter(w => g.indexOf(aliPlano(w)) > -1).forEach(w => q[w].split(', ').forEach(k => { if(qn.indexOf(k) < 0) qn.push(k); }));
+      if(/^sólo/.test(z[3])) y.push(z[3].replace(' como favorito', '')); if(qn.length) y.push('se quitó ' + qn.join(', '));
+      pon('gustos', z[1] + ', ' + aliCita(z[2]) + (y.length ? ' (' + y.join('; ') + ')' : '')); }
+    else if((z = /^en «([^»]*)» escribió «([\s\S]*)»: (.+?)(?:; pregúntale)?$/.exec(s))) pon(/^(se quitó (el gluten|la lactosa)|no se quitó, habla de antes|mira si hay algo que quitar)$/.test(z[3]) ? 'no le cae bien' : 'alergia', aliCita(z[2]) + ' (en «' + z[1] + '»: ' + z[3] + ')');
+    else if((z = /^escribió que es (.+) y marcó «([\s\S]*)»: (se aplicó .+); confírmalo$/.exec(s))) pon('dieta', 'escribió que es ' + z[1] + ' y marcó ' + aliCita(z[2]) + ' (' + z[3] + ')');
+    else if(/^menciona una dieta en lo que escribió/.test(s)) pon('dieta', 'menciona una en lo que escribió');
+    else if((z = /^DIETA ESCRITA A MANO, el motor no la filtra: (.+)$/.exec(s))) pon('dieta', z[1]); else if((z = /^ALERGIA que el motor no conoce: (.+)$/.exec(s))) pon('alergia', z[1]); else resto.push(s); });
+  L.forEach(x => { if(!x.t.length && ALI_REV[x.k] && aliEsO(R)) x.t = aliL(aliDa(R, ALI_REV[x.k][1])).map(String); });
+  return {L: L.sort((a, b) => n(a.k) - n(b.k)), resto};
+}
+/* Lo que el motor ya quitó (lo dice entre paréntesis) se pregunta; lo demás no lo filtra. */
+const ALI_YA = /\((?:en «[^»]*»: )?se (?:quitó|aplicó) [^()]*\)$|\([^()]*\b[Dd]e momento se quitó [^()]*\)(?: \(en «[^»]*»\))?$|^«[^»]*»: ¿[^()]*\? [Dd]e momento se quitó [^()]*(?: \(en «[^»]*»\))?$/;
+const aliYaQuito = x => x.t.length > 0 && x.t.every(t => aliPartes(t).every(w => ALI_YA.test(w)));
+function aliRevH(L, p){
+  const F = L.filter(x => ALI_REVP.indexOf(x.k) < 0), sin = F.some(x => !aliYaQuito(x));
+  return L.length ? `<div class="ali-ojo ali-rev" role="group" aria-label="Revisa a mano"><div class="tipo">Revisa a mano</div>${sin ? `<p class="sm">El motor no lo filtra${p && p.estado === 'plan' ? ': mira que no salga en sus platos' : ''}.</p>` : F.length ? '<p class="sm">El motor ya lo quitó: pregúntale.</p>' : ''}${aliUl(L.map(x => `<b>${esc((ALI_REV[x.k] || [x.k])[0])}</b>${x.t.length ? ': ' + esc(x.t.join(', ')) : ''}`))}</div>` : '';
+}
 /* El plan contra sus respuestas. mal: no se guarda ni se activa. ojo: lo dice y decides tú. */
-function aliCompara(p, R){
+function aliCompara(p, R, avisos){
   const mal = [], ojo = [];
   if(!aliEsO(p) || p.estado !== 'plan') return {mal, ojo};
   if(!aliEsO(R)){ ojo.push('No hay respuestas suyas con las que compararlo.'); return {mal, ojo}; }
@@ -1910,12 +2058,24 @@ function aliCompara(p, R){
   if(dif.length) ojo.push('Puede ser de otra persona, o de respuestas viejas: el plan dice ' + dif.join('; ') + '.');
   const ya = aliL(q.alergia), falta = aliL(no.alergias).filter(x => ALI_ALER[pl(x)] && ya.indexOf(ALI_ALER[pl(x)]) < 0);
   if(falta.length) mal.push('Marcó alergia a ' + falta.join(', ').toLowerCase() + ' y el plan no lo quita.');
-  if(['vegetariana', 'vegana', 'sin_cerdo'].indexOf(no.dieta) > -1 && q.dieta !== no.dieta) mal.push('Su dieta es «' + ALI_DIETA[no.dieta] + '» y el plan no la sigue.');
+  const dt = String(no.dieta || '').trim(), dn = aliDn(dt), dm = Object.prototype.hasOwnProperty.call(ALI_DIETAS, dn) ? ALI_DIETAS[dn] : '', dv = '«' + (Object.prototype.hasOwnProperty.call(ALI_DIETA, dt) ? ALI_DIETA[dt] : dt) + '»';
+  if(dm && dm !== 'todo' && q.dieta !== dm) mal.push('Su dieta es ' + dv + ' y el plan no la sigue.');
+  const gl = aliGluten(q), deja = gl.deja.map(k => ALI_N[k] || k).join(', ');
+  if((ALI_SING.test(dn) && gl.mal) || (aliCel(dn) && gl.deja.length)) mal.push('Su dieta es ' + dv + ' y el plan no quita el gluten.');
+  else if(ALI_SING.test(dn) && gl.deja.length) ojo.push('Su dieta es ' + dv + ' y el plan deja: ' + deja + '.');
+  if(ALI_SINL.test(dn) && q.lactosa !== true) mal.push('Su dieta es ' + dv + ' y el plan no cambia los lácteos.');
+  if(dn && (!dm || dn === 'halal' || dn === 'kosher')) ojo.push('Escribió la dieta ' + dv + ': revisa que el plan la siga.');
   const cm = aliL(no.cae_mal).map(pl); if(cm.indexOf('lacteos') > -1 && q.lactosa !== true) mal.push('No le caen bien los lácteos y el plan no los cambia.');
-  if(cm.indexOf('gluten') > -1 && q.gluten !== true) mal.push('No le cae bien el gluten y el plan no lo quita.');
+  if(cm.indexOf('gluten') > -1 && gl.mal) mal.push('No le cae bien el gluten y el plan no lo quita.'); else if(cm.indexOf('gluten') > -1 && gl.deja.length) ojo.push('No le cae bien el gluten y el plan deja: ' + deja + '.');
+  const sinp = aliL(avisos).map(a => ALI_SINP.exec(String(a))).filter(Boolean).map(z => z[1].trim()).filter((x, i, l) => l.indexOf(x) === i);
+  if(sinp.length || aliL(avisos).indexOf('Revisa a mano: platos') > -1) mal.push('Se queda sin ningún plato en ' + (sinp.join(', ') || 'alguna comida') + ': con todo lo que hay que quitar, ahí la guía saldría vacía. Háblalo y vuelve a calcularlo.');
   if(m.sen.some(x => x.k === 'falta')) mal.push('Falta su parte de salud: no puede llevar números.');
   else if(m.sen.length){ if(aliNum(b.pct) && b.pct !== 0) mal.push('Tiene señales y el plan ' + (b.pct < 0 ? 'baja' : 'sube') + ' calorías: con señales, sólo mantener o estabilizar.'); else ojo.push('Tiene señales. Actívalo sólo si ya hablaron.'); }
-  const raras = m.aler.filter(x => x.mano).map(x => x.t); if(raras.length) ojo.push('Alergia escrita a mano (' + raras.join(', ') + '): el motor no la filtra.');
+  const raras = [].concat(...m.aler.filter(x => x.mano).map(x => aliAlerSin(p, x.t, avisos))); if(raras.length) ojo.push('Alergia escrita a mano (' + raras.join(', ') + '): el motor no la filtra.');
+  const medias = [].concat(...m.aler.filter(x => x.mano).map(x => aliAlerParte(p, x.t, avisos))); if(medias.length) ojo.push('Alergia escrita a mano (' + medias.join(', ') + '): el plan quita sólo eso y deja otros alimentos con lo mismo. Pregúntale.');
+  if(aliCeliaca(no) && !aliDijoAler(avisos)) ojo.push('Escribió «' + dt + '» en la dieta y no marcó la alergia: pregúntale antes de activar.');
+  ojo.push(...aliDice(R, q, avisos));
+  if(Array.isArray(avisos) && !avisos.length && aliTrozos(no.no_gusta, 'no le gusta').concat(...aliL(no.cae_mal_otra).map(x => aliTrozos(x, 'no le cae bien')), ...aliL(no.alergias_otra).map(x => aliTrozos(x))).length) ojo.push('No pegaste los avisos del cálculo: ahí dice qué hay que revisar a mano.');
   return {mal, ojo};
 }
 /* {plan, avisos, mal, ojo} de lo que se pega. avisos: el resumen que sale por pantalla (JSON) o líneas sueltas. */
@@ -1928,44 +2088,58 @@ function aliPegado(tp, ta, R){
     : inf ? 'Eso es el resumen que sale por pantalla (los avisos). Falta el plan: el contenido del archivo de salida.' : a ? 'Eso no es un plan: no encuentro el JSON que saca plan_alimentacion.py.' : 'Falta el plan. Pegaste sólo los avisos.');
   else if(planes.length > 1) z.mal.push('Hay más de un plan pegado. Deja uno.');
   else {
-    const p = planes[0];
+    const p = z.plan = planes[0];
     if(p.v !== 1) z.mal.push('Es de otra versión (v: ' + String(p.v === undefined ? 'sin decir' : JSON.stringify(p.v)).slice(0, 20) + ') y aquí se entiende la 1.');
     if(!Object.prototype.hasOwnProperty.call(ALI_EST, p.estado)) z.mal.push('El estado no existe: «' + String(p.estado).slice(0, 30) + '». Tiene que ser plan, revision o falta.');
     else if(p.estado !== 'plan'){ const n = ALI_CONN.filter(k => p[k] !== undefined && p[k] !== null); if(p.numeros === true || n.length) z.mal.push('Dice «' + ALI_EST[p.estado] + '» y lleva números (' + (n.join(', ') || 'numeros') + '). Con señales o sin datos no puede llevar ninguno.'); }
     else { const f = aliIncompleto(p); if(f.length) z.mal.push('Le falta: ' + f.map(aliFal).join(', ') + '.'); }
     if(JSON.stringify(p).length > 130000) z.mal.push('Es demasiado largo para ser un plan.');
-    if(!z.mal.length){ const c = aliCompara(p, R); z.mal = c.mal; z.ojo = c.ojo; }
-    if(inf){ if(inf.estado !== p.estado || (aliNum(inf.kcal) && aliNum(p.kcal) && Math.abs(inf.kcal - p.kcal) > 1)) z.ojo.push('Los avisos parecen de otro cálculo: no cuadran con este plan.'); z.avisos = aliInforme(inf); }
-    z.plan = p;
+    if(inf) z.avisos = aliInforme(inf);
   }
   if(!inf && b && !y.L.length){ if(y.corto || y.roto) z.mal.push('Los avisos no se leen: cópialos enteros, o déjalos vacíos.'); else z.avisos = b.split('\n').map(s => s.replace(/^[\s\-•*]+/, '').trim()).filter(Boolean).slice(0, 60); }
+  if(z.plan && !z.mal.length){ const c = aliCompara(z.plan, R, z.avisos); z.mal = c.mal; z.ojo = c.ojo;
+    if(inf && (inf.estado !== z.plan.estado || (aliNum(inf.kcal) && aliNum(z.plan.kcal) && Math.abs(inf.kcal - z.plan.kcal) > 1))) z.ojo.push('Los avisos parecen de otro cálculo: no cuadran con este plan.'); }
   if(z.mal.length) z.plan = null;
   return z;
 }
-const aliInforme = i => [].concat(aliL(i.motivos).map(m => Array.isArray(m) ? (ALI_MOT[m[0]] || m[0]) + (m[1] ? ' → ' + m[1] : '') : String(m)), aliL(i.faltan).map(f => 'falta: ' + (f === 'senales' ? 'la parte de salud del cuestionario' : f)), aliL(i.avisos).map(String)).slice(0, 60);
+const aliInforme = i => [].concat(aliL(i.revisar).map(x => 'Revisa a mano: ' + x), aliL(i.motivos).map(m => Array.isArray(m) ? (ALI_MOT[m[0]] || m[0]) + (m[1] ? ' → ' + m[1] : '') : String(m)), aliL(i.faltan).map(f => 'falta: ' + (f === 'senales' ? 'la parte de salud del cuestionario' : f)), aliL(i.avisos).map(String)).slice(0, 60);
 
 /* ---- lo que se ve ---- */
 const aliUl = L => `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
-function aliArriba(R){
-  const m = aliMira(R), mano = ' <span class="tag a">a mano</span>';
-  return `${m.sen.length ? `<div class="ali-ojo" role="group" aria-label="Señales"><div class="tipo">Señales · hablar antes</div>${aliUl(m.sen.map(x => `<b>${esc(x.t)}</b>: ${esc(x.r)}`))}</div>` : '<p class="sm" style="margin-bottom:10px">No marcó ninguna señal.</p>'}
-    ${m.aler.length || m.reac ? `<div class="ali-ojo" role="group" aria-label="Alergias"><div class="tipo">Alergias</div>${aliUl(m.aler.map(x => `<b>${esc(x.t)}</b>${x.mano ? mano + ' <span class="sm">el motor no la filtra</span>' : ''}`).concat(m.reac ? [`Reacción: «${esc(m.reac)}»${mano}`] : []))}</div>` : ''}
+/* Cambió algo que importa respecto a lo que envió antes: {fecha, que} viene del puente (v4.20), sin lo que dijo. */
+const ALI_CAMB = {alergias: 'alergias', dieta: 'dieta', salud: 'salud'};
+function aliCambioH(cb){
+  const L = aliEsO(cb) && Array.isArray(cb.que) ? cb.que.filter(k => Object.prototype.hasOwnProperty.call(ALI_CAMB, k)).map(k => ALI_CAMB[k]) : [], f = aliEsO(cb) ? String(cb.fecha || '') : '';
+  return L.length ? `<div class="ali-ojo" role="group" aria-label="Cambió"><div class="tipo">Cambió: ${esc(L.join(', '))}</div><p class="sm">No es lo mismo que envió el ${fc(f)}${/ \d\d:\d\d/.test(f) ? ', ' + esc(f.slice(11, 16)) : ''}. Háblalo antes de activar.</p></div>` : '';
+}
+/* Lo que contestó antes y esta vez no ([ruta, …], del puente v4.20, sin lo que dijo): vale sólo lo último. */
+function aliSinH(L){
+  const n = r => { const x = [].concat(...ALI_Q.map(q => q[1])).find(q => q[0] === r); return x ? x[1] : r === 'gusta.Verduras' ? 'Verduras' : /^gusta\./.test(r) ? 'Gustos de ' + r.slice(6) : r === 'tu.medicion' ? 'Medición' : r; };
+  const t = Array.isArray(L) ? L.filter(r => typeof r === 'string').map(n) : [];
+  return t.length ? `<div class="ali-ojo" role="group" aria-label="Esta vez no contestó"><div class="tipo">Esta vez no contestó: ${esc(t.join(', '))}</div><p class="sm">Antes sí. Vale sólo lo último que envió: pregúntale o míralo en su envío anterior, en el libro.</p></div>` : '';
+}
+function aliArriba(R, g, cb, sin){
+  const mano = ' <span class="tag a">a mano</span>', vale = !!g && !g.viejo && /^(borrador|activo)$/.test(g.estado) && aliEsO(g.json), p = vale && g.json.estado === 'plan' ? g.json : null, m = aliMira(R, vale ? g.avisos : null);
+  const motor = t => { if(!p) return 'el motor puede no filtrarla'; const s = aliAlerSin(p, t, g.avisos); return !s.length ? aliAlerParte(p, t, g.avisos).length ? 'el plan quita sólo eso: deja otros alimentos con lo mismo' : 'el plan la quita' : s[0] === t.trim() ? 'el motor no la filtra' : 'el motor no filtra: ' + s.join(', '); };
+  return `${aliCambioH(cb)}${aliSinH(sin)}${m.sen.length ? `<div class="ali-ojo" role="group" aria-label="Señales"><div class="tipo">Señales · hablar antes</div>${aliUl(m.sen.map(x => `<b>${esc(x.t)}</b>: ${esc(x.r)}`))}</div>` : '<p class="sm" style="margin-bottom:10px">No marcó ninguna señal.</p>'}
+    ${m.aler.length || m.reac ? `<div class="ali-ojo" role="group" aria-label="Alergias"><div class="tipo">Alergias</div>${aliUl(m.aler.map(x => `<b>${esc(x.t)}</b>${x.mano ? mano + ' <span class="sm">' + esc(motor(x.t)) + '</span>' : ''}`).concat(m.reac ? [`Reacción: «${esc(m.reac)}»${mano}`] : []))}</div>` : ''}
     ${m.mano.length ? `<div class="ali-ojo" role="group" aria-label="Escrito a mano"><div class="tipo">Escrito a mano · el motor no lo lee todo</div>${aliUl(m.mano.map(x => `<span class="sm">${esc(x.l)}</span>\n${esc(aliTx(x))}`))}</div>` : ''}
     ${m.ojo.length ? `<div class="ali-ojo" role="group" aria-label="Mira también"><div class="tipo">Mira también</div>${aliUl(m.ojo.map(esc))}</div>` : ''}`;
 }
 const aliQuien = R => { const t = aliEsO(R.tu) ? R.tu : {}, b = aliEsO(R.buscas) ? R.buscas : {}; return [t.sexo === 'M' ? 'mujer' : t.sexo === 'H' ? 'hombre' : '', aliNum(t.edad) ? t.edad + ' años' : '', aliNum(t.peso) ? coma(t.peso) + ' kg' : '', aliNum(t.altura) ? t.altura + ' cm' : '', b.objetivo ? 'pidió: ' + (ALI_OBJ[b.objetivo] || b.objetivo).toLowerCase() + (b.objetivo === 'otra' && b.objetivo_otra ? ' («' + b.objetivo_otra + '»)' : '') : ''].filter(Boolean).join(' · '); };
 function aliCuenta(p){ if(!aliNum(p.gasto) || !aliNum(p.kcal)) return ''; const d = Math.round(p.kcal - p.gasto); return [p.categoria, 'gasto ' + aliMil(p.gasto) + (aliNum(p.margen) ? ' (±' + aliMil(p.margen) + ')' : ''), 'plan ' + aliMil(p.kcal) + ' (' + (d < 0 ? '−' : '+') + aliMil(Math.abs(d)) + ')'].filter(Boolean).join(' · '); }
+const aliVerdN = k => { const v = String(k).replace(/^v:/, ''); return Object.prototype.hasOwnProperty.call(ALI_VN, v) ? ALI_VN[v] : v; };   // «v:…» son las que quita
 function aliLleva(p){
-  const q = aliEsO(p.quita) ? p.quita : {}, nom = L => aliL(L).map(k => ALI_N[k] || k).join(', '), gus = g => aliEsO(g) ? ALI_COM.map(c => aliL(g[c]).length ? c + ': ' + nom(g[c]) : '').filter(Boolean).join('\n') : '';
+  const q = aliEsO(p.quita) ? p.quita : {}, nom = L => aliL(L).map(k => ALI_N[k] || aliVerdN(k)).join(', '), gus = g => aliEsO(g) ? ALI_COM.map(c => aliL(g[c]).length ? c + ': ' + nom(g[c]) : '').filter(Boolean).join('\n') : '';
   return [['Objetivo', ALI_OBJ[p.objetivo] || (p.objetivo === 'recomposicion' ? 'Recomposición' : p.objetivo)], ['Proteína al día', aliEsO(p.base) && aliNum(p.base.P) ? aliMil(p.base.P) + ' g' : ''], ['Semana', PERF[p.perfil === 'flexible' ? 'libre' : p.perfil] || p.perfil], ['Más hambre', ALI_HAMBRE[p.hambre]], ['Tiempo', ALI_TIEMPO[p.tiempo]], ['Deja hecho', p.hecho === true ? 'sí' : ''],
-    ['Quita por alergia', aliL(q.alergia).join(', ')], ['Quita', nom(q.no)], ['Dieta', q.dieta && q.dieta !== 'todo' ? ALI_DIETA[q.dieta] || q.dieta : ''], ['Sin lactosa', q.lactosa ? 'sí' : ''], ['Sin gluten', q.gluten ? 'sí' : ''], ['Proteínas', gus(p.gustaP)], ['Carbohidratos', gus(p.gustaC)]].filter(x => x[1]).map(x => dato(x[0], esc(x[1]))).join('');
+    ['Quita por alergia', aliL(q.alergia).join(', ')], ['Quita', nom(q.no)], ['Dieta', q.dieta && q.dieta !== 'todo' ? ALI_DIETA[q.dieta] || q.dieta : ''], ['Sin lactosa', q.lactosa ? 'sí' : ''], ['Sin gluten', q.gluten ? 'sí' : ''], ['Proteínas', gus(p.gustaP)], ['Carbohidratos', gus(p.gustaC)], ['Verduras', aliL(p.gustaV).map(aliVerdN).join(', ')]].filter(x => x[1]).map(x => dato(x[0], esc(x[1]))).join('');
 }
 /* La tarjeta de la pantalla 9. */
 function aliPlanH(cli, g, R, otro){
-  const p = aliEsO(g.json) ? g.json : null, act = g.estado === 'activo', bor = g.estado === 'borrador', c = p && bor ? aliCompara(p, R) : {mal: [], ojo: []}, per = pers(cli), esc1 = per && esAct(per);
+  const p = aliEsO(g.json) ? g.json : null, act = g.estado === 'activo', bor = g.estado === 'borrador', av = g.avisos || [], rv = bor ? aliRevisar(av, R) : {L: [], resto: av}, c = p && bor ? aliCompara(p, R, av) : {mal: [], ojo: []}, per = pers(cli), esc1 = per && esAct(per);
   return `<div class="ali-pl"><div class="row sep"><div style="min-width:0"><h3>${otro ? 'El que ve ahora' : act ? 'Su plan' : bor ? 'Plan por activar' : 'Último plan'}</h3><p class="sm">${esc([fc(g.fecha), R ? aliQuien(R) : ''].filter(Boolean).join(' · '))}</p></div><span class="tag ${act ? 'v' : 'a'}">${act ? 'Activo' : bor ? ALI_EST[(p || {}).estado] || 'No se lee' : 'Desactivado'}</span></div>
     ${!p ? '<p style="margin-top:6px">El plan guardado no se pudo leer. Pégalo otra vez.</p>' : `${act && p.estado !== 'plan' ? `<p style="margin-top:6px">${esc(ALI_EST[p.estado] || '')}: ve «Salva quiere hablar contigo», sin ningún número.</p>` : ''}${aliCuenta(p) ? `<p class="num" style="margin-top:6px">${esc(aliCuenta(p))}</p>` : ''}`}
-    ${(g.avisos || []).length ? `<div class="tipo" style="margin-top:8px">Avisos</div>${aliUl(g.avisos.map(esc))}` : p ? '<p class="sm" style="margin-top:6px">Sin avisos apuntados.</p>' : ''}
+    ${aliRevH(rv.L, p)}${rv.resto.length ? `<div class="tipo" style="margin-top:8px">Avisos</div>${aliUl(rv.resto.map(esc))}` : p && !av.length ? '<p class="sm" style="margin-top:6px">Sin avisos apuntados.</p>' : ''}
     ${c.mal.length || c.ojo.length ? `<div class="ali-ojo" style="margin:10px 0 0"><div class="tipo">Antes de activar</div>${aliUl(c.mal.concat(c.ojo).map(esc))}</div>` : ''}
     ${p && p.estado === 'plan' ? plega('ali-lleva-' + cli + (otro ? '2' : ''), 'Qué lleva', aliLleva(p), false) : ''}
     ${g.viejo && !act ? '<p style="margin-top:8px"><b>Envió respuestas después de este plan.</b> Vuelve a calcularlo y pégalo otra vez.</p>' : ''}
@@ -1988,7 +2162,7 @@ function vAliFicha(p){
     + dato('Cuestionario', esF(x.enviada) ? 'enviado el ' + aliCuando(x) : 'sin enviar') + dato('Plan', aliPlanTx(x.plan)) + `<div class="row" style="margin-top:10px">${mia ? '' : btn(esF(x.enviada) ? 'Ver respuestas y plan' : 'Abrir', 'aliAbre', {id: cli}, 'pri')}${btn('Cambiar lo que ve', 'aliModo', {id: cli})}</div>`;
   const abierto = !mia ? `<p class="sm" style="margin-top:8px">Sus respuestas no se guardan en este teléfono: al salir de la ficha se olvidan.</p>`
     : !d ? (ALI.leyendo ? '<p class="sm" style="margin-top:10px" role="status">Leyendo…</p>' : `<p style="margin-top:10px" role="status">No se pudo leer: ${esc(ALI.err)}</p><div class="row" style="margin-top:8px">${btn('Reintentar', 'aliAbre', {id: cli}, 'pri')}${btn('Cerrar', 'aliCierra', {id: cli})}</div>`)
-    : `<div style="height:12px"></div>${ALI.leyendo ? '<p class="sm" role="status">Leyendo…</p>' : ALI.err ? `<p class="sm" role="status">No se pudo actualizar: ${esc(ALI.err)}</p>` : ''}<div class="ali-2"><div>${R ? aliArriba(R) : d.respuestas ? '<p>Las respuestas guardadas no se pudieron leer.</p>' : '<p class="sm">Todavía no envió el cuestionario.</p>'}</div><div>
+    : `<div style="height:12px"></div>${ALI.leyendo ? '<p class="sm" role="status">Leyendo…</p>' : ALI.err ? `<p class="sm" role="status">No se pudo actualizar: ${esc(ALI.err)}</p>` : ''}<div class="ali-2"><div>${R ? aliArriba(R, d.plan, d.respuestas.cambio, d.respuestas.sin) : d.respuestas ? '<p>Las respuestas guardadas no se pudieron leer.</p>' : '<p class="sm">Todavía no envió el cuestionario.</p>'}</div><div>
         ${d.plan ? aliPlanH(cli, d.plan, R) : '<p class="sm">Todavía no hay plan.</p>'}${d.plan_activo ? aliPlanH(cli, d.plan_activo, null, true) : ''}
         <div class="row" style="margin:10px 0">${btn(d.plan ? 'Pegar otro plan' : 'Pegar el plan', 'aliPega', {id: cli}, d.plan ? '' : 'pri')}</div>
         ${R ? aliRespH(cli, d.respuestas, d.anteriores || []) : ''}${aliCuerpoH(Array.isArray(d.cuerpo) ? d.cuerpo : [])}</div></div>
@@ -2232,8 +2406,8 @@ const A = {
         if(ok !== true){ o.mal = [typeof ok === 'string' ? ok : 'Se está guardando otra cosa. Espera un momento.']; return otra(); }
         if(!hoja.open) hoja.innerHTML = ''; return true; }};
     aliHoja(o); },
-  aliActiva(x){ const cli = x.id, d = ALI.cli === cli ? ALI.d : null, g = d && d.plan; if(!g || g.estado !== 'borrador' || !aliEsO(g.json)) return; const R = d.respuestas ? d.respuestas.datos : null, p = g.json, c = aliCompara(p, R), L = c.ojo.concat(g.avisos || []);
-    aliHoja({t: '¿Activar el plan de ' + nombre(cli) + '?', d: p.estado === 'plan' ? 'Verá su guía con cantidades al abrir la app.' + (aliCuenta(p) ? ' ' + aliCuenta(p) + '.' : '') : 'Verá «Salva quiere hablar contigo», sin ningún número.', extra: (d.plan_activo ? '<p class="sm">Cambia el que ve ahora.</p>' : '') + (L.length ? `<div class="ali-ojo"><div class="tipo">Avisos</div>${aliUl(L.map(esc))}</div>` : ''), botones: [['si', p.estado === 'plan' ? 'Sí, activar' : 'Sí, activar sin números', 'pri']],
+  aliActiva(x){ const cli = x.id, d = ALI.cli === cli ? ALI.d : null, g = d && d.plan; if(!g || g.estado !== 'borrador' || !aliEsO(g.json)) return; const R = d.respuestas ? d.respuestas.datos : null, p = g.json, c = aliCompara(p, R, g.avisos || []), rv = aliRevisar(g.avisos, R), L = c.ojo.concat(rv.resto);
+    aliHoja({t: '¿Activar el plan de ' + nombre(cli) + '?', d: p.estado === 'plan' ? 'Verá su guía con cantidades al abrir la app.' + (aliCuenta(p) ? ' ' + aliCuenta(p) + '.' : '') : 'Verá «Salva quiere hablar contigo», sin ningún número.', extra: (d.plan_activo ? '<p class="sm">Cambia el que ve ahora.</p>' : '') + aliRevH(rv.L, p) + (L.length ? `<div class="ali-ojo"><div class="tipo">Avisos</div>${aliUl(L.map(esc))}</div>` : ''), botones: [['si', p.estado === 'plan' ? 'Sí, activar' : 'Sí, activar sin números', 'pri']],
       fn: async () => { await aliGuarda(cli, 'activar', {id: g.id}, 'Activado: ' + nombre(cli) + ' ya lo ve.'); return true; }}); },
   aliQuita(x){ const cli = x.id; aliHoja({t: '¿Desactivar el plan de ' + nombre(cli) + '?', d: 'Deja de ver su guía. Para volver a activarlo hay que pegar el plan otra vez.', botones: [['si', 'Sí, desactivar', 'r']], fn: async () => { await aliGuarda(cli, 'desactivar', {}, 'Desactivado: ' + nombre(cli) + ' ya no ve su guía.'); return true; }}); },
   /* más */
