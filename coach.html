@@ -273,6 +273,11 @@ dialog textarea.cod{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:130px}
 button.cli{font:inherit}
 @media (min-width:900px){section.sec[id]{scroll-margin-top:106px}}
 @media (min-width:1180px){.ali-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}}
+/* fase 4 (bloque D): su peso con la propuesta del motor, grasa y músculo y sus medidas; las gráficas, como las de la app (un solo color, sin bien ni mal) */
+.ali-graf svg{width:100%;height:auto;display:block;overflow:visible;margin:4px 0 6px}.ali-graf .rej{stroke:var(--linea);stroke-width:1}.ali-graf .eje{fill:var(--txt3);font:10px ui-monospace,Menlo,monospace}
+.ali-graf .lin{fill:none;stroke:var(--verde);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ali-graf .pt{fill:var(--verde);stroke:var(--sup);stroke-width:2}.ali-graf .dia{fill:var(--txt3)}.ali-graf .otra{fill:var(--sup);stroke:var(--txt3);stroke-width:2}
+.ali-pils{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ali-pils span{padding:5px 10px;border-radius:999px;background:var(--sup2);border:1px solid var(--linea);font-size:13px;color:var(--txt2)}.ali-pils b{color:var(--tinta)}
+.ali-prop{margin:8px 0 2px;font-size:15px}.ali-sel4{gap:4px;margin:4px 0}
 
 /* hoja que sube desde abajo */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;border-radius:18px 18px 0 0;background:var(--sup);color:var(--tinta)}
@@ -573,7 +578,12 @@ function filaAvisoPago(p){
 }
 
 /* ===================== LECTURA ===================== */
-const limpia = c => { c.items = (c.items || []).filter(i => i && !/^fotos~/.test(i.id) && !/prueba/i.test(i.id)).map((i, n) => [i, n]).sort((a, b) => { const x = llego(a[0]) || String(a[0].fecha || ''), y = llego(b[0]) || String(b[0].fecha || ''); return x < y ? 1 : x > y ? -1 : a[1] - b[1]; }).map(x => x[0]); return c; };
+/* D-404, 13 oct: una foto de VIDEOS salía como «Vídeo» y no se podía ver. Es foto si su ID lo dice (~foto del reloj, progreso~,
+   gym~ del viaje), si el ejercicio empieza por FOTO o si el enlace acaba en una extensión de imagen; lo demás, «Ver aquí» lo mira (?archivo=). */
+const esImagenIt = i => /~foto$|^progreso~|^gym~/.test(String(i.id || '')) || /^FOTO\b/i.test(String(i.que || '')) || /\.(jpe?g|png|gif|webp|heic|heif)(\?|#|$)/i.test(String(i.enlace || ''));
+const FOTO_ET = id => /^progreso~/.test(id) ? ['Foto de progreso', 'Tu foto de progreso'] : /^gym~/.test(id) ? ['Foto del gimnasio', 'Tu foto del gimnasio']
+  : /~foto$/.test(id) ? ['Foto del reloj', 'Tu foto del reloj'] : ['Foto', 'Tu foto'];
+const limpia = c => { (c.items || []).forEach(i => { if(i && i.tipo === 'video' && esImagenIt(i)) i.tipo = 'foto'; }); c.items = (c.items || []).filter(i => i && !/^fotos~/.test(i.id) && !/prueba/i.test(i.id)).map((i, n) => [i, n]).sort((a, b) => { const x = llego(a[0]) || String(a[0].fecha || ''), y = llego(b[0]) || String(b[0].fecha || ''); return x < y ? 1 : x > y ? -1 : a[1] - b[1]; }).map(x => x[0]); return c; };
 async function pide(extra){
   const r = await red(API + '?bandeja=1&dias=30&k=' + encodeURIComponent(S.k) + extra);
   const j = await r.json(); if(j.error) throw new Error(j.error);
@@ -634,6 +644,7 @@ function aplicaInicio(j, g){
   if(!viejo || !C.soli) C.soli = Array.isArray(j.solicitudes) && !j.solicitudes_motivo ? j.solicitudes.map(normSoli) : null;
   C.aviso = String(j.aviso || ''); C.marcas = j.marcas && typeof j.marcas === 'object' ? j.marcas : null; C.pagoApp = j.aviso_pago === true; C.pagoCol = typeof j.aviso_pago === 'boolean';
   if(!viejo || !C.ali) C.ali = j.alimentacion && typeof j.alimentacion === 'object' && !Array.isArray(j.alimentacion) ? j.alimentacion : null;
+  if(!viejo || !C.avApp) C.avApp = Array.isArray(j.avisos) ? j.avisos.filter(a => a && /^av~/.test(String(a.ID || '')) && String(a.ESTADO || '') !== 'borrado') : null;   // v5.85 (D-388): los avisos de su app; en el teléfono no se guardan
   const rs = j.resumen && typeof j.resumen === 'object' ? j.resumen : {};
   Object.keys(rs).forEach(c => { const mio = C.res[c], x = rs[c]; if(!x || typeof x !== 'object') return;
     if(!mio || tms(x.t) > tms(mio.t)) meteRes(c, x);
@@ -743,7 +754,7 @@ const TIPO = {nota:'Nota del ejercicio', sesion:'Comentario de la sesión', segu
 const TIPO_CITA = {nota:'Tu nota', sesion:'Tu comentario de la sesión', seguimiento:'Tu seguimiento', video:'Tu vídeo', foto:'Tu foto del reloj', mensaje:'Tu mensaje', extra:'Tu entreno extra'};
 const REACCIONES = ['❤️', '💪', '🔥', '😂', '👍', '😢'];
 /* 15 nov: puede contestar a un mensaje tuyo o al de la semana desde su app (v5.67). Llega con tu mensaje citado. */
-const tipoDe = it => it.tipo !== 'mensaje' || !it.que ? (TIPO[it.tipo] || it.tipo)
+const tipoDe = it => it.tipo === 'foto' ? FOTO_ET(String(it.id || ''))[0] : it.tipo !== 'mensaje' || !it.que ? (TIPO[it.tipo] || it.tipo)
   : /^Mensaje de la semana/.test(it.que) ? 'Pregunta sobre tu mensaje de la semana' : 'Te responde';
 const ahoraTx = d => { const p = x => String(x).padStart(2, '0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); };
 /* «Ya está»: visto sin escribirle. 30 nov (D-324): cuenta como respondido. Ademas de en este movil, se guarda en
@@ -827,7 +838,7 @@ async function responder(cli, id, emo){
   const sobre = it ? null : S.sobre[cli];
   const clave = cli + '|' + (it ? it.id : '') + '|' + tx;            // 30 nov: un segundo toque mientras sale no lo manda otra vez
   if(S.mandando[clave]){ toast('Ya se está enviando…'); return; } S.mandando[clave] = 1; toast('Enviando…', null, ESPERA);
-  const cita = sobre ? sobre.cita : it ? (TIPO_CITA[it.tipo] || '') + (it.que && it.tipo !== 'mensaje' ? ' · ' + it.que : '') + ' · ' + fecha(it.fecha) + '\n«' + String(it.texto || '').slice(0, 280) + '»' : '';
+  const cita = sobre ? sobre.cita : it ? (it.tipo === 'foto' ? FOTO_ET(String(it.id || ''))[1] : (TIPO_CITA[it.tipo] || '')) + (it.que && it.tipo !== 'mensaje' ? ' · ' + it.que : '') + ' · ' + fecha(it.fecha) + '\n«' + String(it.texto || '').slice(0, 280) + '»' : '';
   if(el){ if(document.activeElement === el) el.blur(); el.disabled = true; }
   try{
     await enviaMensaje(cli, it ? it.id : '', tx, cita);
@@ -838,17 +849,28 @@ async function responder(cli, id, emo){
   }catch(e){ const e2 = campo(kb); if(e2) e2.disabled = false; toast('No se ha podido enviar: ' + (e.message || e)); }
   finally{ setTimeout(() => { delete S.mandando[clave]; }, 3000); }
 }
-/* 15 oct: las fotos del reloj se ven aqui dentro, sin abrir Drive (puente v4.12, ?archivo=). */
-async function verFoto(cli, id){
-  const it = itemDe(cli, id), k = cli + '|' + id; if(!it || (S.fotos[k] && (S.fotos[k].src || S.fotos[k].cargando))) return;
+/* 15 oct: las fotos del reloj se ven aqui dentro, sin abrir Drive (puente v4.12, ?archivo=).
+   v5.85 (D-404): también lo que llegó como «vídeo»: si el archivo es una imagen, se ve como foto (y el tipo pasa a foto);
+   un vídeo de un solo trozo (hasta 4 MB), aquí mismo; uno más grande, en Drive. Y la foto del gimnasio de un aviso (k propio). */
+async function verArchivo(cli, id, k){
+  if(S.fotos[k] && (S.fotos[k].src || S.fotos[k].cargando)) return;
   S.fotos[k] = {cargando: true}; pinta();
   try{
-    const r = await red(API + '?archivo=' + encodeURIComponent(it.id) + '&cliente=' + encodeURIComponent(cli) + '&k=' + encodeURIComponent(S.k));
+    const r = await red(API + '?archivo=' + encodeURIComponent(id) + '&cliente=' + encodeURIComponent(cli) + '&k=' + encodeURIComponent(S.k));
     const j = await r.json(); if(j.error) throw new Error(j.error);
-    const a = j.ARCHIVO, mime = String((a && a.MIME) || ''); if(!a || !a.DATOS || !/^image\/[a-z0-9.+-]+$/i.test(mime)) throw new Error('no es una imagen');
-    S.fotos[k] = {src: 'data:' + mime + ';base64,' + String(a.DATOS).replace(/[^A-Za-z0-9+/=]/g, '')};
+    const a = j.ARCHIVO, mime = String((a && a.MIME) || '');
+    if(!a || !a.DATOS) throw new Error('no está el archivo');
+    const img = /^image\/[a-z0-9.+-]+$/i.test(mime), vid = /^video\/[a-z0-9.+-]+$/i.test(mime);
+    if(!img && !vid) throw new Error('no es una foto ni un vídeo');
+    if(vid && Number(a.PARTES) > 1) throw new Error('es un vídeo largo: ábrelo en Drive');
+    S.fotos[k] = {src: 'data:' + mime + ';base64,' + String(a.DATOS).replace(/[^A-Za-z0-9+/=]/g, ''), video: vid};
   }catch(e){ S.fotos[k] = {err: 'No se ha podido cargar: ' + (e.message || e)}; }
   pintaLuego();
+}
+async function verFoto(cli, id){
+  const it = itemDe(cli, id), k = cli + '|' + id; if(!it) return;
+  await verArchivo(cli, it.id, k);
+  if(S.fotos[k] && S.fotos[k].src && !S.fotos[k].video && it.tipo === 'video'){ it.tipo = 'foto'; pintaLuego(); }
 }
 
 /* ===================== AVISOS: quien necesita algo de ti (criterio nuestro: los plazos no salen del metodo) ===================== */
@@ -959,9 +981,11 @@ function vItem(c, it, o){
     <div class="tipo">${esc(tipoDe(it))} · ${esc(txCuando(it))}</div>
     ${it.que ? (it.tipo === 'mensaje' ? `<div class="cita" style="margin-top:4px">${esc(it.que)}</div>` : `<div class="que">${esc(it.que)}</div>`) : ''}
     <div class="tx">${esc(it.texto || '(sin texto)')}</div>
-    ${it.tipo === 'foto' ? `<div style="margin:8px 0 0">${ft.src ? `<img src="${esc(ft.src)}" alt="Foto del reloj" style="width:100%;border-radius:10px">` : ft.cargando ? '<p class="sm">Cargando la foto…</p>'
+    ${it.tipo === 'foto' ? `<div style="margin:8px 0 0">${ft.src ? `<img src="${esc(ft.src)}" alt="${esc(tipoDe(it))}" style="width:100%;border-radius:10px">` : ft.cargando ? '<p class="sm">Cargando la foto…</p>'
         : `${ft.err ? `<p class="sm">${esc(ft.err)}</p>` : ''}<button type="button" class="btn" data-a="verFoto"${d}>Ver la foto aquí</button>${enl ? ` <a href="${esc(enl)}" target="_blank" rel="noopener noreferrer" class="ln">o en Drive</a>` : ''}`}</div>`
-      : (enl ? `<p style="margin:6px 0 0"><a href="${esc(enl)}" target="_blank" rel="noopener noreferrer" class="ln">Ver el vídeo</a></p>` : '')}
+      : it.tipo === 'video' ? `<div style="margin:8px 0 0">${ft.src ? (ft.video ? `<video src="${esc(ft.src)}" controls playsinline style="width:100%;border-radius:10px"></video>` : `<img src="${esc(ft.src)}" alt="Foto" style="width:100%;border-radius:10px">`)
+          : ft.cargando ? '<p class="sm">Cargando…</p>' : `${ft.err ? `<p class="sm">${esc(ft.err)}</p>` : ''}<div class="row">${enl ? `<a href="${esc(enl)}" target="_blank" rel="noopener noreferrer" class="ln">Ver el vídeo</a>` : ''}<button type="button" class="pos" data-a="verFoto"${d}>Ver aquí</button></div>`}</div>`
+      : ''}
     ${rs ? `<div class="resp ${REACCIONES.indexOf(String(rs.TEXTO).trim()) > -1 ? 'emo' : ''}">${esc(rs.TEXTO)}<div class="sm">${rs.LEIDO ? 'leído ' + esc(rs.LEIDO) : 'sin leer'}</div></div>`
       : (it.respuesta ? `<div class="resp">${esc(it.respuesta)}</div>` : it.visto ? '<div class="resp"><span class="sm">✓ Ya está</span></div>' : '')}
     ${it.respondido || o.sinResp ? '' : `<div class="reac">${REACCIONES.map(e => `<button type="button" data-a="reac" data-e="${e}"${d} aria-label="Reaccionar ${e} a ${esc(c.nombre || c.cliente)}">${e}</button>`).join('')}</div>
@@ -1041,6 +1065,7 @@ function vHoy(){
         <a href="#entrenos"><b>${G.si.length}</b><span class="sm">${[G.si.length === 1 ? 'entrenó hoy' : 'entrenaron hoy', G.vivo.length ? G.vivo.length + ' entrenando' : '', G.toca.length ? G.toca.length + (G.toca.length === 1 ? ' falta' : ' faltan') : ''].filter(Boolean).join('<br>')}</span></a></div></section>
     ${C.aviso ? `<div class="card"><p class="sm">${esc(C.aviso)}</p></div>` : ''}
     <div class="dos"><div>
+      ${vAvisosApp()}
       ${vQuienHoy()}
       ${filtros(chips, U.tipo, 'tipo', 'Tipo de aviso')}
       <div class="row sep" style="flex-wrap:nowrap"><div class="sm">${U.orden === 'fecha' ? 'Lo más urgente primero' : 'Junto, por persona'}${pos ? ' · ' + plu(pos, 'pospuesto', 'pospuestos') : ''}</div>
@@ -1048,6 +1073,60 @@ function vHoy(){
       ${cuerpo}</div>
     <aside class="solo-ancho"><section class="card"><h3 style="margin-bottom:6px">Próximas competiciones</h3>${comp.slice(0, 6).map(a => dato(`${a.CLIENTE ? `<a class="lk" href="${href('p/' + a.CLIENTE)}">${esc(nombre(a.CLIENTE))}</a><br>` : ''}<span class="sm">${esc(a.TITULO)}</span>`, `<b class="nw">${fc(a.DESDE)}</b><br><span class="sm">${rel(a.DESDE)}</span>`)).join('') || '<p class="sm">Ninguna apuntada.</p>'}</section>
       <section class="card"><h3 style="margin-bottom:6px">En pausa</h3>${pau.map(p => dato(`<a class="lk" href="${href('p/' + p.cliente)}">${esc(p.nombre || p.cliente)}</a>`, p.estado === 'salud' ? 'por salud' : '')).join('') || '<p class="sm">Nadie.</p>'}</section></aside></div>`;
+}
+/* ===================== AVISOS DE CLIENTAS (v5.85, D-388) =====================
+   Lo que cada clienta cuenta desde «Avisar a Salva» en su app (viaje, fiesta, molestia, horario, gimnasio o material,
+   competencia, pausa). Llega con «inicio» (crm.gs, pestaña AVISOS: lo de los últimos 30 días o por venir) y no se guarda
+   en el teléfono. «Visto» y «Plan ajustado» van con crm {accion: 'aviso', id, estado}; ella lo ve en su app («Lo tiene»,
+   «Plan ajustado»). Si cambia la ficha, vuelve a «sin mirar». Criterio nuestro (propuesta de D-388): un viaje que empieza en
+   7 días o menos sin «Plan ajustado» sale como recordatorio; una molestia que va a peor o de 4/10 o más, en rojo. Lo ajustado
+   cuyas fechas ya pasaron no sale; lo visto y lo ajustado, plegado debajo. */
+const AVT = {viaje: ['Viaje', 0], fiesta: ['Fiesta', 1], molestia: ['Molestia', 1], horario: ['Horario', 0], gimnasio: ['Gimnasio o material', 0], competencia: ['Competencia', 1], pausa: ['Pausa', 1]};
+const AVF = {desde: 'Desde', hasta: 'Hasta', dia: 'Día', fecha: 'Fecha', donde: 'Dónde', dias: 'Días', min: 'Minutos', tiene: 'Tiene', hora: 'Hasta qué hora', alcohol: 'Alcohol', comida: 'Comida',
+  lado: 'Lado', cuanto: 'Cuánto molesta', va: 'Cómo va', ejercicio: 'Con qué ejercicio', que: 'Qué es', dist: 'Distancia o categoría', meta: 'Qué quiere conseguir', motivo: 'Motivo', nota: 'Nota',
+  foto: 'Foto del gimnasio'};
+/* D-404: la foto del gimnasio del viaje, cuando la pides (?archivo= con su ID de VIDEOS, gym~…) */
+function avFotoH(cli, fid){
+  const ft = S.fotos['avf|' + fid] || {};
+  return ft.src ? `<img src="${esc(ft.src)}" alt="Foto del gimnasio" style="width:100%;border-radius:10px;margin-top:6px">` : ft.cargando ? '<span class="sm">Cargando la foto…</span>'
+    : `${ft.err ? `<span class="sm">${esc(ft.err)}</span><br>` : ''}${btn('Ver la foto', 'avFoto', {id: cli, x: fid})}`;
+}
+const avDatos = a => { try{ const x = JSON.parse(String(a.DATOS || '{}')); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }catch(e){ return {}; } };
+/* {k: clase de .tag, t: texto, o: orden} */
+function avTag(a){
+  const T = AVT[a.TIPO] || [a.TIPO, 0], d = avDatos(a), e = String(a.ESTADO || ''), n = esF(a.DESDE) ? faltan(a.DESDE) : null;
+  if(a.TIPO === 'molestia' && !e && (d.va === 'A peor' || +d.cuanto >= 4)) return {k: 'r', t: 'Molestia · mirar hoy', o: 0};
+  if(a.TIPO === 'viaje' && e !== 'ajustado' && n != null && n >= 0 && n <= 7) return {k: 'a', t: 'Recordatorio · ' + (n === 0 ? 'se va hoy' : n === 1 ? 'falta 1 día' : 'faltan ' + n + ' días'), o: 1};
+  if(!e) return {k: 'v', t: T[0] + ' · ' + (String(a.ACTUALIZADO || '') > String(a.ENVIADO || '') ? (T[1] ? 'cambiada' : 'cambiado') : (T[1] ? 'nueva' : 'nuevo')), o: 2};
+  return {k: '', t: T[0] + (e === 'ajustado' ? ' · ✓ plan ajustado' : ' · visto'), o: 3};
+}
+function vAvisoApp(a){
+  const g = avTag(a), d = avDatos(a), e = String(a.ESTADO || ''), cli = String(a.CLIENTE || ''), id = String(a.ID);
+  const ficha = Object.keys(d).filter(k => k !== 'foto').map(k => { const v = Array.isArray(d[k]) ? d[k].join(', ') : esF(d[k]) ? fc(d[k]) : k === 'min' ? d[k] + ' min' : k === 'cuanto' ? d[k] + ' de 10' : String(d[k]);
+      return v.length > 24 ? `<div style="padding:6px 0;border-bottom:1px solid var(--linea)"><div class="sm">${esc(AVF[k] || k)}</div><div>${esc(v)}</div></div>` : dato(esc(AVF[k] || k), esc(v)); }).join('')   // lo largo, debajo de su nombre
+    + (/^gym~av~[a-z0-9~]{4,60}$/.test(String(d.foto || '')) && cli ? `<div style="padding:6px 0"><div class="sm">${AVF.foto}</div>${avFotoH(cli, d.foto)}</div>` : '');
+  const cuando = esF(a.DESDE) && faltan(a.DESDE) >= 0 ? (faltan(a.DESDE) === 0 ? 'Empieza hoy' : faltan(a.DESDE) === 1 ? 'Mañana' : 'Faltan ' + faltan(a.DESDE) + ' días') : '';
+  const bt = (e ? '' : btn('Visto', 'avApp', {id, x: 'visto'})) + (e === 'ajustado' ? '' : btn('Plan ajustado', 'avApp', {id, x: 'ajustado'}, 'pri'));
+  return `<article class="avi" data-ancla="${esc(id)}"><div><span class="tag ${g.k}">${esc(g.t)}</span>
+      <div style="margin-top:4px">${cli ? `<a class="lk" href="${href('p/' + cli)}">${esc(nombre(cli))}</a>` : ''}${g.o === 1 ? ` <span class="mut">se va de viaje el ${fc(a.DESDE)} y su plan sigue igual</span>` : ''}</div>
+      <div class="que mut">${esc(a.RESUMEN || '')}</div>
+      <div class="sm">${[cuando, a.ENVIADO ? 'llegó ' + hace(a.ENVIADO) : ''].filter(Boolean).map(esc).join(' · ')}</div>
+      ${a.RESPUESTA ? `<div class="sm">Le dijiste: ${esc(a.RESPUESTA)}</div>` : ''}
+      ${ficha ? plega('avf~' + id, 'Ver ficha', `<div style="margin:2px 0 4px">${ficha}</div>`, false) : ''}</div>
+    <div class="ac">${bt}${cli && g.o === 0 ? btn('Escribirle', 'escribir', {id: cli}) : ''}</div></article>`;
+}
+function vAvisosApp(){
+  if(!Array.isArray(C.avApp) || !C.avApp.length) return '';
+  const h = HOY(), L = C.avApp.filter(a => { const p = pers(String(a.CLIENTE || '')); if(p && !esAct(p)) return false;
+    const fin = esF(a.HASTA) ? a.HASTA : esF(a.DESDE) ? a.DESDE : '';
+    return !(String(a.ESTADO || '') === 'ajustado' && fin && fin < h); });
+  if(!L.length) return '';
+  const ord = (a, b) => avTag(a).o - avTag(b).o || String(a.DESDE || a.ENVIADO || '').localeCompare(String(b.DESDE || b.ENVIADO || ''));
+  const arriba = L.filter(a => avTag(a).o < 3).sort(ord), vistos = L.filter(a => avTag(a).o === 3).sort(ord), sin = L.filter(a => !String(a.ESTADO || '')).length;
+  return `<section class="card"><div class="row sep"><h3>Avisos de clientas</h3><span class="badge ${sin ? 'n1' : ''}">${sin} sin mirar</span></div>
+    ${arriba.length ? `<div>${arriba.map(vAvisoApp).join('')}</div>` : '<p class="sm">Nada nuevo.</p>'}
+    ${vistos.length ? plega('avApp-vistos', 'Ya vistos · ' + vistos.length, `<div>${vistos.map(vAvisoApp).join('')}</div>`, false) : ''}
+    ${fuente('Lo escribe ella en su app («Avisar a Salva»). «Visto» y «Plan ajustado» los ve en su app. Si cambia la ficha, vuelve a sin mirar. Recordatorio: viaje en 7 días o menos sin «Plan ajustado» (criterio nuestro).')}</section>`;
 }
 const fechaLarga = f => { const d = new Date(ms(f)), t = DIAL[d.getUTCDay()]; return t[0].toUpperCase() + t.slice(1) + ' ' + d.getUTCDate() + ' de ' + MESL[d.getUTCMonth()]; };
 
@@ -1801,8 +1880,384 @@ var CSUP=(function(){
       intenso:!!s.intenso,tarde:!!s.tarde,sueno:s.sueno,digestion:s.digestion||[],
       toma:(s.toma||[]).filter(function(k){return T.ORDEN.indexOf(k)>-1}),otros:s.otros===true,batido:s.batido!==false})}
   return {suplementos:suplementos,desdePlan:desdePlan}})();
-const ALI = {cli: '', d: null, leyendo: false, err: '', gen: 0, listaErr: '', listaLee: false};
-const ALI_N = {"yogur":"yogur griego","skyr":"skyr","quesof":"queso fresco batido","requeson":"requesón","leche":"leche semidescremada","whey":"proteína en polvo","avena":"avena","pan":"pan integral","tortilla":"tortilla de maíz","wrap":"wrap","platano":"plátano","fruta":"fruta","rojos":"frutos rojos","miel":"miel","huevo":"huevo","clara":"clara de huevo","pavo":"pavo","aguacate":"aguacate","mani":"crema de maní","nuez":"nueces","pollo":"pollo","carne":"carne magra","salmon":"salmón","blanco":"pescado blanco","atun":"atún","gamba":"camarones","lomo":"lomo","arroz":"arroz","pasta":"pasta","quinoa":"quinoa","papa":"papa","camote":"camote (batata)","lenteja":"lentejas","frijol":"frijoles","verdura":"verdura o ensalada","aceite":"aceite de oliva","pavoa":"pavo","bistec":"bistec","solom":"lomito de cerdo","merluza":"merluza","tilapia":"tilapia","sardina":"sardinas","jamonc":"jamón cocido","jamons":"jamón serrano","quesofr":"queso fresco","mozza":"mozzarella","cottage":"cottage","cottagel":"cottage bajo en lactosa","tofu":"tofu","tempeh":"tempeh","seitan":"seitán","soya":"soya texturizada","edamame":"edamame","arrozi":"arroz integral","pastasg":"pasta sin gluten","pastal":"pasta de lenteja","fideos":"fideos de arroz","panb":"pan blanco","pansg":"pan sin gluten","arepa":"arepa","yuca":"yuca","pverde":"plátano verde","pmad":"plátano maduro","maiz":"maíz","garbanzo":"garbanzos","alubia":"frijoles blancos","arveja":"arvejas","mango":"mango","papaya":"papaya","pina":"piña","durazno":"durazno","almendra":"almendras","manicr":"maní","soyab":"bebida de soya natural","agua":"agua"};                                          // los nombres de los alimentos (alimentacion-datos.json, CORTO)
+/* Motor de Alimentacion para el movil (1 dic 2026, D-335). Copia en JavaScript de motor_alimentacion2.py (dia_para) y alimentos2.py.
+   Comprobada contra Python: herramientas/prueba_alimentos2.py y prueba_alimentacion_js.py. NO calcula el plan de una persona:
+   eso (plan) lo hace Claude en Python y Salva lo activa. */
+var CA=(function(){
+  function macros(A,it){var p=0,c=0,f=0,g=0;it.forEach(function(x){var a=A[x[0]],q=x[1]*a[6]/100;p+=a[1]*q;c+=a[2]*q;f+=a[3]*q;g+=a[4]*q});return [p,c,f,g,4*p+4*c+2*f+9*g]}
+  function ajusta(A,items,kcal,P,C,G,fib){
+    var n=items.map(function(x){return x[1]}),idx=[],u=items.map(function(x){return macros(A,[[x[0],1]])});
+    items.forEach(function(x,i){if(x[2]!=='X')idx.push(i)});
+    function err(v){var t=[0,0,0,0,0];v.forEach(function(q,i){for(var j=0;j<5;j++)t[j]+=q*u[i][j]});
+      if(fib)return Math.pow((t[0]-P)/Math.max(P,8),2)*2+Math.pow((t[1]-C)/Math.max(C,10),2)*4+Math.pow((t[3]-G)/Math.max(G,4),2)*1.2+Math.pow((t[4]-kcal)/kcal,2)*16+Math.pow(Math.max(t[2]-fib,0)/fib,2)*2.5;
+      return Math.pow((t[0]-P)/Math.max(P,8),2)*2+Math.pow((t[1]-C)/Math.max(C,10),2)+Math.pow((t[3]-G)/Math.max(G,4),2)*.6+Math.pow((t[4]-kcal)/kcal,2)*8}
+    function tope(i){return items[i].length>4?Math.min(A[items[i][0]][9],items[i][4]):A[items[i][0]][9]}   // 5.º elemento: tope en ese plato (fase 3), como ajusta_plato
+    function vale(v){return idx.every(function(i){var m=items[i].length>3?items[i][3]:0;return v[i]>=m&&v[i]<=tope(i)&&(v[i]>0||items[i][2]!=='P')})}
+    var mov=[];idx.forEach(function(i){mov.push([i,1],[i,-1])});var pares=mov.map(function(m){return [m]});
+    for(var a=0;a<mov.length;a++)for(var b=a+1;b<mov.length;b++)if(mov[a][0]!==mov[b][0])pares.push([mov[a],mov[b]]);
+    var mejor=err(n);
+    for(var vuelta=0;vuelta<400;vuelta++){var be=Infinity,bv=null;
+      pares.forEach(function(mv){var v=n.slice();mv.forEach(function(m){v[m[0]]+=m[1]*A[items[m[0]][0]][8]});if(!vale(v))return;var e=err(v);if(e<be-1e-12){be=e;bv=v}});
+      if(!bv||be>=mejor-1e-9)break;mejor=be;n=bv}
+    if(fib){var kc=function(v){var t=0;v.forEach(function(q,i){t+=q*u[i][4]});return t};   // centrado (fase 3), como motor_alimentacion.ajusta_plato [C]
+      for(var w=0;w<200;w++){var e0=kc(n)-kcal;if(e0>=0)break;var bE=null,bV=null;
+        idx.forEach(function(i){if(items[i][2]!=='C')return;var v=n.slice();v[i]+=A[items[i][0]][8];if(v[i]>tope(i)+1e-9)return;var e2=kc(v)-kcal;if(Math.abs(e2)<Math.abs(e0)-1e-9&&(bV===null||Math.abs(e2)<Math.abs(bE))){bE=e2;bV=v}});
+        if(!bV)break;n=bV}}
+    return items.map(function(x,i){return [x[0],n[i]]}).filter(function(x){return x[1]>0})}
+  function cuadra(A,it,o){var r=ajusta(A,it,o[0],o[1],o[2],o[3],.017*o[0]),x=macros(A,r),e=(x[4]-o[0])/o[0];return {r:r,x:x,ok:e>=-.05&&e<=.08&&x[0]-o[1]>=-7&&x[0]-o[1]<=5}}   // fibra 17 g/1.000 kcal, no más de un 5 % corto ni 5 g de proteína de más (fase 3), como alimentos2.cuadra
+  var SEG=['aguacate','nuez','almendra','aceituna','linaza'],   // la segunda grasa de almuerzo y cena, que rota con la pareja (D8), como alimentos2.SEG [C]
+    FS=['nuez','almendra','mani','manicr'],GRC=['aceite','aguacate','nuez','almendra'],LEG=['lenteja','frijol','garbanzo','alubia'],CCAM=.7;
+  function pmin(T,k){return T.A[k][8]<=.25?.5:0}
+  /* lo que ya está en el plato no baja de una medida; la proteína y la legumbre, de media, como en arma() [C] */
+  function mnq(T,a,r,b){return r==='X'||!((b[a]||0)>0)?0:(r==='P'&&a!=='clara')||LEG.indexOf(a)>-1?Math.min(b[a],Math.max(T.A[a][8],pmin(T,a))):T.A[a][8]}
+  function cambios(T,com,pl,k,o,F,gusta){com=com==='Media mañana'?'Merienda':com;   // la media mañana, con los platos de la merienda (D12)
+    var A=T.A,rol=pl.it.filter(function(x){return x[0]===k})[0][2],leche=false,gr=com==='Almuerzo'||com==='Cena',esP=T.P[com].indexOf(k)>-1&&rol!=='C',lista=esP?T.P[com]:rol==='C'?T.C[com]:gr?GRC:FS.indexOf(k)>-1?FS:GRC.slice(0,2),esC=!esP&&rol==='C';
+    if(rol==='X'||k==='clara')return [];
+    if(rol==='C'&&T.FRUTAS.indexOf(k)>-1){lista=T.FRUTAS}
+    if(!gr){
+      if(esP){var l=linea(T,k),d=l==='polvo'||l==='solo'?'lacteo':l;lista=lista.filter(function(z){return linea(T,z)===d});leche=l==='polvo'}
+      else if(T.PANES.indexOf(k)>-1)lista=T.PANES;else if(rol==='C')lista=T.FRUTAS}
+    var base={};pl.r.forEach(function(x){base[x[0]]=x[1]});var out=[],cm=Math.min(CCAM*o[2],macros(A,pl.r)[1]);
+    function min(a,r){return mnq(T,a,r,base)}
+    if(gr&&['arroz','papa','quinoa'].indexOf(k)>-1&&pl.it.some(function(x){return LEG.indexOf(x[0])>-1}))lista=['arroz','papa','quinoa'].filter(function(y){return y!==k});
+    lista.forEach(function(z){if(z===k||F.indexOf(z)>-1||pl.it.some(function(x){return x[0]===z||(LEG.indexOf(z)>-1&&LEG.indexOf(x[0])>-1&&x[0]!==k)}))return;
+      var mn=A[z][8]<.5?Math.max(A[z][8],.5):A[z][8],j=esP?1:esC?2:4,q=(base[k]||0)*A[k][6]*A[k][j]/Math.max(A[z][6]*A[z][j],.5),y=q/A[z][8],e=Math.floor(y),d=y-e,w=d>.5||(d===.5&&e%2)?e+1:e;
+      q=Math.min(Math.max(w*A[z][8],mn),A[z][9]);
+      var it=pl.it.filter(function(x){return !(x[0]==='clara'&&k==='huevo')&&!(leche&&z!=='whey'&&LIQ.indexOf(x[0])>-1)&&(x[0]===k||F.indexOf(x[0])<0)}).map(function(x){return x[0]===k?[z,q,rol,mn]:[x[0],base[x[0]]||0,x[2],min(x[0],x[2])]});
+      var c2=null;if(gr&&LEG.indexOf(z)>-1&&!it.some(function(x){return x[2]==='C'&&x[0]!==z&&T.FRUTAS.indexOf(x[0])<0&&RESERVA.indexOf(x[0])<0}))c2=['arroz','papa','quinoa'].filter(function(y){return F.indexOf(y)<0&&y!==k&&!it.some(function(x){return x[0]===y})})[0]||null;
+      if(c2){var n2=[];it.forEach(function(x){n2.push(x);if(x[0]===z)n2.push([c2,.75,'C',.25])});it=n2}
+      var c=cuadra(A,it,o);function hay(a){return c.r.some(function(x){return x[0]===a})}
+      out.push({k:z,ok:c.ok&&hay(z)&&[pl.p,pl.c].every(function(y){return !y||y===k||hay(y)})&&it.every(function(x){return x[2]==='X'||!(x[1]>0)||hay(x[0])})&&c.x[1]>=cm-1e-9,it:it,r:c.r,x:c.x,tpl:c2?'{p} con {c}, '+c2+' y {v}':null,gusta:gusta.indexOf(z)>-1})});
+    return out.map(function(v,i){return [v,i]}).sort(function(a,b){return (b[0].ok-a[0].ok)||(b[0].gusta-a[0].gusta)||(a[1]-b[1])}).map(function(v){return v[0]})}
+  /* quitar un alimento: null = indispensable, no se ofrece. Lo demás no se va del plato */
+  function quita(T,com,pl,k,o,F){F=F||[];com=com==='Media mañana'?'Merienda':com;
+    var rol=pl.it.filter(function(x){return x[0]===k})[0][2],base={},cm=Math.min(CCAM*o[2],macros(T.A,pl.r)[1]);pl.r.forEach(function(x){base[x[0]]=x[1]});
+    if(rol==='X'||k==='verdura'||(rol==='P'&&k!=='clara'))return null;
+    var gr=com==='Almuerzo'||com==='Cena',otroC=pl.it.some(function(x){return x[2]==='C'&&x[0]!==k&&T.FRUTAS.indexOf(x[0])<0&&base[x[0]]>0});
+    if((T.PANES.indexOf(k)>-1&&!gr)||(rol==='C'&&gr&&T.FRUTAS.indexOf(k)<0&&!otroC))return null;   // con dos carbohidratos (lentejas con arroz), se puede quitar uno (Salva, 2 dic), como alimentos2.quita
+    var it=pl.it.filter(function(x){return x[0]!==k&&F.indexOf(x[0])<0&&(x[0] in base||x[2]==='X')}).map(function(x){return [x[0],base[x[0]]||0,x[2],mnq(T,x[0],x[2],base)]});
+    if((rol==='C'||rol==='P')&&!it.some(function(x){return x[2]===rol}))return null;
+    var c=cuadra(T.A,it.map(function(x){return [x[0],x[1],x[2],x[1]]}),o);if(!c.ok||c.x[1]<cm-1e-9)c=cuadra(T.A,it,o);
+    if((!c.ok||c.x[1]<cm-1e-9)&&gr){var res=RESERVA.filter(function(z){return F.indexOf(z)<0&&z!==k&&!it.some(function(y){return y[0]===z})})[0];if(res){it=it.concat([[res,0,'C',0]]);c=cuadra(T.A,it,o)}}   // D11: pan de reserva, como alimentos2.quita
+    if(!c.ok||c.x[1]<cm-1e-9)return null;
+    if(!it.every(function(x){return x[2]==='X'||!(x[1]>0)||c.r.some(function(y){return y[0]===x[0]})}))return null;
+    return {it:it,r:c.r,x:c.x}}
+  /* «Hacerlo simple» (Salva, 10 dic): el mismo plato con menos ingredientes, sólo si tiene más de 3. null = no hay. Como alimentos2.simple [C] */
+  function ingredientes(pl){return pl.r.filter(function(x){return x[1]>0&&['verdura','agua','clara'].indexOf(x[0])<0}).map(function(x){return x[0]})}   // huevo y clara, uno
+  function simple(T,com,pl,o,F){F=F||[];com=com==='Media mañana'?'Merienda':com;var n0=ingredientes(pl).length,p=pl.p,c=pl.c;if(n0<=3)return null;
+    var gr=com==='Almuerzo'||com==='Cena',base={},leg=LEG.indexOf(c)>-1,nucleo=[p,c,'verdura'].concat(p==='huevo'?['clara']:[],LIQ,gr?['aceite']:[]),todo=[];
+    pl.r.forEach(function(x){base[x[0]]=x[1]});
+    pl.it.forEach(function(y){if(F.indexOf(y[0])>-1)return;   // [pieza, se queda siempre], en el orden del plato
+      if(nucleo.indexOf(y[0])>-1||(leg&&y[2]==='C'&&['arroz','papa','quinoa'].indexOf(y[0])>-1))todo.push([[y[0],y[0] in base?base[y[0]]:y[1],y[2],y.length>3?y[3]:0].concat(y.slice(4)),1]);
+      else if((base[y[0]]||0)>0&&RESERVA.indexOf(y[0])<0)todo.push([[y[0],base[y[0]],y[2],0].concat(y.slice(4)),0])});   // el pan de reserva se va: si hace falta, cuadraRes lo vuelve a poner
+    var rg=[],ro=[];todo.forEach(function(t){if(!t[1])(t[0][2]==='G'?rg:ro).push(t[0][0])});var resto=rg.concat(ro);   // a igualdad, se deja antes una grasa
+    function combos(l,s){var out=[];(function va(i,acc){if(acc.length===s){out.push(acc.slice());return}for(var j=i;j<l.length;j++){acc.push(l[j]);va(j+1,acc);acc.pop()}})(0,[]);return out}   // como itertools.combinations
+    var a=arma(T,com,p,c,F),t0=a?a[0]:pl.tpl,cm=Math.min(CCAM*o[2],macros(T.A,pl.r)[1]);   // la plantilla sin el pan de reserva
+    for(var s=0;s<resto.length;s++){var cb=combos(resto,s);for(var i=0;i<cb.length;i++){var deja=cb[i],it2=todo.filter(function(t){return t[1]||deja.indexOf(t[0][0])>-1}).map(function(t){return t[0]});
+      var cr=cuadraRes(T,com,[t0,it2],o,F),d=cr[2],q={};d.r.forEach(function(y){q[y[0]]=y[1]});
+      if(d.ok&&it2.every(function(y){return (y[2]!=='P'&&y[2]!=='C')||!(y[1]>0)||q[y[0]]>0})&&d.x[1]>=cm-1e-9&&ingredientes(d).length<n0){
+        var z={};for(var k in pl)z[k]=pl[k];z.tpl=cr[0];z.it=cr[1];z.r=d.r;z.simple=true;return z}}}
+    return null}
+  function medida(a,n){var fr={.25:'¼',.5:'½',.75:'¾'},e=Math.floor(n),r=Math.round((n-e)*100)/100,g=n*a[6];
+    return [(e?String(e):'')+(r?fr[r]||'':'')+' '+(n<=1?a[5]:a[7]),g>=20?Math.round(g/5)*5:Math.round(g)]}
+  /* ---- lo que hace cada dia: b = base que sale de plan() en Python (la calcula Salva/Claude, no el movil) ---- */
+  function cuenta(ses){return ses.every(function(x){return x[0]==='caminata'||x[0]==='movilidad'})&&ses.reduce(function(a,x){return a+x[1]},0)<=60?[]:ses}
+  function coste(T,ses,w){return ses.reduce(function(a,x){var m=T.MET[x[0]];return a+((m[0]+m[1])/2-1)*w*x[1]/60},0)}
+  function nivel(T,ses,w){var k=coste(T,ses,w)/w;if(k>=5.5||ses.reduce(function(a,x){return a+(T.FUERTES.indexOf(x[0])>-1?x[1]:0)},0)>=40)return 'fuerte';return k>=2.4?'normal':'suave'}
+  function agua(T,sexo,ses){var b=sexo==='M'?1.6:2.0;return [b,b+.5*ses.reduce(function(a,x){return a+(T.MET[x[0]][0]>=3.5?x[1]:0)},0)/60]}
+  function esLarga(n){var z=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(series?|intervalos?|repeticiones|descansos?|rests?)( mas)? larg[oa]s?\b/g,'');return /\blarg[oa]s?\b|\blong runs?\b|\btirada\b/.test(z)&&!/\ba lo largo\b/.test(z)}   // como motor_alimentacion2.es_larga [C]; sin lookbehind (Safari viejo)
+  /* fase 2 (D-382, D-383), como motor_alimentacion2: sólo con planes nuevos (b.f2). Los de antes siguen igual hasta que Salva los recalcule [C] */
+  var SUELO_DIA=1.1;   // kcal del día - coste neto de la sesión >= 1,1 x reposo (decisión 5)
+  function cargaC(T,ses){var mi=ses.reduce(function(a,x){return a+(T.FUERTES.indexOf(x[0])>-1||x[0]==='carrera_suave'?x[1]:0)},0);return mi>=90?6:mi>=60?5:0}   // g/kg de carbohidrato: 6 desde 90 min, 5 desde 60 (decisión 7)
+  function macrosCarga(T,kc,P,ref,fl,tope,G0){   // grasa al mínimo y, si no basta, menos déficit ese día (como mucho `tope` kcal más), como motor_alimentacion2.macros_carga
+    function C(k,g){return (k-4*P-9*g-2*T.FIBRA*k)/4}
+    if(C(kc,G0)>=fl*ref-1e-9)return [kc,G0,0,true];
+    var k2=kc,G,f;
+    for(var i=0;i<60;i++){G=Math.max(.8*ref,.2*k2/9);f=fl*ref-C(k2,G);if(f<=1e-6||k2>=kc+tope-1e-9)break;k2=Math.min(kc+tope,k2+f*4/((.8*ref>=.2*k2/9?1:.8)-2*T.FIBRA))}
+    G=Math.max(.8*ref,.2*k2/9);return [k2,G,k2-kc,C(k2,G)>=fl*ref-1e-6]}
+  function diaPara(T,b,ses,ayerLargo,larga){
+    var w=b.peso,z=cuenta(ses),k=coste(T,z,w),n=nivel(T,z,w),f2=!!b.f2,g=f2?Math.max(b.E+k-b.mk,.8*b.E):Math.min(Math.max(b.E+k-b.mk,.8*b.E),1.25*b.E);   // sin el tope de 1,25 con planes nuevos (decisión 8)
+    if(ayerLargo){g=Math.max(g,b.E);if(n==='suave')n='normal'}
+    var kc=Math.max(g+(larga&&b.larga?0:b.aj*(b.pct<0?T.PESOS[n]:1)/b.mp),b.suelo);
+    if(f2&&kc<SUELO_DIA*b.reposo+k)kc=SUELO_DIA*b.reposo+k;
+    var G=Math.min(Math.max(.28*kc/9,.8*b.ref),.35*kc/9),av=0,mas=0,fl=f2?cargaC(T,ses):0;
+    if((kc-4*b.P-9*G)/4<T.MIN_C[n]*b.ref){G=Math.max(.8*b.ref,.2*kc/9);var f=T.MIN_C[n]*b.ref*4+4*b.P+9*G-kc;if(f>0){kc+=f;av=f}}
+    if(fl){var q=macrosCarga(T,kc,b.P,b.ref,fl,Math.max(0,g-kc),G);kc=q[0];G=q[1];mas=q[2]}
+    return {niv:n,gasto:g,kcal:kc,P:b.P,G:G,C:(kc-4*b.P-9*G-2*T.FIBRA*kc)/4,fibra:T.FIBRA*kc,agua:agua(T,b.sexo,ses),subio:av,carga:mas}}
+  function sesionKcal(T,ses,w){return [0,1].map(function(j){return Math.round(ses.reduce(function(a,x){return a+T.MET[x[0]][j]*w*x[1]/60},0)/10)*10})}
+  var REPARTO5={'Desayuno':.22,'Media mañana':.10,'Almuerzo':.30,'Merienda':.13,'Cena':.25};   // D12: con 5 comidas, como alimentos2.REPARTO5 [C]
+  /* comidas: 4 (o nada), 5 o 3 (= sin merienda), D12 */
+  function reparto(T,hambre,modo,comidas){if(comidas===3&&!modo)modo=true;var b={},k={manana:'Desayuno',mediodia:'Almuerzo',tarde:'Merienda',noche:'Cena'}[hambre],o=comidas===5?REPARTO5:T.REPARTO;Object.keys(o).forEach(function(x){b[x]=o[x]});
+    if(k){var f=(1-o[k]-.05)/(1-o[k]);Object.keys(o).forEach(function(x){b[x]=x===k?o[x]+.05:o[x]*f})}
+    if(modo){var s=b.Merienda;delete b.Merienda;if(modo==='cena')b.Cena+=s/2;else if(modo!=='postre'){b.Almuerzo+=s/2;b.Cena+=s/2}}return b}   // modo: true = sin merienda (mitad al almuerzo, mitad a la cena) · 'cena' = ya almorzó: la mitad a la cena · 'postre' = ya almorzó: la cena igual y la mitad de postre (postre()). Como alimentos2.reparto, con el sí/no al revés [C]
+  function objPostre(d,fm){var k=d.kcal*fm/2,p=d.P*fm,g=d.G*fm/2;return [k,p,Math.max(0,(k-4*p-9*g-2*d.fibra/d.kcal*k)/4),g]}   // el postre de la cena (Salva, 2 dic): la mitad de las kcal de la merienda, toda su proteína, la mitad de la grasa
+  function postre(T,d,fm,q){q=q||{};var o=objPostre(d,fm),F=q.F||[],n=q.n||5,out=[],vis={},cand=(q.gustaP||[]).concat(T.USUAL.Merienda[0],T.LACTEO,['whey']);   // «dejamos solo la proteína y bajando un poco los carbs, nada de fruta de noche» (Salva, 2 dic): como alimentos2.postre
+    for(var i=0;i<cand.length&&out.length<n;i++){var p=cand[i],it;if(vis[p]||(T.LACTEO.indexOf(p)<0&&p!=='whey')||F.indexOf(p)>-1)continue;vis[p]=1;
+      if(p==='whey'){var le=LIQ.filter(function(x){return F.indexOf(x)<0})[0];if(!le)continue;it=[['whey',.75,'P',pmin(T,'whey')],[le,1,'X']]}
+      else it=[[p,p==='cottage'||p==='cottagel'?6:2,'P',pmin(T,p)]];
+      if(F.indexOf('avena')<0)it.push(['avena',2,'C',0]);
+      var c=cuadra(T.A,it,o),qq={};c.r.forEach(function(x){qq[x[0]]=x[1]});if(!c.ok||!qq[p])continue;var cc=qq.avena>0?'avena':null;
+      out.push({tpl:p==='whey'?(cc?'Batido de proteína con {c}':'Batido de proteína'):cc?'{p} con {c}':'{p}',p:p,c:cc,v:-1,min:minutos(T,'Merienda',p,cc,!!q.hecho),it:it,r:c.r,suyo:(q.gustaP||[]).indexOf(p)>-1?1:0})}
+    return out}
+  function objetivo(d,fr){return [d.kcal*fr,d.P*fr,d.C*fr,d.G*fr]}
+  function minutos(T,com,p,c,hecho){var g=com==='Almuerzo'||com==='Cena';return Math.max(T.MIN[p]||2,hecho&&g?5:(T.MIN[c]||2))+(g?3:1)}
+  /* lo que NUNCA sale. q = {no:[claves], alergia:[...], dieta, lactosa, gluten} */
+  var LIQ=['leche','soyab','agua'];   // con qué se hace el batido, por orden: con agua si no toma leche ni bebida de soya (Salva, 3 dic) [C]
+  /* La proteína en polvo de la persona, con los números de SU etiqueta (plan.polvo; Salva, 3 dic: «Proteína de cliente»). Gemelo de alimentos2.con_polvo.
+     z = {nombre, medida, medidas, g (lo que pesa su medida), P, C (sin fibra), fibra, G (por 100 g), al:[alérgenos], vegana:true|false}.
+     Devuelve OTRA tabla con «whey» cambiada (la de todos no se toca); si z no vale, la misma T. Se llama una vez por persona, antes de fuera() y platos(). */
+  function polvoOk(z){function n(k,lo,hi){var v=z[k];return typeof v==='number'&&isFinite(v)&&v>=lo&&v<=hi}
+    return !!z&&typeof z==='object'&&!Array.isArray(z)&&n('P',30,100)&&n('C',0,70)&&n('fibra',0,30)&&n('G',0,40)&&n('g',5,100)&&z.P+z.C+z.fibra+z.G<=100.5}
+  function conPolvo(T,z){if(!polvoOk(z))return T;
+    function txt(v,d){return typeof v==='string'&&v.trim()&&v.length<=40?v:d}function sin(l){return l.filter(function(x){return x!=='whey'})}function con(l,si){return si?sin(l).concat(['whey']):sin(l)}
+    function copia(o){var r={};for(var k in o)r[k]=o[k];return r}
+    var al=(Array.isArray(z.al)?z.al:[]).filter(function(x){return typeof x==='string'}),U=copia(T);
+    U.A=copia(T.A);U.A.whey=[txt(z.nombre,'tu proteína en polvo'),z.P,z.C,z.fibra,z.G,txt(z.medida,'medida'),z.g,txt(z.medidas,'medidas'),.25,1.5];
+    U.AL=copia(T.AL);U.AL.whey=al;U.LACT=con(T.LACT,al.indexOf('leche')>-1);U.GLU=con(T.GLU,al.indexOf('gluten')>-1||al.indexOf('avena')>-1);
+    U.DIETA=copia(T.DIETA);U.DIETA.vegana=con(T.DIETA.vegana,z.vegana!==true);return U}
+  function fuera(T,q){var x={};function m(k){x[k]=1}(q.no||[]).forEach(m);(T.DIETA[q.dieta||'todo']||[]).forEach(m);if(q.lactosa)T.LACT.forEach(m);if(q.gluten)T.GLU.forEach(m);
+    Object.keys(T.AL).forEach(function(k){if(T.AL[k].some(function(a){return (q.alergia||[]).indexOf(a)>-1}))m(k)});return Object.keys(x)}
+  function linea(T,p){return T.LACTEO.indexOf(p)>-1?'lacteo':p==='whey'?'polvo':p==='edamame'?'solo':'salado'}
+  function arma(T,com,p,c,F){
+    if(T.CON_PAN&&T.CON_PAN[c]&&T.CON_PAN[c].indexOf(p)<0)return null;      /* [C] arepa y tortilla de maíz, sólo con lo que se les pone (Salva, 3 dic) */
+    function no(k){return F.indexOf(k)>-1}function pri(l,f){for(var i=0;i<l.length;i++)if(f(l[i]))return l[i];return null}
+    function rota(l){if(!l.length)return null;var i=Math.max(T.P[com].indexOf(p),0)+Math.max(T.C[com].indexOf(c),0);return l[i%l.length]}   // como alimentos2.rota [C]
+    var gr=com==='Almuerzo'||com==='Cena',g,g2=null,fr=pri(['fruta','platano'].concat(T.FRUTAS),function(k){return !no(k)&&k!==c}),it;
+    if(gr){g=!no('aceite')?'aceite':pri(GRC,function(k){return !no(k)});g2=rota(SEG.filter(function(k){return !no(k)&&k!==g}))}   // D8: aceite con tope + segunda grasa
+    else g=rota(FS.slice(0,3).filter(function(k){return !no(k)}));   // D8: los frutos secos rotan
+    if(gr){var c2=LEG.indexOf(c)>-1?pri(['arroz','papa','quinoa'],function(k){return !no(k)}):null;it=p==='huevo'?[['huevo',2,'P']].concat(no('clara')?[]:[['clara',3,'P']]):[[p,1,'P',pmin(T,p)]];
+      it=it.concat(c2?[[c,1,'C',.5],[c2,.75,'C']]:[LEG.indexOf(c)>-1?[c,1.5,'C',.5]:[c,1.5,'C']],[['verdura',2,'X']],com==='Almuerzo'&&fr?[[fr,.5,'C']]:[],g?[[g,1,'G']]:[],g2?[[g2,T.A[g2][8],'G']]:[]);return [c2?'{p} con {c}, '+c2+' y {v}':'{p} con {c} y {v}',it]}
+    var l=linea(T,p),pan=T.PANES.indexOf(c)>-1;
+    if(l==='lacteo'){if(pan)return null;it=[[p,p==='cottage'||p==='cottagel'?6:2,'P',pmin(T,p)],[c,c==='avena'?3:1,'C']];if(c==='avena'&&fr)it.push([fr,1,'C']);else if(c==='avena'){}else if(!no('avena'))it.push(['avena',2,'C']);else if(fr)it.push([fr,.5,'C']);if(g)it.push([g,T.A[g][8],'G']);return ['{p} con {c}',it]}
+    if(l==='polvo'){var le=pri(LIQ,function(k){return !no(k)});if(pan||!le)return null;it=[['whey',.75,'P',pmin(T,'whey')],[le,1,'X'],[c,c==='avena'?2:1,'C']];if(c==='avena'&&fr)it.push([fr,.5,'C']);else if(c==='avena'){}else if(!no('avena'))it.push(['avena',1,'C']);else if(fr)it.push([fr,.5,'C']);if(g)it.push([g,T.A[g][8],'G']);return ['Batido de proteína con {c}',it]}
+    if(l==='solo')return T.FRUTAS.indexOf(c)>-1?['{p} con {c}',[[p,1.5,'P',pmin(T,p)],[c,1,'C']].concat(g?[[g,T.A[g][8],'G']]:[])]:null;
+    if(!pan)return null;var ini={huevo:1,pavo:4,jamonc:4,jamons:2,quesofr:1,mozza:1,atun:1,salmon:.5,tofu:1}[p]||1;
+    it=[[p,ini,'P',pmin(T,p)]];if(p==='huevo'&&!no('clara'))it.push(['clara',2,'P']);it.push([c,['pan','panb','pansg','tortilla'].indexOf(c)>-1?2:.75,'C']);if(fr)it.push([fr,.5,'C']);
+    var ga=pri(['aguacate','aceite','nuez','almendra'],function(k){return !no(k)});if(ga)it.push(ga==='aceite'?['aceite',.5,'G',0,1]:[ga,.5,'G']);return ['{c} con {p}',it]}   // aceite, como mucho 1 cucharadita fuera de almuerzo y cena (D8)
+  /* ejemplos de verdura que no llevan nada excluido (F trae 'v:coliflor'); verduraLarga(-1) = ninguno */
+  function verduras(T,F,gusta){var o=[],p=[];gusta=gusta||[];T.VING.forEach(function(g,i){if(g.some(function(x){return F.indexOf('v:'+x)>-1}))return;(g.some(function(x){return gusta.indexOf(x)>-1})?o:p).push(i)});return o.concat(p)}
+  function verduraLarga(T,v){return v<0||!T.VERD[v]?T.VGEN[0]:T.VERD[v]}
+  function titulo(T,x){var t=x.tpl.replace('{p}',T.CORTO[x.p]).replace('{c}',T.CORTO[x.c]).replace('{v}',x.v<0?T.VGEN[1]:T.VERC[x.v]);return t.charAt(0).toUpperCase()+t.slice(1)}
+  var RESERVA=['pan','panb','pansg'];   // D11: el segundo carbohidrato de almuerzo y cena, como alimentos2.RESERVA [C]
+  function cuadraRes(T,com,a,o,F){   // como alimentos2.cuadra_res: si un carbohidrato llegó a su tope (300 g) y aún falta, prueba con pan
+    var tpl=a[0],it=a[1],d=cuadra(T.A,it,o),q={},res=null;
+    if((com!=='Almuerzo'&&com!=='Cena')||d.x[1]>=.95*o[2])return [tpl,it,d];
+    d.r.forEach(function(y){q[y[0]]=y[1]});
+    if(!it.some(function(y){return y[2]==='C'&&(q[y[0]]||0)>=T.A[y[0]][9]-1e-9}))return [tpl,it,d];
+    for(var i=0;i<RESERVA.length;i++){var z=RESERVA[i];if(F.indexOf(z)<0&&!it.some(function(y){return y[0]===z})){res=z;break}}
+    if(!res)return [tpl,it,d];
+    var it2=it.concat([[res,0,'C',0]]),d2=cuadra(T.A,it2,o);
+    if(!d2.ok||!d2.r.some(function(y){return y[0]===res}))return [tpl,it,d];
+    return [tpl.replace(' y {v}',', '+T.CORTO[res]+' y {v}'),it2,d2]}
+  /* q = {gustaP:[], gustaC:[], gustaV:['brocoli'], F:[], n:5, tiempo:null|'rapido'|'medio', hecho:false} */
+  function platos(T,com,o,q){com=com==='Media mañana'?'Merienda':com;
+    q=q||{};var F=q.F||[],n=q.n||5,tiempo=q.tiempo||null,hecho=!!q.hecho,A=T.A;function no(k){return F.indexOf(k)>-1}
+    var ps=(q.gustaP||[]).filter(function(k){return T.P[com].indexOf(k)>-1&&!no(k)}),cs=(q.gustaC||[]).filter(function(k){return T.C[com].indexOf(k)>-1&&!no(k)});
+    function suma(b,l){return b.concat(l.filter(function(k){return b.indexOf(k)<0&&!no(k)}))}
+    var ps2=suma(ps,T.USUAL[com][0].concat(T.P[com])),cs2=suma(cs,T.USUAL[com][1].concat(T.C[com])),L=ps.length,M=cs.length,par=[],gr=com==='Almuerzo'||com==='Cena';
+    for(var i=0;i<ps2.length;i++)for(var j=0;j<cs2.length;j++)if(!gr||!T.RARO.some(function(r){return r[0]===ps2[i]&&r[1]===cs2[j]}))par.push([i,j]);
+    par=par.map(function(x,k){return [x,k]}).sort(function(a,b){return (a[0][0]+a[0][1])-(b[0][0]+b[0][1])||a[0][0]-b[0][0]||a[1]-b[1]}).map(function(x){return x[0]});
+    var out=[],uP={},uC={},mx={rapido:15,medio:30}[tiempo]||999;
+    function mete(pasa,tp,hasta,vale,flojo){
+      for(var z=0;z<par.length;z++){if(out.length>=hasta)break;var i=par[z][0],j=par[z][1],p=ps2[i],c=cs2[j];
+        if(!pasa(i,j)||!vale(minutos(T,com,p,c,hecho))||(uP[p]||0)>=(i<L?tp:tp<3?Math.min(tp,1):3)||(uC[c]||0)>=(j<M?tp:tp<3?Math.min(tp,1):3)||out.some(function(x){return x.p===p&&x.c===c}))continue;
+        var a=arma(T,com,p,c,F),su=ps.indexOf(p)>-1&&cs.indexOf(c)>-1;if(!a)continue;var cr=cuadraRes(T,com,a,o,F),d=cr[2];a=[cr[0],cr[1]];if(!d.ok||![p,c].every(function(k){return d.r.some(function(y){return y[0]===k})})||d.x[2]>(su?.028:.022)*o[0]||(!flojo&&d.x[1]<(su?.75:.85)*o[2]))continue;
+        var gv=q.gustaV||[],vl=verduras(T,F,gv);if(!vl.length)vl=[-1];var v=vl[(out.length+(com==='Almuerzo'?0:gv.length?2:5))%vl.length];
+        out.push({tpl:a[0],p:p,c:c,v:v,min:minutos(T,com,p,c,hecho),it:a[1],r:d.r,suyo:(ps.indexOf(p)>-1?1:0)+(cs.indexOf(c)>-1?1:0)});uP[p]=(uP[p]||0)+1;uC[c]=(uC[c]||0)+1}}
+    var fase=[[function(i,j){return i<L&&j<M},2,n-1],[function(i,j){return (i<L)!==(j<M)},L&&M?1:2,n],[function(i,j){return i>=L&&j>=M},1,n],[function(){return true},3,n]],f;
+    for(f=0;f<4;f++)mete(fase[f][0],fase[f][1],Math.min(fase[f][2],tiempo?n-1:n),function(t){return t<=mx});
+    if(tiempo){for(f=0;f<4;f++){if(out.length<n)mete(fase[f][0],Math.max(fase[f][1],2),out.length===n-1?out.length+1:n-1,function(t){return t>mx});if(out.some(function(x){return x.min>mx}))break}
+      for(f=0;f<4;f++)mete(fase[f][0],fase[f][1],n,function(){return true})}
+    for(f=0;f<4;f++)mete(fase[f][0],fase[f][1],n,function(){return true},true);
+    return variedad(T,com,out,o,F,ps,cs,ps2,cs2,hecho,mx)}
+  /* D9: pescado (azul en el almuerzo) y legumbre en almuerzo y cena; 2 de 5 con calcio en desayuno y merienda. Como alimentos2.variedad [C] */
+  var AZUL=['salmon','sardina'],MAR=['salmon','blanco','merluza','tilapia','atun','sardina','gamba'],LEGV=['lenteja','frijol','garbanzo','alubia','pastal','tofu','tempeh','soya'],
+    CALCIO=['yogur','skyr','quesof','requeson','leche','quesofr','mozza','cottage','cottagel','soyab','tofu'];
+  function variedad(T,com,out,o,F,ps,cs,ps2,cs2,hecho,mx){
+    if(!out.length)return out;
+    function sin(l){return l.filter(function(k){return F.indexOf(k)<0})}function hay(x,S){return x.r.some(function(y){return S.indexOf(y[0])>-1})}
+    var gr=com==='Almuerzo'||com==='Cena',nec,falta;
+    if(gr){var az=sin(AZUL),pe=sin(MAR),lg=sin(LEGV);nec=(com==='Almuerzo'&&az.length?[az]:pe.length?[pe]:[]).concat(lg.length?[lg]:[]);
+      falta=function(L){return nec.filter(function(S){return !L.some(function(x){return hay(x,S)})})}}
+    else{var ca=sin(CALCIO);if(!ca.length)return out;nec=[ca];falta=function(L){return L.filter(function(x){return hay(x,ca)}).length<Math.min(2,L.length)?[ca]:[]}}
+    for(var vuelta=0;vuelta<2;vuelta++){
+      var fl=falta(out);if(!fl.length)break;var cand=[],nuevo=null,i,j,z;
+      for(i=0;i<ps2.length;i++)for(j=0;j<cs2.length;j++)cand.push([fl.filter(function(S){return S.indexOf(ps2[i])>-1||S.indexOf(cs2[j])>-1}).length,i,j]);
+      cand.sort(function(a,b){return (b[0]-a[0])||((a[1]+a[2])-(b[1]+b[2]))||(a[1]-b[1])||(a[2]-b[2])});
+      for(z=0;z<cand.length;z++){if(cand[z][0]<1)break;var p=ps2[cand[z][1]],c=cs2[cand[z][2]];
+        if(out.some(function(x){return x.p===p&&x.c===c})||(gr&&T.RARO.some(function(r){return r[0]===p&&r[1]===c}))||minutos(T,com,p,c,hecho)>mx)continue;
+        var a=arma(T,com,p,c,F);if(!a)continue;var cr=cuadraRes(T,com,a,o,F),d=cr[2];
+        if(!d.ok||![p,c].every(function(k){return d.r.some(function(y){return y[0]===k})})||d.x[2]>.022*o[0]||d.x[1]<.85*o[2])continue;
+        nuevo={tpl:cr[0],p:p,c:c,min:minutos(T,com,p,c,hecho),it:cr[1],r:d.r,suyo:(ps.indexOf(p)>-1?1:0)+(cs.indexOf(c)>-1?1:0)};break}
+      if(!nuevo)break;
+      var orden=out.map(function(x,k){return k}).sort(function(a,b){return (out[a].suyo-out[b].suyo)||(b-a)}),sale=null;
+      for(z=0;z<orden.length;z++){var k=orden[z];if(out[k].min>mx)continue;if(!nec.some(function(S){return hay(out[k],S)})){sale=k;break}}
+      if(sale===null)break;nuevo.v=out[sale].v;out[sale]=nuevo}
+    return out}
+  function plato(T,com,o,p,c,q){com=com==='Media mañana'?'Merienda':com;q=q||{};var F=q.F||[];if(F.indexOf(p)>-1||F.indexOf(c)>-1)return null;var a=arma(T,com,p,c,F);if(!a)return null;   // el plato que planeó, ajustado al día: como alimentos2.plato
+    var cr=cuadraRes(T,com,a,o,F),d=cr[2];a=[cr[0],cr[1]];if(!d.ok||![p,c].every(function(k){return d.r.some(function(y){return y[0]===k})}))return null;
+    var v=q.v===undefined?0:q.v;return {tpl:a[0],p:p,c:c,v:v,min:minutos(T,com,p,c,!!q.hecho),it:a[1],r:d.r,suyo:0}}
+  var CRUDO={arroz:2.98,arrozi:2.60,pasta:2.10,lenteja:2.73,alubia:2.50,frijol:2.38,garbanzo:2.07,papa:1,pollo:.80,pavoa:.80,blanco:.80,merluza:.80,tilapia:.80,bistec:.80,carne:.69,lomo:.77,solom:.77},   // peso cocido / crudo, como alimentos2.CRUDO (03.md §3)
+    BOTE=['lenteja','alubia','frijol','garbanzo'],CONTABLE=['unidad','unidad mediana','pieza','rebanada','lata pequeña','loncha','tarrina','envase','tajada','mazorca','trozo grande'],COCIDO=['quinoa','camote','yuca','pverde','pmad','fideos','pastasg','pastal','salmon','gamba','soya'];
+  function arriba(x,u){return Math.ceil(x/u-1e-9)*u}
+  function compra(T,L){var q={},rol={},orden=[];   // la lista de la compra de la semana planeada: como alimentos2.compra
+    L.forEach(function(pl){var rr={};pl.it.forEach(function(x){if(!(x[0] in rr))rr[x[0]]=x[2]});pl.r.forEach(function(x){var k=x[0],n=x[1];if(!(n>0)||k==='agua')return;   // el agua no se compra
+      var z=k==='verdura'?'v:'+(pl.v===undefined?-1:pl.v):k;if(!(z in q)){q[z]=0;rol[z]=rr[k]||'X';orden.push(z)}q[z]+=n})});
+    function clase(z){return rol[z]==='P'?0:z.indexOf('v:')===0?3:T.FRUTAS.indexOf(z)>-1?2:rol[z]==='C'?1:rol[z]==='G'?5:4}
+    return orden.map(function(z,i){return [z,i]}).sort(function(a,b){return clase(a[0])-clase(b[0])||a[1]-b[1]}).map(function(x){var z=x[0],ve=z.indexOf('v:')===0,k=ve?'verdura':z,a=T.A[k],n=q[z],g=n*a[6],v=ve?parseInt(z.slice(2),10):null,
+      nom=ve?(v>=0?T.VERD[v]:T.VGEN[0]):a[0],f=CRUDO[k],bo=BOTE.indexOf(k)>-1,como=bo?'de bote':f?'crudo':COCIDO.indexOf(k)>-1?'cocido':'tal cual',m=arriba(n,CONTABLE.indexOf(a[5])>-1?1:.5);
+      return [z,nom,m,m<=1?a[5]:a[7],arriba(g,10),f&&!bo?arriba(g/f,10):arriba(g,10),como,bo?arriba(g/f,10):0]})}
+  /* D9: rellenar la semana con frecuencias, como alimentos2.rellena [C]. semana = 7 días; cada día, [[comida, opciones de platos()]] en el orden de reparto().
+     Devuelve, por día, {comida: índice}. Pescado >= 3 (2 azules) y legumbre >= 4 entre almuerzos y cenas; 2 tomas al día con calcio; sin repetir más de 2 veces. */
+  var META={azul:2,pescado:3,legumbre:4,calcio:2};
+  function rellena(semana){
+    var E=semana.map(function(d){var e={};d.forEach(function(x){if(x[1].length)e[x[0]]=0});return e}),O=semana.map(function(d){var o={};d.forEach(function(x){o[x[0]]=x[1]});return o}),fija={},dd,c,i;
+    function hay(x,S){return x.r.some(function(y){return S.indexOf(y[0])>-1})}function tiene(e,k){return Object.prototype.hasOwnProperty.call(e,k)}
+    function clave(d,com,j){var o=O[d][com][j];return o.p+'|'+o.c}
+    function veces(com,k){var n=0;for(var d=0;d<E.length;d++)if(tiene(E[d],com)&&clave(d,com,E[d][com])===k)n++;return n}
+    function es(d,com,S){return hay(O[d][com][E[d][com]],S)}
+    function mejor(d,com,S){var b=null,bv=null;O[d][com].forEach(function(o,j){if(!hay(o,S))return;var v=veces(com,clave(d,com,j))-(E[d][com]===j?1:0);if(b===null||v<bv){b=j;bv=v}});return b}
+    var hu=[];for(dd=0;dd<E.length;dd++)['Almuerzo','Cena'].forEach(function(com){if(tiene(E[dd],com))hu.push([dd,com])});
+    [[AZUL,META.azul],[MAR,META.pescado],[LEGV,META.legumbre]].forEach(function(z){var S=z[0],n=z[1];
+      function cuenta(){return hu.filter(function(h){return es(h[0],h[1],S)}).length}
+      while(cuenta()<n){var ok=false;for(var k=0;k<hu.length;k++){var d=hu[k][0],com=hu[k][1];if(fija[d+'|'+com]||es(d,com,S))continue;var j=mejor(d,com,S);if(j!==null){E[d][com]=j;fija[d+'|'+com]=1;ok=true;break}}if(!ok)break}
+      hu.filter(function(h){return es(h[0],h[1],S)}).slice(0,n).forEach(function(h){fija[h[0]+'|'+h[1]]=1})});   // sólo las justas para la meta
+    var SNK=['Desayuno','Media mañana','Merienda'];
+    for(dd=0;dd<E.length;dd++){
+      for(i=0;i<SNK.length;i++){c=SNK[i];var n=0;for(var k2 in E[dd])if(es(dd,k2,CALCIO))n++;if(n>=META.calcio)break;if(!tiene(E[dd],c)||es(dd,c,CALCIO))continue;var j=mejor(dd,c,CALCIO);if(j!==null)E[dd][c]=j}
+      for(i=0;i<SNK.length;i++){c=SNK[i];if(tiene(E[dd],c)&&es(dd,c,CALCIO)){E[dd][c]=mejor(dd,c,CALCIO);fija[dd+'|'+c]=1}}
+      for(var k3 in E[dd])if(es(dd,k3,CALCIO))fija[dd+'|'+k3]=1}   // lo que da el calcio del día sólo rota por otra con calcio
+    var coms=[];semana.forEach(function(d){d.forEach(function(x){if(x[1].length&&coms.indexOf(x[0])<0)coms.push(x[0])})});
+    var G4=[AZUL,MAR,LEGV,CALCIO];
+    coms.forEach(function(com){for(var d=0;d<E.length;d++){if(!tiene(E[d],com))continue;
+      function antes(j){var k=clave(d,com,j),n=0;for(var d2=0;d2<d;d2++)if(tiene(E[d2],com)&&clave(d2,com,E[d2][com])===k)n++;return n}
+      if(antes(E[d][com])>=2){var cur=O[d][com][E[d][com]],pide=fija[d+'|'+com]?G4.filter(function(S){return hay(cur,S)}):[];   // fijada: sólo por otra que cumpla lo mismo
+        for(var j=0;j<O[d][com].length;j++)if(antes(j)<2&&pide.every(function(S){return hay(O[d][com][j],S)})){E[d][com]=j;break}}}});
+    return E}
+  /* ---------- «Cocinar y guardar» (Salva, 10 dic, D-392), como alimentos2: GUARDA, reparte, rellena_lote, plan_lote, lote [C] ----------
+     Horas de nevera: FSA, 48 h lo cocinado y 24 h el arroz. dia = {gap: días desde el día de cocinar, finde: sábado o domingo} */
+  var NEV=48,NEV_ARROZ=24,HORA={'Desayuno':8,'Media mañana':11,'Almuerzo':14,'Merienda':17,'Cena':21},HORA_COCINA=17,MIN_DIA=10,VCRUDA=[0,5],
+    VGUARDA=['T',NEV,1,'salteada, al vapor o al horno'],TANDAS=[[2,2],[3,2],[2,3],[3,3],[4,3],[3,4],[4,4]],
+    GUARDA={pollo:['T',NEV,1,'a la plancha o al horno'],pavoa:['T',NEV,1,'a la plancha o al horno'],carne:['T',NEV,1,'salteada o guisada'],bistec:['T',NEV,1,'a la plancha, sin pasarlo'],
+      lomo:['T',NEV,1,'a la plancha o al horno'],solom:['T',NEV,1,'al horno, entero, y en rodajas al enfriar'],
+      salmon:['T',NEV,0,'al horno'],blanco:['T',NEV,0,'al horno o a la plancha'],merluza:['T',NEV,0,'al horno o a la plancha'],tilapia:['T',NEV,0,'al horno o a la plancha'],gamba:['T',NEV,0,'salteados'],
+      atun:['N'],sardina:['N'],huevo:['D'],clara:['D'],
+      tofu:['T',NEV,1,'a la plancha, en dados'],tempeh:['T',NEV,1,'a la plancha'],seitan:['T',NEV,1,'a la plancha'],soya:['T',NEV,1,'guisada'],
+      arroz:['T',NEV_ARROZ,1,'hervido'],arrozi:['T',NEV_ARROZ,1,'hervido'],fideos:['T',NEV_ARROZ,0,'hervidos'],
+      pasta:['T',NEV,1,'hervida, al dente'],pastasg:['T',NEV,0,'hervida'],pastal:['T',NEV,0,'hervida'],quinoa:['T',NEV,1,'hervida'],
+      papa:['T',NEV,0,'hervida o al vapor'],camote:['T',NEV,1,'al horno o hervido'],yuca:['T',NEV,1,'hervida'],pverde:['T',NEV,1,'hervido'],pmad:['T',NEV,1,'al horno'],maiz:['T',NEV,1,'hervido'],
+      lenteja:['T',NEV,1,'de bote: escurrir y enjuagar'],frijol:['T',NEV,1,'de bote: escurrir y enjuagar'],garbanzo:['T',NEV,1,'de bote: escurrir y enjuagar'],alubia:['T',NEV,1,'de bote: escurrir y enjuagar'],
+      arveja:['T',NEV,1,'hervidas'],pan:['N'],tortilla:['N'],arepa:['D']},
+    FRESCO=['bistec','blanco','carne','gamba','lomo','merluza','pavoa','pollo','salmon','solom','tilapia'],
+    LOTE_META=[[AZUL,2],[MAR,3],[LEGV,4]];
+  function guarda(k){return Object.prototype.hasOwnProperty.call(GUARDA,k)?GUARDA[k]:['N']}   // lo que no está (fruta, aguacate, lácteos…) se añade ese día
+  function horas(dia,com){return dia.gap*24+HORA[com]-HORA_COCINA}
+  function esTaper(dia){return dia.gap>=1&&!dia.finde}
+  function clase(pl,k){return k==='verdura'?(pl.v>=0&&VCRUDA.indexOf(pl.v)<0?VGUARDA:['N']):guarda(k)}
+  function reparte(pl,dia,com){var h=horas(dia,com),tp=esTaper(dia),Ts=[],uno=null,out=[];
+    pl.r.forEach(function(x){if(x[0]!=='agua'&&x[0]!=='aceite'&&clase(pl,x[0])[0]==='T')Ts.push(clase(pl,x[0]))});
+    uno=!tp?'dia':Ts.every(function(g){return h<=g[1]})?'nevera':Ts.every(function(g){return g[2]})?'cong':null;
+    pl.r.forEach(function(x){var k=x[0],g;if(k==='agua')return;g=clase(pl,k);
+      out.push([k,x[1],k==='aceite'?'aceite':g[0]==='N'?'tal':g[0]==='D'?'dia':uno||(h<=g[1]?'nevera':g[2]?'cong':'dia')])});
+    return out}
+  function bases(pl){var b=[];pl.r.forEach(function(x){if(guarda(x[0])[0]==='T'&&BOTE.indexOf(x[0])<0&&b.indexOf(x[0])<0)b.push(x[0])});return b.sort()}
+  function guardaTodo(T,pl,dia,com){return reparte(pl,dia,com).every(function(x){return x[2]!=='dia'||(T.MIN[x[0]]||2)<=MIN_DIA})}
+  function combis(l,s){var out=[];(function va(i,acc){if(acc.length===s){out.push(acc.slice());return}for(var j=i;j<l.length;j++){acc.push(l[j]);va(j+1,acc);acc.pop()}})(0,[]);return out}   // como itertools.combinations
+  function hay2(x,S){return x.r.some(function(y){return S.indexOf(y[0])>-1})}
+  function opc(semana,d,c){for(var i=0;i<semana[d].length;i++)if(semana[d][i][0]===c)return semana[d][i][1];return null}
+  function cuentaL(semana,E,S){var n=0;E.forEach(function(e,d){['Almuerzo','Cena'].forEach(function(c){if(Object.prototype.hasOwnProperty.call(e,c)&&hay2(opc(semana,d,c)[e[c]],S))n++})});return n}
+  function repesL(semana,E){var v={},n=0;E.forEach(function(e,d){Object.keys(e).forEach(function(c){var o=opc(semana,d,c)[e[c]],k=c+'|'+o.p+'|'+o.c;v[k]=(v[k]||0)+1})});Object.keys(v).forEach(function(k){n+=Math.max(0,v[k]-2)});return n}
+  /* semana: como en rellena; dias: un {gap, finde} por día; fijo: {'día|comida': índice} lo elegido a mano, que se queda. Devuelve {E, bases} (bases null: no hubo manera, E de rellena) */
+  var LOTE_MAX=250;   // parejas de bases que se prueban como mucho, como alimentos2.LOTE_MAX [C]
+  function rellenaLote(T,semana,dias,fijo){fijo=fijo||{};var N=semana.length,OP={},base={},tap=[],ok={},BS={},d,i;
+    function key(d,c){return d+'|'+c}
+    for(d=0;d<N;d++)semana[d].forEach(function(x){var c=x[0],L=x[1],k=key(d,c);OP[k]=L;base[k]=Object.prototype.hasOwnProperty.call(fijo,k)?[fijo[k]]:L.map(function(_,j){return j});
+      if((c==='Almuerzo'||c==='Cena')&&L.length&&esTaper(dias[d]))tap.push([d,c,k])});
+    function corre(idx){var sem2=semana.map(function(dd,d){return dd.map(function(x){return [x[0],idx[key(d,x[0])].map(function(j){return x[1][j]})]})});
+      return rellena(sem2).map(function(e,d){var o={};Object.keys(e).forEach(function(c){o[c]=idx[key(d,c)][e[c]]});return o})}
+    var E0=corre(base),meta=LOTE_META.map(function(z){return Math.min(z[1],cuentaL(semana,E0,z[0]))}),r0=repesL(semana,E0);
+    tap.forEach(function(s){ok[s[2]]=base[s[2]].filter(function(j){return guardaTodo(T,OP[s[2]][j],dias[s[0]],s[1])})});
+    tap=tap.filter(function(s){return ok[s[2]].length});   // sin ninguna opción que se guarde entera: se cocina ese día
+    tap.forEach(function(s){BS[s[2]]={};ok[s[2]].forEach(function(j){BS[s[2]][j]=bases(OP[s[2]][j])})});
+    var fb=[];tap.forEach(function(s){if(Object.prototype.hasOwnProperty.call(fijo,s[2]))BS[s[2]][fijo[s[2]]].forEach(function(k){if(fb.indexOf(k)<0)fb.push(k)})});
+    var todas=[];tap.forEach(function(s){ok[s[2]].forEach(function(j){BS[s[2]][j].forEach(function(k){if(todas.indexOf(k)<0)todas.push(k)})})});
+    todas=todas.filter(function(k){return fb.indexOf(k)<0});
+    var bp=todas.filter(function(k){return T.P.Almuerzo.indexOf(k)>-1}),bc=todas.filter(function(k){return T.P.Almuerzo.indexOf(k)<0}),mejor=null,visto={},n=0;
+    function sub(l,k){var out=[];for(var i=0;i<=Math.min(k,l.length);i++)out=out.concat(combis(l,i));return out}
+    function menor(a,b){for(var i=0;i<a.length;i++){if(a[i]<b[i])return true;if(a[i]>b[i])return false}return false}
+    for(var t=0;t<TANDAS.length;t++){var X=sub(bp,TANDAS[t][0]),Y=sub(bc,TANDAS[t][1]);
+      for(var xi=0;xi<X.length;xi++)for(var yi=0;yi<Y.length;yi++){var B0=X[xi].concat(Y[yi]),kb=B0.slice().sort().join('|');if(visto[kb]||n>=LOTE_MAX)continue;visto[kb]=1;
+        var B=B0.concat(fb),idx={},vale=true;for(var k in base)idx[k]=base[k];
+        for(i=0;i<tap.length;i++){var s=tap[i];idx[s[2]]=ok[s[2]].filter(function(j){return BS[s[2]][j].every(function(b){return B.indexOf(b)>-1})});if(!idx[s[2]].length){vale=false;break}}
+        if(!vale)continue;n++;var E=corre(idx),falta=0;
+        LOTE_META.forEach(function(z,q){falta+=Math.max(0,meta[q]-cuentaL(semana,E,z[0]))});
+        var nota=[falta,Math.max(0,repesL(semana,E)-r0),tap.reduce(function(a,s){return a+E[s[0]][s[1]]},0)];
+        if(!mejor||menor(nota,mejor[0]))mejor=[nota,E]}
+      if((mejor&&mejor[0][0]===0&&mejor[0][1]===0)||n>=LOTE_MAX)break}   // ya cumple: no hace falta cocinar más cosas
+    if(!mejor)return {E:E0,bases:null};
+    var us=[];tap.forEach(function(s){BS[s[2]][mejor[1][s[0]][s[1]]].forEach(function(k){if(us.indexOf(k)<0)us.push(k)})});
+    return {E:mejor[1],bases:us.sort()}}
+  /* los platos elegidos, por día [[comida, plato]]; en los días de recipiente, dos verduras cocinadas que se alternan (la ensalada se queda) [C] */
+  function planLote(T,semana,E,dias,F,gustaV){var vv=verduras(T,F||[],gustaV||[]).filter(function(i){return VCRUDA.indexOf(i)<0}).slice(0,2),n=0;
+    return E.map(function(e,d){var fila=[];semana[d].forEach(function(x){var c=x[0];if(!Object.prototype.hasOwnProperty.call(e,c))return;var y=x[1][e[c]];
+      if((c==='Almuerzo'||c==='Cena')&&esTaper(dias[d])&&vv.length&&y.v>=0&&VCRUDA.indexOf(y.v)<0){var z={};for(var k in y)z[k]=y[k];z.v=vv[n%vv.length];n++;y=z}
+      fila.push([c,y])});return fila})}
+  /* qué cocinar y dónde va cada comida: plan = por día [[comida, plato]] (a mano o con cualquier botón). Como alimentos2.lote */
+  function lote(T,plan,dias){var com=[],pse=[],nrec={};
+    plan.forEach(function(fila,d){fila.forEach(function(x){var c=x[0],y=x[1];if(c!=='Almuerzo'&&c!=='Cena')return;var R=reparte(y,dias[d],c);
+      function g(w){return R.filter(function(z){return z[2]===w}).map(function(z){return [z[0],z[1]]})}
+      var gu=g('nevera').concat(g('cong'));com.push({d:d,c:c,y:y,nevera:g('nevera'),cong:g('cong'),dia:g('dia'),tal:g('tal'),aceite:R.reduce(function(a,z){return a+(z[2]==='aceite'?z[1]:0)},0)});
+      if(gu.length){pse.push({it:y.it,r:gu,v:y.v===undefined?-1:y.v});gu.forEach(function(z){var k=z[0]==='verdura'?'v:'+y.v:z[0];nrec[k]=(nrec[k]||0)+1})}})});
+    var co=compra(T,pse).map(function(f){var k=f[0];return {f:f,rec:nrec[k],min:BOTE.indexOf(k)>-1?0:(k in T.MIN?T.MIN[k]:null),como:(k.indexOf('v:')===0?VGUARDA:guarda(k))[3]}});   // min: 0 de bote, null la verdura
+    co=co.map(function(z,i){return [z,i]}).sort(function(a,b){return ((b[0].min||0)-(a[0].min||0))||(a[1]-b[1])}).map(function(z){return z[0]});   // primero lo que más tarda
+    return {cocina:co,aceite:com.reduce(function(a,x){return a+(x.nevera.length||x.cong.length?x.aceite:0)},0),comidas:com}}
+  /* ---------- seguimiento (entrega D): gemela de motor_alimentacion2.banda, tendencia y seguimiento. La propuesta de ajuste para el panel de Salva;
+     NUNCA se aplica sola (D1). Fechas 'AAAA-MM-DD'. Mismos números y mismos textos que Python (herramientas/prueba_seguimiento_js.py) ---------- */
+  var KG_KCAL={M:6804,H:6119},TOPE_DEF=500,SIGUIO_BIEN='casi_todo';
+  function segBanda(obj,imc,sexo,peso,def){var B={grasa:imc>=25?[-1.0,-.5]:[-.7,-.3],rendir_definir:[-.7,-.3],recomposicion:[-.3,0],musculo:[.25,.5]},
+    b=(Object.prototype.hasOwnProperty.call(B,obj)?B[obj]:[-.25,.25]).slice(),kg=Object.prototype.hasOwnProperty.call(KG_KCAL,sexo)?KG_KCAL[sexo]:6804;
+    if(def&&peso)b=[Math.min(b[0],-def*7/kg/peso*100),b[1]<0?b[1]:-.1];return b}
+  function segTendencia(P){var n=P.length,mx=0,my=0,sxx=0,sxy=0,i;for(i=0;i<n;i++)mx+=P[i][0];mx/=n;for(i=0;i<n;i++)my+=P[i][1];my/=n;
+    for(i=0;i<n;i++)sxx+=(P[i][0]-mx)*(P[i][0]-mx);for(i=0;i<n;i++)sxy+=(P[i][0]-mx)*(P[i][1]-my);return [sxx?sxy/sxx:0,my]}
+  function segDia(x){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(x));return Date.UTC(+m[1],+m[2]-1,+m[3])/864e5}
+  function segIso(n){return new Date(n*864e5).toISOString().slice(0,10)}
+  function segF(x,d,mas){var s=x.toFixed(d);if((x<0||Object.is(x,-0))&&s.charAt(0)!=='-')s='-'+s;return (mas&&s.charAt(0)!=='-'?'+':'')+s}
+  function seguimiento(p,pesos,semanas,inicio,cambios,senales,bascula,medidas){
+    semanas=semanas||[];cambios=cambios||[];senales=senales||[];medidas=medidas||[];if(bascula===undefined)bascula=true;
+    var al=p.altura/100,imc=p.peso/(al*al),bd=segBanda(p.objetivo,imc,p.sexo===undefined?'M':p.sexo,p.peso,p.deficit_kcal),th=imc<25?-.75:-1.15;
+    var sen=senales.slice();semanas.slice(-4).forEach(function(w){(w.senales||[]).forEach(function(z){sen.push(z)})});
+    var R={banda:bd,revision_si_baja_mas_de:-th,ritmo:null,ventana:null,pesadas:0,kcal:0,bloqueos:[]};
+    function fin(ac,mo,kc,ex){R.accion=ac;R.motivo=mo;R.kcal=kc||0;if(ex)for(var z in ex)R[z]=ex[z];return R}
+    if(!bascula||!pesos||!pesos.length){if(sen.length)return fin('revision','señales: '+sen.join(', '));
+      return fin('sin bascula','sin báscula: el motor no propone kcal; decide Salva con la cintura, las escalas y la fuerza [C, decisión 2]')}
+    var P=pesos.map(function(x){return [segDia(x[0]),+x[1]]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}),ult=P[P.length-1][0],ini=inicio?segDia(inicio):P[0][0],dias=ult-ini,v,V;
+    [28,42].some(function(w){v=w;V=P.filter(function(x){return ult-x[0]<w}).map(function(x){return [x[0]-ult,x[1]]});return V.length>=12});
+    var ds=V.map(function(x){return x[0]}),span=Math.max.apply(null,ds)-Math.min.apply(null,ds);R.ventana=v;R.pesadas=V.length;R.semana=Math.floor(dias/7)+1;
+    if(V.length<4||span<14){if(sen.length)return fin('revision','señales: '+sen.join(', '));return fin('falta','hacen falta 4 pesadas o más en 2 semanas o más (hay '+V.length+' en '+span+' días) [C]')}
+    var tn=segTendencia(V),r=tn[0]*7/tn[1]*100;R.ritmo=r;
+    var cin=medidas.filter(function(x){return x.cintura}).map(function(x){return [segDia(x.fecha),x.cintura]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).filter(function(x){return ult-x[0]<=v}),
+      dc=cin.length>=2?cin[cin.length-1][1]-cin[0][1]:null;R.cintura_cm=dc;
+    if(sen.length)return fin('revision','señales: '+sen.join(', ')+' · ningún recorte; habla Salva [F] 40-d30',0,{sugerencia:r<bd[0]-.15?'subir':null});
+    if(r<th)return fin('revision','baja '+segF(-r,2)+' % por semana, más de '+segF(-th,2)+': habla Salva'+(dias<21?' (pueden ser agua y glucógeno de los primeros días [F] 43-d19)':''),0,{sugerencia:'subir 100-200'});
+    var up=bd[0]-r,down=r-bd[1],pronto=span<21||dias<21,rr=segF(r,2,1),bb=segF(bd[0],2,1)+' a '+segF(bd[1],2,1);
+    if(up>.15&&(!pronto||bd[0]>-.3))return fin('subir','ritmo '+rr+' % por semana, más rápido que la banda '+bb,up<=.35?100:200);
+    if(pronto)return fin('pronto','menos de 3 semanas de datos: sólo se miran las señales (ritmo '+rr+' % por semana) [C, decisión 2]');
+    if(down<=.15)return fin('sin cambio','ritmo '+rr+' % por semana, dentro de la banda '+bb+' (o a menos de 0,15)');
+    var k=-(down<=.35?100:150);
+    if(dc!==null&&dc<=-1&&bd[1]<=0)return fin('sin cambio','el peso va lento pero la cintura bajó '+segF(-dc,1)+' cm: una meseta de peso no es una meseta de grasa [F] 44-d11');
+    if(dias<28)R.bloqueos.push('menos de 28 días desde el inicio');
+    var rec=cambios.filter(function(c){return (c.kcal||0)<0}).map(function(c){return segDia(c.fecha)}),ur=rec.length?Math.max.apply(null,rec):null;
+    if(ur!==null&&ult-ur<28)R.bloqueos.push('menos de 28 días desde el último recorte ('+segIso(ur)+')');
+    if(R.bloqueos.length)return fin('sin cambio','ritmo '+rr+' % por semana, más lento que la banda; no se recorta todavía: '+R.bloqueos.join('; '));
+    if(semanas.slice(-4).filter(function(w){return w.siguio===SIGUIO_BIEN}).length<3)return fin('arreglar el plan','ritmo '+rr+' % por semana, más lento que la banda, pero no dijo «casi todo» en 3 de las últimas 4 semanas: se arregla el plan (platos, horarios, fin de semana), no las kcal [C, decisión 2]');
+    var kc=p.kcal+cambios.reduce(function(a,c){return a+(c.kcal||0)},0),E=p.gasto,tope=null;
+    if(kc+k<p.suelo){k=-Math.floor(Math.max(0,kc-p.suelo)/10)*10;tope='el suelo'}
+    if(E&&!p.deficit_kcal&&E-(kc+k)>TOPE_DEF){k=-Math.floor(Math.max(0,TOPE_DEF-(E-kc))/10)*10;tope='el tope de '+TOPE_DEF+' kcal de déficit [F]'}
+    if(k>=0)return fin('sin cambio','más lento que la banda, pero no se puede recortar: ya está en '+tope);
+    return fin('bajar','ritmo '+rr+' % por semana, más lento que la banda '+bb+'; siguió casi todo'+(tope?' (recorte limitado por '+tope+')':''),k)}
+  return {seguimiento:seguimiento,segBanda:segBanda,segTendencia:segTendencia,rellenaLote:rellenaLote,planLote:planLote,lote:lote,reparte:reparte,horas:horas,esTaper:esTaper,GUARDA:GUARDA,FRESCO:FRESCO,simple:simple,ingredientes:ingredientes,rellena:rellena,cuenta:cuenta,diaPara:diaPara,esLarga:esLarga,sesionKcal:sesionKcal,reparto:reparto,objPostre:objPostre,postre:postre,objetivo:objetivo,minutos:minutos,fuera:fuera,platos:platos,verduras:verduras,verduraLarga:verduraLarga,titulo:titulo,macros:macros,ajusta:ajusta,cuadra:cuadra,cambios:cambios,quita:quita,medida:medida,plato:plato,compra:compra,conPolvo:conPolvo,polvoOk:polvoOk}})();
+const ALI = {cli: '', d: null, leyendo: false, err: '', gen: 0, listaErr: '', listaLee: false, prop: {}, gm: 'grasa_pct'};
+const ALI_N = {"yogur":"yogur griego","skyr":"skyr","quesof":"queso fresco batido","requeson":"requesón","leche":"leche semidescremada","whey":"proteína en polvo","avena":"avena","pan":"pan integral","tortilla":"tortilla de maíz","wrap":"wrap","platano":"plátano","fruta":"fruta","rojos":"frutos rojos","miel":"miel","huevo":"huevo","clara":"clara de huevo","pavo":"pavo","aguacate":"aguacate","mani":"crema de maní","nuez":"nueces","pollo":"pollo","carne":"carne magra","salmon":"salmón","blanco":"pescado blanco","atun":"atún","gamba":"camarones","lomo":"lomo","arroz":"arroz","pasta":"pasta","quinoa":"quinoa","papa":"papa","camote":"camote (batata)","lenteja":"lentejas","frijol":"frijoles","verdura":"verdura o ensalada","aceite":"aceite de oliva","pavoa":"pavo","bistec":"bistec","solom":"lomito de cerdo","merluza":"merluza","tilapia":"tilapia","sardina":"sardinas","jamonc":"jamón cocido","jamons":"jamón serrano","quesofr":"queso fresco","mozza":"mozzarella","cottage":"cottage","cottagel":"cottage bajo en lactosa","tofu":"tofu","tempeh":"tempeh","seitan":"seitán","soya":"soya texturizada","edamame":"edamame","arrozi":"arroz integral","pastasg":"pasta sin gluten","pastal":"pasta de lenteja","fideos":"fideos de arroz","panb":"pan blanco","pansg":"pan sin gluten","arepa":"arepa","yuca":"yuca","pverde":"plátano verde","pmad":"plátano maduro","maiz":"maíz","garbanzo":"garbanzos","alubia":"frijoles blancos","arveja":"arvejas","mango":"mango","papaya":"papaya","pina":"piña","durazno":"durazno","almendra":"almendras","aceituna":"aceitunas","linaza":"semillas de linaza molida","manicr":"maní","soyab":"bebida de soya natural","agua":"agua"};                                          // los nombres de los alimentos (alimentacion-datos.json, CORTO)
 const ALI_MODO = {pronto: 'Pronto', aviso: 'Con aviso', entrada: 'Sin aviso'};
 const ALI_VE = {pronto: 've «Muy pronto»', aviso: 've el cuestionario, con un aviso al abrir', entrada: 've el cuestionario, sin aviso'};
 const ALI_EST = {plan: 'Plan listo para ver', revision: 'Hablar antes', falta: 'Falta información'};
@@ -1812,12 +2267,33 @@ const ALI_HAMBRE = {manana: 'Mañana', mediodia: 'Mediodía', tarde: 'Tarde', no
 const ALI_TIEMPO = {rapido: 'Menos de 15 min', medio: '15-30 min', largo: 'Más de 30 min'};
 const ALI_MER = {si: 'Sí, casi todos los días', a_veces: 'Algunos días sí y otros no', podria: 'No suelo, pero podría hacerlo', no: 'No, prefiero hacer tres comidas'};   // v5.81: «¿Sueles merendar?»
 const ALI_COM = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'];
-/* Lo mismo que mira herramientas/plan_alimentacion.py. */
+/* Lo mismo que mira herramientas/plan_alimentacion.py. Fase 4 (D-383): en el cuestionario nuevo, embarazo y regla por separado y sólo a mujeres, en vez de «ciclo»
+   (que sigue valiendo en las respuestas de antes). Las señales se llaman «embarazo» (embarazo o lactancia) y «regla»: así salen en plan.no_aplican (PANEL). */
 const ALI_CUIDA = [['enfermedad_medicacion', 'Enfermedad diagnosticada o medicación'], ['ciclo', 'Embarazo, lactancia o más de 3 meses seguidos sin regla'], ['relacion_comida', 'Relación difícil con la comida, el peso o contar calorías'], ['mareos', 'Mareos, desmayos o un cansancio que no se va'], ['hueso', 'Fractura o lesión de hueso por estrés']];
-const ALI_NOAP = ALI_CUIDA.map(x => x[0]).concat('alergia');   // v5.81: las claves que puede llevar plan.no_aplican (las de plan_alimentacion.py PANEL)
-const ALI_ALER = {'frutos secos': 'frutos', 'mani': 'maní', 'leche': 'leche', 'huevo': 'huevo', 'pescado': 'pescado', 'mariscos': 'crustáceos', 'soya': 'soya', 'gluten o celiaquia': 'gluten'};
+const ALI_CUIDA4 = [['embarazo', 'Embarazo o lactancia'], ['regla', 'La regla: sin ella y sin saber por qué, o más de 3 meses']];
+const ALI_NOAP = ALI_CUIDA.concat(ALI_CUIDA4).map(x => x[0]).concat('alergia');   // v5.81: las claves que puede llevar plan.no_aplican (las de plan_alimentacion.py PANEL)
+const ALI_ALER = {'frutos secos': 'frutos', 'mani': 'maní', 'leche': 'leche', 'huevo': 'huevo', 'pescado': 'pescado', 'mariscos': 'crustáceos', 'soya': 'soya', 'gluten o celiaquia': 'gluten', 'sesamo': 'sésamo', 'sesamo (ajonjoli)': 'sésamo', 'ajonjoli': 'sésamo'};   // fase 4: el sésamo (como ALER de plan_alimentacion.py)
+/* fase 4: lo que sale de las respuestas nuevas */
+const ALI_PAIS = {AR: 'Argentina', CL: 'Chile', CO: 'Colombia', ES: 'España', US: 'Estados Unidos', MX: 'México', PE: 'Perú', VE: 'Venezuela'};
+const ALI_PESA = {diario: 'Casi todos los días', semanal: 'Una vez por semana', no: 'Prefiere no pesarse'};
+const ALI_FIJ = {pilates: 'Pilates o yoga', caminar: 'Caminar', cardio: 'Bici, elíptica o nadar, suave', deporte: 'Tenis, pádel, fútbol u otro deporte', baile: 'Baile', correr: 'Correr por su cuenta', pesas: 'Pesas por su cuenta', otra: 'Otra'};
+const ALI_DSEM = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const ALI_CINT = {torax: 'Tórax', brazo: 'Brazo', cintura: 'Cintura', cadera: 'Cadera (glúteo)', muslo: 'Muslo', pantorrilla: 'Pantorrilla'};
+/* La regla (cuestionario nuevo), como plan_alimentacion.py: menopausia con 45 o más → sale el plan y «confírmalo»; con menos, para. «No sé» o más de 3 meses: para.
+   Anticonceptivo: no para, salvo con mareos, una fractura por estrés o una relación difícil con la comida; si no, «pregúntale». {sen: texto o '', ojo: texto o ''} */
+function aliRegla(cu, edad){
+  const r = pl(cu.regla), otras = ['relacion_comida', 'mareos', 'hueso'].some(k => aliSi(cu[k]));
+  if(/menopaus/.test(r)) return aliNum(edad) && edad >= 45 ? {sen: '', ojo: 'Menopausia declarada (12 meses o más sin regla y sin anticonceptivos hormonales): confírmalo'} : {sen: 'Menopausia con menos de 45 años (o sin edad)', ojo: ''};
+  if(/no se|3 meses/.test(r)) return {sen: String(cu.regla), ojo: ''};
+  if(/anticoncep/.test(r)) return otras ? {sen: 'Sin regla por un anticonceptivo, con otras señales', ojo: ''} : {sen: '', ojo: 'No tiene la regla por un anticonceptivo: pregúntale en la llamada'};
+  return {sen: '', ojo: ''};
+}
+/* Lo de salud que tiene que contestar: el formato de antes (con «ciclo») o el nuevo (sin él; embarazo y regla, sólo a mujeres) */
+const aliCuidaDe = (cu, t) => Object.keys(cu).length && !('ciclo' in cu) ? ALI_CUIDA.filter(x => x[0] !== 'ciclo').concat(t.sexo === 'M' ? ALI_CUIDA4 : []) : ALI_CUIDA;
 const ALI_MOT = {enfermedad: 'enfermedad o medicación', regla_90: 'embarazo, lactancia o más de 3 meses sin regla', tca: 'relación difícil con la comida', mareos: 'mareos o cansancio que no se va', osea: 'lesión de hueso por estrés', alergia: 'alergia', perdida_no_buscada: 'pérdida de peso no buscada'};
-const ALI_CHIPS = {'comes.digestion': ['no', 'hinchazon', 'ardor o reflujo', 'estrenimiento', 'diarrea'], 'no.cae_mal': ['lacteos', 'gluten', 'legumbres', 'huevo', 'picante', 'cafe'], 'no.alergias': ['no'].concat(Object.keys(ALI_ALER)),
+const ALI_CHIPS = {'comes.digestion': ['no', 'hinchazon', 'retengo liquidos', 'gases', 'la comida me pesa', 'ardor o reflujo', 'estrenimiento', 'diarrea'], 'no.cae_mal': ['lacteos', 'gluten', 'legumbres', 'huevo', 'picante', 'cafe'], 'no.alergias': ['no'].concat(Object.keys(ALI_ALER)),
+  'cuidarte.embarazo': ['no', 'embarazada', 'dando el pecho'], 'cuidarte.regla': ['si', 'no, por menopausia: 12 meses o mas sin regla y sin anticonceptivos hormonales', 'no, por un anticonceptivo', 'no, y no se por que', 'hace mas de 3 meses que no me viene'],
+  'cuidarte.alcohol': ['nada', '1 a 3', '4 a 7', 'mas de 7'], 'cuidarte.alcohol_dias': ['entre semana', 'el fin de semana', 'los dos'], 'cuidarte.tabaco': ['no', 'a veces', 'a diario'],
   'tu.peso3m': ['bajo', 'igual', 'subio'], 'buscas.tiempo_fuerza': ['menos de 1 ano', '1-3 anos', 'mas de 3'], 'dia.sueno': ['menos de 6', '6-7', '7-8', 'mas de 8'], 'comes.fuera': ['casi nunca', '1 a 3', '4 o mas'], 'comes.dieta_antes': ['no', 'si, por mi cuenta', 'si, con un profesional'],
   'cuidarte.enfermedad_medicacion': ['no', 'si'], 'cuidarte.ciclo': ['no', 'si', 'no aplica'], 'cuidarte.relacion_comida': ['no', 'si', 'prefiero hablarlo'], 'cuidarte.mareos': ['no', 'si'], 'cuidarte.hueso': ['no', 'si']};
 /* Las dietas que el motor entiende, también escritas a mano (DIETAS de plan_alimentacion.py). Cualquier otra: se come de todo y hay que mirarlo. aliDn: cómo las compara el motor (lo que no dice nada es «todo»). */
@@ -1829,7 +2305,7 @@ const ALI_GLU = ['arepa', 'avena', 'pan', 'panb', 'pasta', 'seitan', 'wrap'];
 const aliGluten = q => { const L = q.gluten === true ? [] : ALI_GLU.filter(k => aliL(q.no).indexOf(k) < 0); return {deja: L, mal: L.some(k => k !== 'avena' && k !== 'arepa')}; };
 /* «revisar» de la salida del motor: [etiqueta, de dónde sale]. «platos» y «gustos» no son algo sin filtrar (ALI_REVP): una comida que se queda sin ninguno y algo escrito en los gustos que no es un gusto. */
 const ALI_REV = {platos: ['Sin ningún plato', ''], alergia: ['Alergia', 'no.alergias_otra'], dieta: ['Dieta', 'no.dieta'], 'no le cae bien': ['Lo que no le cae bien', 'no.cae_mal_otra'], 'no le gusta': ['Lo que no le gusta', 'no.no_gusta'], gustos: ['En los gustos escribió algo que no es un gusto (no se suma)', ''],
-  polvo: ['Proteína en polvo (su etiqueta)', '']}, ALI_REVP = ['platos', 'gustos', 'polvo'];   // v5.83: «polvo» (plan_alimentacion.py, plan.polvo): tampoco es algo sin filtrar
+  polvo: ['Proteína en polvo (su etiqueta)', ''], peso: ['Peso: ¿lo puso en libras?', 'tu.peso']}, ALI_REVP = ['platos', 'gustos', 'polvo', 'peso'];   // v5.83: «polvo» (plan_alimentacion.py, plan.polvo): tampoco es algo sin filtrar · fase 4: «peso» (¿libras?), tampoco
 const ALI_SINP = /^([^:]+): NINGÚN plato\b/;
 /* v5.81: plan_alimentacion.py mira también los días sin merienda («sin merienda, Almuerzo: NINGÚN plato…», por el botón «Hoy no meriendo»). Lo que falla con merienda y sin ella sale
    una vez; lo que sólo falla sin ella, «Almuerzo (días sin merienda)». CRITERIO NUESTRO, de cómo se dice. */
@@ -1840,15 +2316,18 @@ const ALI_M = 'mano';
 const ALI_VN = {ensalada: 'ensalada', lechuga: 'lechuga', tomate: 'tomate', zanahoria: 'zanahoria', pepino: 'pepino', pimiento: 'pimiento', brocoli: 'brócoli', coliflor: 'coliflor', calabacin: 'calabacín', berenjena: 'berenjena', 'judias verdes': 'judías verdes', espinaca: 'espinaca', acelga: 'acelgas', champinon: 'champiñones', esparrago: 'espárragos', calabaza: 'calabaza', col: 'col', repollo: 'repollo'};
 /* Cada respuesta: [ruta, etiqueta, opciones | ALI_M (siempre escrita a mano) | unidad]. Lo que no esté aquí sale igual, al final. */
 const ALI_Q = [
-  ['Tú', [['tu.edad', 'Edad', 'años'], ['tu.altura', 'Altura', 'cm'], ['tu.peso', 'Peso', 'kg'], ['tu.sexo', 'Sexo', {M: 'Mujer', H: 'Hombre'}], ['tu.peso3m', 'Su peso en los últimos 3 meses'],
+  ['Tú', [['tu.edad', 'Edad', 'años'], ['tu.altura', 'Altura', 'cm'], ['tu.peso', 'Peso', 'kg'], ['tu.unidad', 'Lo puso en', {kg: 'kilos y centímetros', lb: 'libras, pies y pulgadas'}], ['tu.peso_escrito', 'Peso, como lo escribió', ALI_M], ['tu.altura_escrita', 'Altura, como la escribió', ALI_M],
+    ['tu.sexo', 'Sexo', {M: 'Mujer', H: 'Hombre'}], ['tu.pais', 'País', ALI_PAIS], ['tu.pais_otro', 'País (otro)', ALI_M], ['tu.peso3m', 'Su peso en los últimos 3 meses'],
     ['tu.medicion.grasa_pct', 'Grasa', '%'], ['tu.medicion.grasa_kg', 'Grasa', 'kg'], ['tu.medicion.musculo_pct', 'Músculo', '%'], ['tu.medicion.musculo_kg', 'Músculo', 'kg'], ['tu.medicion.maquina', 'Máquina', ALI_M], ['tu.medicion.fecha', 'Fecha de la medición']]],
-  ['Lo que buscas', [['buscas.objetivo', 'Objetivo', ALI_OBJ], ['buscas.objetivo_otra', 'Otro objetivo', ALI_M], ['buscas.fecha_importante', 'Competición o fecha', ALI_M], ['buscas.tiempo_fuerza', 'Tiempo entrenando fuerza']]],
-  ['Tu día', [['dia.trabajo', 'Fuera del entrenamiento', {sentado: 'Casi siempre sentada/o', de_pie: 'De pie o moviéndome', fisico: 'Trabajo físico'}], ['dia.pasos', 'Pasos al día', ''], ['dia.hora_entreno', 'Hora a la que entrena', ALI_M], ['dia.otra_actividad', 'Otra actividad', ALI_M], ['dia.sueno', 'Horas de sueño']]],
-  ['Cómo comes', [['comes.comidas', 'Comidas y horas', ALI_M], ['comes.merienda', 'Merienda', ALI_MER], ['comes.dia_normal', 'Un día normal', ALI_M], ['comes.fin_semana', 'El fin de semana', ALI_M], ['comes.tiempo', 'Tiempo para cada comida', ALI_TIEMPO],
+  ['Lo que buscas', [['buscas.objetivo', 'Objetivo', ALI_OBJ], ['buscas.objetivo_otra', 'Otro objetivo', ALI_M], ['buscas.fecha_importante', 'Competición o fecha', ALI_M], ['buscas.tiempo_fuerza', 'Tiempo entrenando fuerza'], ['buscas.peso_seguir', 'Cómo prefiere seguir su peso', ALI_PESA]]],
+  ['Tu día', [['dia.trabajo', 'Fuera del entrenamiento', {sentado: 'Casi siempre sentada/o', de_pie: 'De pie o moviéndome', fisico: 'Trabajo físico'}], ['dia.horas_pie', 'Horas de pie (día de trabajo)', 'h'], ['dia.horas_fisico', 'Horas de esfuerzo físico', 'h'], ['dia.dias_trabajo', 'Días por semana así', ''],
+    ['dia.pasos', 'Pasos un día sin entrenar', ''], ['dia.pasos_fuente', 'De dónde salen los pasos', {reloj: 'Reloj o teléfono', calculo: 'Lo calcula ella'}], ['dia.hora_entreno', 'Hora a la que entrena', ALI_M], ['dia.fijas_hay', 'Actividades fijas', {no: 'No', si: 'Sí'}], ['dia.fijas', 'Cuáles'],
+    ['dia.otra_actividad', 'Otra actividad', ALI_M], ['dia.sueno', 'Horas de sueño']]],
+  ['Cómo comes', [['comes.comidas', 'Comidas y horas', ALI_M], ['comes.merienda', 'Merienda', ALI_MER], ['comes.cuantas', 'Comidas que le gustaría hacer', {3: '3', 4: '4', 5: '5'}], ['comes.dia_normal', 'Un día normal', ALI_M], ['comes.fin_semana', 'El fin de semana', ALI_M], ['comes.tiempo', 'Tiempo para cada comida', ALI_TIEMPO],
     ['comes.cocina', 'Cómo cocina', {dia: 'Cada día', hecho: 'Dejo hecho para varios días', otro: 'Cocina otra persona', no: 'Casi no cocino', otra: 'Otra'}], ['comes.cocina_otra', 'Cómo cocina, otra', ALI_M], ['comes.fuera', 'Veces por semana que come fuera'], ['comes.bascula', 'Báscula de cocina'], ['comes.hambre', 'Más hambre', ALI_HAMBRE], ['comes.digestion', 'Digestión'], ['comes.dieta_antes', 'Dietas o planes antes'], ['comes.dieta_antes_que', 'Cuál, cuándo y cómo le fue', ALI_M]]],
   ['Lo que te gusta', [].concat(...ALI_COM.map(c => [['gusta.' + c + '.P', c + ': proteínas', ALI_N], ['gusta.' + c + '.P_otra', c + ': otras proteínas', ALI_M], ['gusta.' + c + '.C', c + ': carbohidratos', ALI_N], ['gusta.' + c + '.C_otra', c + ': otros carbohidratos', ALI_M]]), [['gusta.Verduras.V', 'Verduras y ensaladas', ALI_VN], ['gusta.Verduras.V_otra', 'Otras verduras', ALI_M]])],
   ['Lo que no', [['no.no_gusta', 'No le gusta o no quiere', ALI_M], ['no.cae_mal', 'No le cae bien'], ['no.cae_mal_otra', 'No le cae bien, otra', ALI_M], ['no.cae_mal_que', 'Qué le pasa', ALI_M], ['no.alergias', 'Alergias'], ['no.alergias_otra', 'Otra alergia', ALI_M], ['no.alergia_reaccion', 'Reacción', ALI_M], ['no.dieta', 'Dieta', ALI_DIETA], ['no.suplementos', 'Suplementos', ALI_M]]],
-  ['Para cuidarte', ALI_CUIDA.map(x => ['cuidarte.' + x[0], x[1]])]];
+  ['Para cuidarte', ALI_CUIDA.concat(ALI_CUIDA4).map(x => ['cuidarte.' + x[0], x[1]]).concat([['cuidarte.alcohol', 'Tragos de alcohol por semana'], ['cuidarte.alcohol_dias', 'Qué días toma'], ['cuidarte.tabaco', 'Fuma o vapea']])]];
 /* Arriba, primero lo que el motor no filtra solo; después, el resto. */
 const ALI_ORDEN = ['no.no_gusta', 'no.cae_mal', 'no.cae_mal_otra', 'no.cae_mal_que', 'no.dieta', 'no.suplementos', 'comes.digestion', 'buscas.objetivo_otra', 'buscas.fecha_importante', 'dia.otra_actividad'];
 
@@ -1922,9 +2401,12 @@ function aliGuarda(cli, accion, datos, msg, atras){
 /* ---- qué es señal, qué es alergia y qué está escrito a mano ---- */
 function aliMira(R, avisos){
   const t = aliEsO(R.tu) ? R.tu : {}, cu = aliEsO(R.cuidarte) ? R.cuidarte : {}, no = aliEsO(R.no) ? R.no : {}, c = aliEsO(R.comes) ? R.comes : {}, b = aliEsO(R.buscas) ? R.buscas : {}, sen = [], ojo = [];
-  const sin = ALI_CUIDA.filter(x => cu[x[0]] == null || cu[x[0]] === '');
+  const req = aliCuidaDe(cu, t), sin = req.filter(x => cu[x[0]] == null || cu[x[0]] === '');
   if(sin.length) sen.push({k: 'falta', t: 'Falta la parte de salud', r: sin.map(x => x[1]).join('; ')});
-  ALI_CUIDA.forEach(x => { if(aliSi(cu[x[0]])) sen.push({k: x[0], t: x[1], r: cu[x[0]] === true ? 'Sí' : String(cu[x[0]])}); });
+  req.forEach(x => { if(x[0] === 'regla'){ if(cu.regla == null || cu.regla === '') return; const g = aliRegla(cu, t.edad); if(g.sen) sen.push({k: 'regla', t: 'La regla', r: g.sen}); if(g.ojo) ojo.push(g.ojo); return; }
+    if(aliSi(cu[x[0]])) sen.push({k: x[0], t: x[1], r: cu[x[0]] === true ? 'Sí' : String(cu[x[0]])}); });
+  if(cu.alcohol && !/^(nada|no|0)$/.test(pl(cu.alcohol))) ojo.push('Alcohol: ' + String(cu.alcohol) + ' tragos por semana' + (cu.alcohol_dias ? ', ' + String(cu.alcohol_dias).toLowerCase() : '') + '. Háblalo sin juzgar');   // fase 4
+  if(cu.tabaco && pl(cu.tabaco) !== 'no') ojo.push('Fuma o vapea: ' + String(cu.tabaco).toLowerCase());
   const aler = aliL(no.alergias).filter(x => pl(x) !== 'no').map(x => ({t: String(x), mano: !ALI_ALER[pl(x)]})).concat(aliL(no.alergias_otra).filter(x => !aliNada(x) && !aliNada(aliTolera(x))).map(x => ({t: String(x), mano: true})));
   if(aler.length) sen.push({k: 'alergia', t: 'Alergia', r: aler.map(x => x.t).join(', ')});
   else if(!aliNada(aliTolera(no.alergia_reaccion))) sen.push({k: 'alergia', t: 'Alergia', r: 'escribió una reacción y no marcó ninguna: pregúntale'});
@@ -1954,7 +2436,7 @@ const ALI_DICE2 = /\basma\b|\basthma\b|\bahog|\bshock\b|\burgencias\b|\bhospital
 const ALI_COME = /\b(?:comer|comi|comio|comida|comiendo|probe|ate|eat|eating|after eating)\b/;
 const ALI_NIEGA = /\b(?:no|nunca|jamas) (?:soy|tengo|padezco|he tenido|he sido|tuve|fui)( ninguna?)? ?(?:alergi\w*|intoleran\w*|celiac\w*|vegan\w*|vegetarian\w*)( a nada)?|\bningun[ao]? (?:alergi|intoleran)\w*(?: conocid\w*)?|\bsin (?:alergias?|intolerancias?)(?: conocid\w*)?|\b(?:fui|era|deje de ser|solia ser|used to be|was)(?: \w+)? (?:vegan\w*|vegetarian\w*|pesc[ae]tarian\w*)|\bno (?:known )?allerg\w*|\bnot allergic|(?:don'?t|do not) have (?:any )?allerg\w*/g;
 /* Las palabras de alimentos del motor (FAM y ALERT de texto_libre.py, sin lookbehind): las pone monta_panel.py. Sin ellas, sólo cuenta el comer. */
-const ALI_COMIDA = new RegExp("\\b(?:hydrated textured soy|pescados? azul(?:es)?|tortilla de patatas?|habichuelas? verdes?|mantequilla de mani|tortillas? de trigo|tortilla de huevos?|leche de almendras?|crema de cacahuate|frutos? de cascara|pasta de lentejas?|tortillas? de maiz|tortilla de papas?|carnes? de chancho|carnes? de marrano|carnes? de ternera|pescados? blancos?|gluten-free pasta|whole-grain bread|gluten-free bread|tortilla francesa|tortilla espanola|proteina en polvo|carnes? de puerco|carnes? de vacuno|judias? blancas?|soya texturizada|soja texturizada|fideos? de arroz|pasta sin gluten|red lentil pasta|wholegrain bread|carnes? de cerdo|carnes? de pollo|porotos? verdes?|corn on the cob|bebida de avena|carnes? de vaca|aceite de oliva|judias? verdes?|frijoles verdes|frutos? secos?|frutas? secas?|bebida de soya|bebida de soja|arroz integral|pan sin gluten|sweet potatoes|green plantain|platano maduro|leche de arroz|leche de avena|cottage cheese|protein powder|carnes? de res|carnes? de ave|carnes? rojas?|camaron(?:es)?|crema de mani|peanut butter|leche de soya|leche de soja|rice noodles?|corn tortilla|platano macho|platano verde|ripe plantain|leche de vaca|leche de coco|protein shake|black beans?|white beans?|textured soy|lentil pasta|pan integral|sweet potato|cow.?s? milk|coconut milk|queso fresco|fresh cheese|carne molida|carne picada|langostinos?|strawberries|frutos rojos|frijol verde|green beans?|soy protein|white bread|egg whites?|almond milk|ground beef|minced beef|ojo de bife|crustaceos?|melocotones|blueberries|calabacines|chile dulce|bell pepper|champinones|cauliflower|swiss chard|vegetables?|tree nuts?|habichuela|soy beans?|brown rice|pan blanco|wheat wrap|corn arepa|mozzarella|cold cuts?|tenderloin|white fish|shell fish|strawberry|calabacita|cacahuate|cacahuete|soy sauce|soybeans?|soy drink|firm tofu|espagueti|spaghetti|omelette?|rice milk|deli meat|pork loin|solomillo|oily fish|mariscos?|shellfish|olive oil|pineapple|melocoton|blueberry|frambuesa|zanahoria|calabacin|zapallito|courgette|vainitas?|chauchas?|champinon|berenjena|aubergine|esparrago|asparagus|verduras?|vegetales|almendra|frijoles|garbanzo|chickpea|guisante|chicharo|legumbre|legumes?|soy milk|macarron|tortilla|porridge|potatoes|mandioca|plantain|oat milk|requeson|yoghourt|embutido|red meat|shrimps?|aguacate|frutilla|arandano|ensalada|jitomate|tomatoes|broccoli|zucchini|pimiento|pimenton|morrones|peppers?|espinaca|mushroom|cucumber|coliflor|eggplant|calabaza|lenteja|caraota|judias?|alverja|arverja|edamame|tostada|mazorca|oatmeal|boniato|cassava|platano|banano?|claras?|lactosa|lactose|cottage|ricotta|yogurt?|yoghurt|yogourt|yogurth|chicken|fiambre|lonchas|chancho|ternera|bacalao|pescado|seafood|sardina|sardine|merluza|tilapia|gambas?|prawns?|avocado|lechosa|durazno|manzana|naranja|citrico|berries|frutas?|lechuga|lettuce|brocoli|ejotes?|spinach|zapallo|pumpkin|repollo|cabbage|manies|peanut|nueces|nuezes|nueses|walnut|almond|lentil|frijol|frejol|poroto|beans?|hummus|alubia|arveja|tempeh|seitan|noodle|harina|choclo|quinoa|quinua|patata|potato|camote|batata|banana|guineo|cambur|lacteo|cheese|batido|turkey|puerco|vacuno|bistec|bifes?|salmon|aceite|papaya|orange|citrus|tomate|tomato|carrot|brecol|morron|pepino|acelga|auyama|squash|nuts?|peas?|arroz|pasta|fideo|bread|toast|trigo|wheat|flour|elote|arepa|avena|huevo|eggs?|leche|dairy|queso|honey|pollo|jamon|cerdo|steak|carne|palta|mango|anana|peach|apple|fresa|berry|fruit|salad|hongo|chard|ayote|mani|nuez|soya|soja|tofu|rice|wrap|maiz|corn|papa|yuca|milk|skyr|whey|miel|pavo|pork|lomo|vaca|beef|meat|fish|atun|tuna|hake|pina|pera|pear|mora|seta|pan|oat|ham|res|cod|oil|col)(?:e?s)?\\b|\\bleches?\\b(?! de (coco|almendra|arroz|avena|soya|soja))|lacte[oa]|casein|suero de leche|\\bmilk|dairy|\\bqueso|\\byogh?o?u?rt?h?|\\bskyr|\\bwhey|\\bcheese|mantequilla(?! de (mani|cacahu|almendra))|\\bbutter|\\bnata\\b|mozzarella|requeson|ricotta|\\bcottage|\\bbatido|proteina en polvo|protein (?:powder|shake)|\\bcrema\\b(?! de (mani|cacahu|almendra|avellan|calabac|calabaza|verdura|coco|zanahoria))|huevo|\\bclaras?\\b|\\beggs?\\b|\\begg whites?|mayonesa|\\bmayo\\b|tortilla (?:francesa|espanola|de papas?|de patatas?)|omelett?e?|pescado|\\bfish|salmon|\\batun|\\btuna|merluza|\\bhake|bacalao|\\bcod\\b|sardin|tilapia|anchoa|boqueron|trucha|\\btrout|lubina|dorada|seafood|marisc|crustac|gamba|camaron|langost|shrimp|shell ?fish|prawn|cangrejo|\\bcrabs?\\b|lobster|seafood|mejillon|almeja|calamar|pulpo|\\bostra|oyster|mussel|squid|\\bclams?\\b|soya|soja|tofu|tempeh|edamame|\\bsoy ?(?:milk|sauce|beans?|protein|allerg\\w*|drink)|\\bsoy\\s*(?:$|[,;.])|gluten|trigo|celia[cq]|coeliac|\\bwheat|cebada|centeno|\\bbarley|\\brye\\b|espelta|\\bspelt\\b|seitan|\\bharinas?\\b(?! de (maiz|arroz|garbanzo|almendra|avena|coco|yuca|mandioca))|\\bflour\\b|\\bmani\\b|\\bmanies\\b|cacahu|peanut|frutos? secos?|frutas? secas?|frutos? de cascara|\\bnuez\\b|\\bnue[czs]es\\b|\\bnuezes\\b|almendra|avellana|pistac|anacardo|macadamia|\\bnuts?\\b|almond|walnut|cashew|pecan|hazelnut|pecana");
+const ALI_COMIDA = new RegExp("\\b(?:hydrated textured soy|pescados? azul(?:es)?|tortilla de patatas?|habichuelas? verdes?|mantequilla de mani|tortillas? de trigo|tortilla de huevos?|leche de almendras?|crema de cacahuate|frutos? de cascara|pasta de lentejas?|tortillas? de maiz|tortilla de papas?|carnes? de chancho|carnes? de marrano|carnes? de ternera|pescados? blancos?|gluten-free pasta|whole-grain bread|gluten-free bread|tortilla francesa|tortilla espanola|proteina en polvo|carnes? de puerco|carnes? de vacuno|semillas? de lino|judias? blancas?|soya texturizada|soja texturizada|fideos? de arroz|pasta sin gluten|red lentil pasta|wholegrain bread|carnes? de cerdo|carnes? de pollo|porotos? verdes?|corn on the cob|bebida de avena|carnes? de vaca|aceite de oliva|judias? verdes?|frijoles verdes|frutos? secos?|frutas? secas?|bebida de soya|bebida de soja|arroz integral|pan sin gluten|sweet potatoes|green plantain|platano maduro|leche de arroz|leche de avena|cottage cheese|protein powder|carnes? de res|carnes? de ave|carnes? rojas?|camaron(?:es)?|crema de mani|peanut butter|leche de soya|leche de soja|rice noodles?|corn tortilla|platano macho|platano verde|ripe plantain|leche de vaca|leche de coco|protein shake|linaza molida|black beans?|white beans?|textured soy|lentil pasta|pan integral|sweet potato|cow.?s? milk|coconut milk|queso fresco|fresh cheese|carne molida|carne picada|langostinos?|strawberries|frutos rojos|frijol verde|green beans?|soy protein|white bread|egg whites?|almond milk|ground beef|minced beef|ojo de bife|crustaceos?|flax seeds?|melocotones|blueberries|calabacines|chile dulce|bell pepper|champinones|cauliflower|swiss chard|vegetables?|tree nuts?|habichuela|soy beans?|brown rice|pan blanco|wheat wrap|corn arepa|mozzarella|cold cuts?|tenderloin|white fish|shell fish|strawberry|calabacita|cacahuate|cacahuete|soy sauce|soybeans?|soy drink|firm tofu|espagueti|spaghetti|omelette?|rice milk|deli meat|pork loin|solomillo|oily fish|mariscos?|shellfish|aceitunas|flaxseeds|semillas?|olive oil|pineapple|melocoton|blueberry|frambuesa|zanahoria|calabacin|zapallito|courgette|vainitas?|chauchas?|champinon|berenjena|aubergine|esparrago|asparagus|verduras?|vegetales|almendra|frijoles|garbanzo|chickpea|guisante|chicharo|legumbre|legumes?|soy milk|macarron|tortilla|porridge|potatoes|mandioca|plantain|oat milk|requeson|yoghourt|embutido|red meat|shrimps?|aguacate|aceituna|flaxseed|frutilla|arandano|ensalada|jitomate|tomatoes|broccoli|zucchini|pimiento|pimenton|morrones|peppers?|espinaca|mushroom|cucumber|coliflor|eggplant|calabaza|lenteja|caraota|judias?|alverja|arverja|edamame|tostada|mazorca|oatmeal|boniato|cassava|platano|banano?|claras?|lactosa|lactose|cottage|ricotta|yogurt?|yoghurt|yogourt|yogurth|chicken|fiambre|lonchas|chancho|ternera|bacalao|pescado|seafood|sardina|sardine|merluza|tilapia|gambas?|prawns?|avocado|lechosa|durazno|manzana|naranja|citrico|berries|frutas?|lechuga|lettuce|brocoli|ejotes?|spinach|zapallo|pumpkin|repollo|cabbage|manies|peanut|nueces|nuezes|nueses|walnut|almond|lentil|frijol|frejol|poroto|beans?|hummus|alubia|arveja|tempeh|seitan|noodle|harina|choclo|quinoa|quinua|patata|potato|camote|batata|banana|guineo|cambur|lacteo|cheese|batido|turkey|puerco|vacuno|bistec|bifes?|salmon|olivas|olives|linaza|seeds?|aceite|papaya|orange|citrus|tomate|tomato|carrot|brecol|morron|pepino|acelga|auyama|squash|nuts?|peas?|arroz|pasta|fideo|bread|toast|trigo|wheat|flour|elote|arepa|avena|huevo|eggs?|leche|dairy|queso|honey|pollo|jamon|cerdo|steak|carne|palta|oliva|olive|mango|anana|peach|apple|fresa|berry|fruit|salad|hongo|chard|ayote|mani|nuez|soya|soja|tofu|rice|wrap|maiz|corn|papa|yuca|milk|skyr|whey|miel|pavo|pork|lomo|vaca|beef|meat|fish|atun|tuna|hake|flax|pina|pera|pear|mora|seta|pan|oat|ham|res|cod|oil|col)(?:e?s)?\\b|\\bleches?\\b(?! de (coco|almendra|arroz|avena|soya|soja))|lacte[oa]|casein|suero de leche|\\bmilk|dairy|\\bqueso|\\byogh?o?u?rt?h?|\\bskyr|\\bwhey|\\bcheese|mantequilla(?! de (mani|cacahu|almendra))|\\bbutter|\\bnata\\b|mozzarella|requeson|ricotta|\\bcottage|\\bbatido|proteina en polvo|protein (?:powder|shake)|\\bcrema\\b(?! de (mani|cacahu|almendra|avellan|calabac|calabaza|verdura|coco|zanahoria))|huevo|\\bclaras?\\b|\\beggs?\\b|\\begg whites?|mayonesa|\\bmayo\\b|tortilla (?:francesa|espanola|de papas?|de patatas?)|omelett?e?|pescado|\\bfish|salmon|\\batun|\\btuna|merluza|\\bhake|bacalao|\\bcod\\b|sardin|tilapia|anchoa|boqueron|trucha|\\btrout|lubina|dorada|seafood|marisc|crustac|gamba|camaron|langost|shrimp|shell ?fish|prawn|cangrejo|\\bcrabs?\\b|lobster|seafood|mejillon|almeja|calamar|pulpo|\\bostra|oyster|mussel|squid|\\bclams?\\b|soya|soja|tofu|tempeh|edamame|\\bsoy ?(?:milk|sauce|beans?|protein|allerg\\w*|drink)|\\bsoy\\s*(?:$|[,;.])|gluten|trigo|celia[cq]|coeliac|\\bwheat|cebada|centeno|\\bbarley|\\brye\\b|espelta|\\bspelt\\b|seitan|\\bharinas?\\b(?! de (maiz|arroz|garbanzo|almendra|avena|coco|yuca|mandioca))|\\bflour\\b|\\bmani\\b|\\bmanies\\b|cacahu|peanut|frutos? secos?|frutas? secas?|frutos? de cascara|\\bnuez\\b|\\bnue[czs]es\\b|\\bnuezes\\b|almendra|avellana|pistac|anacardo|macadamia|\\bnuts?\\b|almond|walnut|cashew|pecan|hazelnut|pecana");
 /* Lo que no es un problema suyo con la comida, como limpia() de texto_libre.py (copias letra por letra; la prueba las compara): lo que tolera (BIEN: «tolero bien la lactosa») en
    cualquier sitio; y, con otros (fuera de «Lo que no»; v5.80: también en los gustos, como el motor), lo que cuenta de otra persona (OTRO, salvo que se incluya: YO) o la piel por el
    sol o el sudor (AMB) si la frase no nombra un alimento. Así no avisa de lo que el motor da por no suyo. */
@@ -2015,7 +2497,8 @@ function aliTodas(R){
   baja(R, ''); if(sobra.length) S2.push({t: 'Otras respuestas', L: sobra});
   return S2.map(s => Object.assign(s, {L: s.L.map(x => Object.assign(x, {mano: aliEsMano(x.r, x.v, x.op)}))})).filter(s => s.L.length);
 }
-const aliTx = x => typeof x.v === 'boolean' ? (x.v ? 'Sí' : 'No') : aliL(x.v).map(v => aliEsO(x.op) ? (Object.prototype.hasOwnProperty.call(x.op, v) ? x.op[v] : String(v)) : typeof v === 'number' ? (v >= 1000 ? aliMil(v) : coma(v)) : String(v)).join(', ') + (typeof x.op === 'string' && x.op && x.op !== ALI_M ? ' ' + x.op : '');
+const aliFijaTx = f => (f.tipo === 'otra' && f.otra ? String(f.otra) : ALI_FIJ[f.tipo] || String(f.tipo)) + (Array.isArray(f.dias) && f.dias.length ? ': ' + f.dias.map(d => ALI_DSEM[d] || d).join(' ') : ': sin días') + (aliNum(f.min) ? ' · ' + f.min + ' min' : '');   // fase 4
+const aliTx = x => x.r === 'dia.fijas' ? aliL(x.v).filter(aliEsO).map(aliFijaTx).join('; ') : typeof x.v === 'boolean' ? (x.v ? 'Sí' : 'No') : aliL(x.v).map(v => aliEsO(x.op) ? (Object.prototype.hasOwnProperty.call(x.op, v) ? x.op[v] : String(v)) : typeof v === 'number' ? (v >= 1000 ? aliMil(v) : coma(v)) : String(v)).join(', ') + (typeof x.op === 'string' && x.op && x.op !== ALI_M ? ' ' + x.op : '');
 function aliMano(R){
   const L = [].concat(...aliTodas(R).map(s => s.L)).filter(x => x.mano && !/^no\.alergia/.test(x.r) && !/^cuidarte\./.test(x.r)), n = r => { const i = ALI_ORDEN.indexOf(r); return i > -1 ? i : /_otra$/.test(r) ? 50 : 99; };
   return L.map((x, i) => [x, i]).sort((a, b) => n(a[0].r) - n(b[0].r) || a[1] - b[1]).map(x => x[0]);
@@ -2202,12 +2685,13 @@ function aliArriba(R, g, cb, sin){
     ${m.mano.length ? `<div class="ali-ojo" role="group" aria-label="Escrito a mano"><div class="tipo">Escrito a mano · el motor no lo lee todo</div>${aliUl(m.mano.map(x => `<span class="sm">${esc(x.l)}</span>\n${esc(aliTx(x))}`))}</div>` : ''}
     ${m.ojo.length ? `<div class="ali-ojo" role="group" aria-label="Mira también"><div class="tipo">Mira también</div>${aliUl(m.ojo.map(esc))}</div>` : ''}`;
 }
-const aliQuien = R => { const t = aliEsO(R.tu) ? R.tu : {}, b = aliEsO(R.buscas) ? R.buscas : {}; return [t.sexo === 'M' ? 'mujer' : t.sexo === 'H' ? 'hombre' : '', aliNum(t.edad) ? t.edad + ' años' : '', aliNum(t.peso) ? coma(t.peso) + ' kg' : '', aliNum(t.altura) ? t.altura + ' cm' : '', b.objetivo ? 'pidió: ' + (ALI_OBJ[b.objetivo] || b.objetivo).toLowerCase() + (b.objetivo === 'otra' && b.objetivo_otra ? ' («' + b.objetivo_otra + '»)' : '') : ''].filter(Boolean).join(' · '); };
+const aliQuien = R => { const t = aliEsO(R.tu) ? R.tu : {}, b = aliEsO(R.buscas) ? R.buscas : {}; return [t.sexo === 'M' ? 'mujer' : t.sexo === 'H' ? 'hombre' : '', aliNum(t.edad) ? t.edad + ' años' : '', aliNum(t.peso) ? coma(t.peso) + ' kg' + (t.unidad === 'lb' && t.peso_escrito ? ' (escribió ' + t.peso_escrito + ')' : '') : '', aliNum(t.altura) ? t.altura + ' cm' : '',
+  t.pais ? ALI_PAIS[t.pais] || t.pais : t.pais_otro ? String(t.pais_otro) : '', b.peso_seguir ? 'peso: ' + (ALI_PESA[b.peso_seguir] || b.peso_seguir).toLowerCase() : '', b.objetivo ? 'pidió: ' + (ALI_OBJ[b.objetivo] || b.objetivo).toLowerCase() + (b.objetivo === 'otra' && b.objetivo_otra ? ' («' + b.objetivo_otra + '»)' : '') : ''].filter(Boolean).join(' · '); };   // fase 4: país y cómo se pesa
 function aliCuenta(p){ if(!aliNum(p.gasto) || !aliNum(p.kcal)) return ''; const d = Math.round(p.kcal - p.gasto); return [p.categoria, 'gasto ' + aliMil(p.gasto) + (aliNum(p.margen) ? ' (±' + aliMil(p.margen) + ')' : ''), 'plan ' + aliMil(p.kcal) + ' (' + (d < 0 ? '−' : '+') + aliMil(Math.abs(d)) + ')'].filter(Boolean).join(' · '); }
 const aliVerdN = k => { const v = String(k).replace(/^v:/, ''); return Object.prototype.hasOwnProperty.call(ALI_VN, v) ? ALI_VN[v] : v; };   // «v:…» son las que quita
 function aliLleva(p){   // v5.81, CRITERIO NUESTRO: la fila «Comidas: tres, sin merienda», sólo con plan.merienda === 'no'
   const q = aliEsO(p.quita) ? p.quita : {}, nom = L => aliL(L).map(k => ALI_N[k] || aliVerdN(k)).join(', '), gus = g => aliEsO(g) ? ALI_COM.map(c => aliL(g[c]).length ? c + ': ' + nom(g[c]) : '').filter(Boolean).join('\n') : '';
-  return [['Objetivo', ALI_OBJ[p.objetivo] || (p.objetivo === 'recomposicion' ? 'Recomposición' : p.objetivo)], ['Proteína al día', aliEsO(p.base) && aliNum(p.base.P) ? aliMil(p.base.P) + ' g' : ''], ['Semana', PERF[p.perfil === 'flexible' ? 'libre' : p.perfil] || p.perfil], ['Más hambre', ALI_HAMBRE[p.hambre]], ['Comidas', p.merienda === 'no' ? 'tres, sin merienda' : ''], ['Tiempo', ALI_TIEMPO[p.tiempo]], ['Deja hecho', p.hecho === true ? 'sí' : ''],
+  return [['Objetivo', ALI_OBJ[p.objetivo] || (p.objetivo === 'recomposicion' ? 'Recomposición' : p.objetivo)], ['Proteína al día', aliEsO(p.base) && aliNum(p.base.P) ? aliMil(p.base.P) + ' g' : ''], ['Semana', PERF[p.perfil === 'flexible' ? 'libre' : p.perfil] || p.perfil], ['Más hambre', ALI_HAMBRE[p.hambre]], ['Comidas', [3, 4, 5].indexOf(p.comidas) > -1 ? p.comidas + ' al día' : p.merienda === 'no' ? 'tres, sin merienda' : ''], ['País', ALI_PAIS[p.pais] || ''], ['Cómo se pesa', ALI_PESA[p.pesarse] || ''], ['Medidas', aliL(p.medidas).map(k => ALI_CINT[k] || k).join(', ')], ['Tiempo', ALI_TIEMPO[p.tiempo]], ['Deja hecho', p.hecho === true ? 'sí' : ''],
     ['Quita por alergia', aliL(q.alergia).join(', ')], ['Quita', nom(q.no)], ['Dieta', q.dieta && q.dieta !== 'todo' ? ALI_DIETA[q.dieta] || q.dieta : ''], ['Sin lactosa', q.lactosa ? 'sí' : ''], ['Sin gluten', q.gluten ? 'sí' : ''], ['Proteínas', gus(p.gustaP)], ['Carbohidratos', gus(p.gustaC)], ['Verduras', aliL(p.gustaV).map(aliVerdN).join(', ')]].filter(x => x[1]).map(x => dato(x[0], esc(x[1]))).join('');
 }
 /* v5.83 · «Ficha de suplementos» (Salva, 4 dic: «La ficha de suplementos la quiero solo para mí»): lo que escribió en «Suplementos que tomas», como lo ve
@@ -2235,8 +2719,104 @@ function aliRespH(cli, r, ant){
     <div class="row" style="margin:8px 0">${btn('Copiar JSON', 'aliCopia', {id: cli})}</div>
     <div class="ali-res">${aliTodas(R).map(s => plega('ali-' + s.t, `<b style="color:var(--tinta)">${esc(s.t)}</b> · ${s.L.length}${s.L.some(x => x.mano) ? ' <span class="tag a">a mano</span>' : ''}`, s.L.map(x => `<div class="dat${x.mano ? ' mano' : ''}"><span>${esc(x.l)}</span><span>${esc(aliTx(x))}</span></div>`).join(''), false)).join('')}</div>`;
 }
-const aliCuerpoH = L => `<div class="ali-t">Su cuerpo</div>` + (L.length ? L.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 12).map(x => { const par = (a, b, t) => aliNum(x[a]) || aliNum(x[b]) ? t + ' ' + [aliNum(x[a]) ? coma(x[a]) + ' %' : '', aliNum(x[b]) ? coma(x[b]) + ' kg' : ''].filter(Boolean).join(', ') : '';
-  return dato(`<span class="nw">${fc(x.fecha)}</span>` + (x.maquina ? `<br><span class="sm">${esc(x.maquina)}</span>` : ''), esc([aliNum(x.peso) ? coma(x.peso) + ' kg' : '', par('grasa_pct', 'grasa_kg', 'grasa'), par('musculo_pct', 'musculo_kg', 'músculo')].filter(Boolean).join(' · '))); }).join('') : '<p class="sm">No apuntó ninguna medida. Es opcional.</p>');
+/* ---- fase 4 (bloque D; D1, D2, D-398, D-401) · su cuerpo: el peso con la propuesta del motor (CA.seguimiento, gemela de motor_alimentacion2.seguimiento: la
+   pone monta_fase4.py en la marca ALI_CA de arriba: herramientas/alimentacion.js tal cual), grasa y músculo, las medidas con cinta y cuáles tiene. La propuesta nunca se aplica sola:
+   «Aprobar» o «Dejar igual» (puente: accion 'ajuste'); lo aprobado mueve las kcal de su plan activo y cuenta en la siguiente. Sin «Cómo decide el motor» (D-400). ---- */
+const ALI_CMED = [['cintura', 'cintura'], ['cadera', 'cadera'], ['torax', 'tórax'], ['brazo_rel', 'brazo relajado'], ['brazo_flex', 'brazo flexionado'], ['muslo', 'muslo'], ['pantorrilla', 'pantorrilla']];
+const ALI_GMP = [['grasa_pct', 'Grasa', '%'], ['grasa_kg', 'Grasa', 'kg'], ['musculo_pct', 'Músculo', '%'], ['musculo_kg', 'Músculo', 'kg']];
+const ALI_SIG = {'casi todo': 'casi_todo', 'mas de la mitad': 'mas_mitad', 'menos de la mitad': 'menos_mitad', 'casi nada': 'casi_nada'};
+const ALI_SIGT = {casi_todo: 'casi todo', mas_mitad: 'más de la mitad', menos_mitad: 'menos de la mitad', casi_nada: 'casi nada'};
+const aliDia0 = f => String(f || '').slice(0, 10);
+const aliDiasE = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+const aliMasD = (f, n) => new Date(Date.parse(f + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const aliD1 = (n, d) => coma((Math.round(n * Math.pow(10, d == null ? 1 : d)) / Math.pow(10, d == null ? 1 : d)).toFixed(d == null ? 1 : d));
+/* las pesadas: [[fecha, kg]], una por día */
+function aliPesosDe(L){ const o = {}; L.slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))).forEach(x => { if(aliNum(x.peso) && esF(x.fecha)) o[aliDia0(x.fecha)] = x.peso; }); return Object.keys(o).sort().map(f => [f, o[f]]); }
+/* lo que siguió la guía, de su seguimiento (la pregunta C2, por su respuesta: «casi todo», «más de la mitad»…; las de la bandeja, 30 días). CRITERIO NUESTRO */
+function aliSiguioDe(cli){
+  const c = typeof bandejaDe === 'function' ? bandejaDe(cli) : null, o = {};
+  ((c && c.items) || []).filter(i => i && i.tipo === 'seguimiento' && /comida/i.test(String(i.que || ''))).forEach(i => { const z = pl(i.texto).replace(/^\d\/5\s*·?\s*/, '').trim(), k = Object.keys(ALI_SIG).find(s => z.indexOf(s) === 0);
+    if(k) o[String(i.que || '').split('·')[0].trim() || aliDia0(i.fecha)] = {fecha: aliDia0(i.fecha), siguio: ALI_SIG[k], senales: []}; });
+  return Object.keys(o).map(k => o[k]).sort((a, b) => a.fecha.localeCompare(b.fecha));
+}
+/* la gráfica de 8 semanas: cada día, un punto pequeño; la media de cada semana, una línea (como la de ella) */
+function aliGrafP(P){
+  if(!P.length) return '';
+  const h = P[P.length - 1][0], w0 = (new Date(Date.parse(h + 'T12:00:00Z')).getUTCDay() + 6) % 7, ini = aliMasD(aliMasD(h, -w0), -49), D = P.filter(x => x[0] >= ini); if(!D.length) return '';
+  const W = []; for(let i = 0; i < 8; i++){ const a = aliMasD(ini, 7 * i), b = aliMasD(a, 6), l = D.filter(x => x[0] >= a && x[0] <= b); if(l.length) W.push([a, l.reduce((s, x) => s + x[1], 0) / l.length]); }
+  const ks = D.map(x => x[1]), lo = Math.min(...ks) - .3, hi = Math.max(...ks) + .3, X0 = 34, X1 = 334, Y0 = 12, Y1 = 128, x = f => X0 + (X1 - X0) * aliDiasE(ini, f) / 55, y = k => Y1 - (Y1 - Y0) * (k - lo) / (hi - lo);
+  let g = [lo + .3, (lo + hi) / 2, hi - .3].map(v => `<line class="rej" x1="${X0}" x2="${X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="eje" x="${X0 - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${aliD1(v)}</text>`).join('');
+  g += [0, 3, 6].map(i => `<text class="eje" x="${x(aliMasD(ini, 7 * i + 3)).toFixed(1)}" y="146" text-anchor="middle">${fc(aliMasD(ini, 7 * i))}</text>`).join('');
+  if(D.length > W.length) g += D.map(d => `<circle class="dia" cx="${x(d[0]).toFixed(1)}" cy="${y(d[1]).toFixed(1)}" r="2.4"><title>${fc(d[0])}: ${aliD1(d[1])} kg</title></circle>`).join('');
+  if(W.length > 1) g += `<polyline class="lin" points="${W.map(w => x(aliMasD(w[0], 3)).toFixed(1) + ',' + y(w[1]).toFixed(1)).join(' ')}"/>`;
+  g += W.map(w => `<circle class="pt" cx="${x(aliMasD(w[0], 3)).toFixed(1)}" cy="${y(w[1]).toFixed(1)}" r="4"><title>Semana del ${fc(w[0])}: ${aliD1(w[1])} kg de media</title></circle>`).join('');
+  return `<div class="ali-graf"><svg viewBox="0 0 340 152" role="img" aria-label="Su peso en 8 semanas">${g}</svg></div>`;
+}
+/* el plan activo que ve ella, con su ID (para el ajuste) */
+const aliActivoDe = d => { const g = d.plan_activo || (d.plan && d.plan.estado === 'activo' ? d.plan : null); return g && aliEsO(g.json) && g.json.estado === 'plan' ? g : null; };
+function aliPesoH(cli, d){
+  const g = aliActivoDe(d), L = Array.isArray(d.cuerpo) ? d.cuerpo : [], P = aliPesosDe(L), per = aliEsO(d.persona) ? d.persona : {};
+  const pz = (per.pesarse || (g && g.json.pesarse) || 'semanal'), pzT = ALI_PESA[pz] + (per.pesarse ? ' (lo eligió ella' + (esF(per.pesarse_fecha) ? ', el ' + fc(per.pesarse_fecha) : '') + ')' : (g && g.json.pesarse ? '' : ' (sin decir: una vez por semana)'));
+  let h = `<div class="ali-t">Peso</div>${dato('Cómo se pesa', esc(pzT))}`;
+  if(!g){ ALI.prop[cli] = null; return h + (P.length ? aliGrafP(P) : '') + '<p class="sm">Sin plan activo: sin propuesta.</p>'; }
+  const p = g.json, b = aliEsO(p.base) ? p.base : {}, dt = aliEsO(p.datos) ? p.datos : {}, aj = Array.isArray(d.ajustes) ? d.ajustes : [];
+  const sem = aliSiguioDe(cli), cam = aj.filter(x => x.accion === 'aprobar').map(x => ({fecha: x.fecha, kcal: x.kcal})), med = L.filter(x => aliNum(x.cintura) && esF(x.fecha)).map(x => ({fecha: aliDia0(x.fecha), cintura: x.cintura}));
+  let R = null;
+  if(typeof CA !== 'undefined' && aliNum(dt.altura) && aliNum(b.peso) && aliNum(p.kcal) && aliNum(b.suelo)){
+    const pp = {peso: b.peso, altura: dt.altura, sexo: b.sexo, objetivo: p.objetivo, kcal: p.kcal, suelo: b.suelo, gasto: p.gasto};
+    if(aliNum(p.deficit_kcal)) pp.deficit_kcal = p.deficit_kcal;
+    try{ R = CA.seguimiento(pp, P, sem, aliDia0(g.fecha), cam, [], pz !== 'no', med); }catch(e){ R = null; }
+  }
+  const k4 = sem.slice(-4), bien = k4.filter(w => w.siguio === 'casi_todo').length, sg = x => (x > 0 ? '+' : x < 0 ? '−' : '') + aliD1(Math.abs(x), 2);
+  const pills = R ? [R.ritmo != null ? `<span>Ritmo 28 días <b>${sg(R.ritmo)} % / semana</b></span>` : '', `<span>Su banda <b>${sg(R.banda[0])} a ${sg(R.banda[1])}</b></span>`, `<span><b>${R.pesadas || 0}</b> pesadas</span>`,
+    `<span>Siguió la guía: <b>${k4.length ? (ALI_SIGT[k4[k4.length - 1].siguio] || '—') + '</b>, ' + bien + ' de ' + k4.length + ' «casi todo»' : '—</b>'}</span>`].join('') : '';
+  h += (pills ? `<div class="ali-pils">${pills}</div>` : '') + aliGrafP(P);
+  const kc = aliNum(p.kcal) ? p.kcal + cam.reduce((s, x) => s + x.kcal, 0) : null, ult = P.length ? P[P.length - 1][0] : '', ya = aj.filter(x => ult && x.fecha >= ult).pop();
+  if(!R){ ALI_PROP_NO(cli); h += `<p class="sm">${typeof CA === 'undefined' ? 'Sin el motor en el panel: sin propuesta.' : !aliNum(dt.altura) ? 'El plan no trae la altura (datos.altura): sin propuesta.' : 'Sin propuesta.'}</p>`; }
+  else {
+    const mot = String(R.motivo || '').replace(/(\d)\.(\d)/g, '$1,$2'), mueve = (R.accion === 'subir' || R.accion === 'bajar') && R.kcal;
+    ALI.prop[cli] = mueve && !ya ? {plan: g.id, kcal: R.kcal, motivo: R.accion + ' ' + Math.abs(R.kcal) + ' kcal: ' + mot.slice(0, 200)} : null;
+    if(mueve && ya){ const ap = ya.accion === 'aprobar';   // ya decidido: sólo lo que decidió, sin la cifra de la siguiente (Salva, 11 dic)
+      h += `<p class="ali-prop">Ya decidiste el ${fc(ya.fecha)}: <b>${ap ? (ya.kcal < 0 ? 'bajar ' : 'subir ') + Math.abs(ya.kcal) + ' kcal al día' : 'dejar igual'}</b>${kc != null ? (ap ? ` (${aliMil(kc - ya.kcal)} → ${aliMil(kc)})` : ` (${aliMil(kc)})`) : ''}</p><p class="sm">Sale otra propuesta con pesadas nuevas.</p>`; }
+    else {
+      h += mueve ? `<p class="ali-prop">Propuesta: <b>${R.kcal < 0 ? 'bajar' : 'subir'} ${Math.abs(R.kcal)} kcal al día</b>${kc != null ? ` (${aliMil(kc)} → ${aliMil(kc + R.kcal)})` : ''}</p>` : `<p class="ali-prop">Propuesta: <b>${esc(R.accion)}</b></p>`;
+      h += `<p class="sm">${esc(mot.charAt(0).toUpperCase() + mot.slice(1))}.${R.sugerencia ? ' Sugerencia: ' + esc(R.sugerencia) + '.' : ''}</p>`;
+      if(mueve) h += `<p class="sm">Sin las señales del seguimiento: míralas antes de aprobar.</p><div class="row" style="margin-top:8px">${btn('Aprobar: ' + (R.kcal < 0 ? 'bajar ' : 'subir ') + Math.abs(R.kcal) + ' kcal', 'aliAjusta', {id: cli, x: 'aprobar'}, 'pri')}${btn('Dejar igual', 'aliAjusta', {id: cli, x: 'dejar'})}</div>`;
+    }
+  }
+  if(aj.length) h += plega('ali-aj-' + cli, 'Lo que decidiste (' + aj.length + ')', aliUl(aj.slice().reverse().map(x => fc(x.fecha) + ': ' + (x.accion === 'aprobar' ? (x.kcal < 0 ? '−' : '+') + Math.abs(x.kcal) + ' kcal al día' : 'dejar igual') + (x.motivo ? ' · ' + esc(String(x.motivo).slice(0, 120)) : ''))), false);
+  return h;
+}
+const ALI_PROP_NO = cli => { ALI.prop[cli] = null; };
+/* grasa y músculo: lo mismo que ve ella (la máquina de siempre, la de su primera medición; las de otra, huecas y aparte) y el resumen en kg */
+function aliGrasaH(L){
+  const M = L.filter(x => esF(x.fecha) && ALI_GMP.some(g => aliNum(x[g[0]]))).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))); if(!M.length) return '';
+  const ks = ALI_GMP.filter(g => M.some(x => aliNum(x[g[0]]))), k = ks.some(g => g[0] === ALI.gm) ? ALI.gm : ks[0][0], g = ALI_GMP.find(z => z[0] === k), mq = x => String(x.maquina || '').trim().toLowerCase();
+  const D = M.filter(x => aliNum(x[k])), base = mq(D[0]), mis = D.filter(x => mq(x) === base), otra = D.filter(x => mq(x) !== base), a = mis[0], z = mis[mis.length - 1];
+  const vs = D.map(x => x[k]), lo = Math.min(...vs) - .6, hi = Math.max(...vs) + .6, X0 = 34, X1 = 334, Y0 = 12, Y1 = 128, d0 = aliDia0(D[0].fecha), sp = Math.max(1, aliDiasE(d0, aliDia0(D[D.length - 1].fecha)));
+  const x = f => X0 + (X1 - X0) * aliDiasE(d0, aliDia0(f)) / sp, y = v => Y1 - (Y1 - Y0) * (v - lo) / (hi - lo);
+  let s = [lo + .6, (lo + hi) / 2, hi - .6].map(v => `<line class="rej" x1="${X0}" x2="${X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="eje" x="${X0 - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${aliD1(v)}</text>`).join('');
+  if(mis.length > 1) s += `<polyline class="lin" points="${mis.map(q => x(q.fecha).toFixed(1) + ',' + y(q[k]).toFixed(1)).join(' ')}"/>`;
+  s += D.map(q => `<circle class="${mq(q) === base ? 'pt' : 'otra'}" cx="${x(q.fecha).toFixed(1)}" cy="${y(q[k]).toFixed(1)}" r="4.4"><title>${fc(q.fecha)}: ${aliD1(q[k])} ${g[2]}${q.maquina ? ' · ' + esc(q.maquina) : ''}</title></circle>`).join('');
+  const sel = `<div class="row ali-sel4">${ALI_GMP.map(w => `<button type="button" class="btn peq${w[0] === k ? ' pri' : ''}"${at({a: 'aliGm', x: w[0]})}${ks.some(q => q[0] === w[0]) ? '' : ' disabled'}>${w[1]} ${w[2]}</button>`).join('')}</div>`;
+  const dk = (w) => { const l = mis.filter(q => aliNum(q[w])); return l.length > 1 ? (l[l.length - 1][w] - l[0][w] < 0 ? '−' : '+') + aliD1(Math.abs(l[l.length - 1][w] - l[0][w])) + ' kg' : ''; };
+  const sem = Math.round(aliDiasE(aliDia0(a.fecha), aliDia0(z.fecha)) / 7), res = [dk('grasa_kg') ? 'grasa ' + dk('grasa_kg') : '', dk('musculo_kg') ? 'músculo ' + dk('musculo_kg') : ''].filter(Boolean);
+  return `<div class="ali-t">Grasa y músculo</div>${sel}<div class="ali-pils"><span>${fc(a.fecha)} <b>${aliD1(a[k])} ${g[2]}</b></span>${mis.length > 1 ? `<span>${fc(z.fecha)} <b>${aliD1(z[k])} ${g[2]}</b></span><span>Cambio <b>${(z[k] - a[k] < 0 ? '−' : '+') + aliD1(Math.abs(z[k] - a[k]))}${g[2] === '%' ? ' puntos' : ' kg'}</b></span>` : ''}</div>
+    <div class="ali-graf"><svg viewBox="0 0 340 140" role="img" aria-label="${g[1]} (${g[2]})">${s}</svg></div>${otra.length ? '<p class="sm">Otra máquina: no se compara (huecas).</p>' : ''}${
+    res.length ? `<p class="sm">Con su máquina${a.maquina ? ' (' + esc(a.maquina) + ')' : ''}, en ${sem} semana${sem === 1 ? '' : 's'}: ${res.join(', ')}.</p>` : ''}`;   // sin explicar cómo decide el motor (D-400)
+}
+/* sus medidas con cinta, y cuáles tiene (las pone o quita Salva: accion 'medidas'; sin tocar, las de su plan o cintura y cadera) */
+function aliCintaH(cli, d){
+  const L = (Array.isArray(d.cuerpo) ? d.cuerpo : []).filter(x => esF(x.fecha) && ALI_CMED.some(m => aliNum(x[m[0]]))).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const g = aliActivoDe(d), per = aliEsO(d.persona) ? d.persona : {}, tiene = Array.isArray(per.medidas) ? per.medidas : g && Array.isArray(g.json.medidas) ? g.json.medidas : ['cintura', 'cadera'];
+  const de = Array.isArray(per.medidas) ? 'puestas por ti' : g && Array.isArray(g.json.medidas) ? 'las de su plan' : 'sin tocar: cintura y cadera';
+  return `<div class="ali-t">Medidas</div>${dato('Tiene', esc(tiene.map(k => ALI_CINT[k] || k).join(', ') || 'ninguna') + `<br><span class="sm">${de}</span>`)}<div class="row" style="margin:6px 0 8px">${btn('Cambiar sus medidas', 'aliMedidas', {id: cli})}</div>${
+    L.length ? L.slice(0, 8).map(x => dato(`<span class="nw">${fc(x.fecha)}</span>`, esc(ALI_CMED.filter(m => aliNum(x[m[0]])).map(m => m[1] + ' ' + coma(x[m[0]])).join(' · ') + ' cm'))).join('') : '<p class="sm">Todavía no apuntó medidas.</p>'}`;
+}
+/* lo que apuntó en la máquina (sin las pesadas sueltas, que están en la gráfica) */
+const aliCuerpoH = (cli, d) => { const L = Array.isArray(d.cuerpo) ? d.cuerpo : [], M = L.filter(x => ALI_GMP.some(g => aliNum(x[g[0]])) || String(x.maquina || '').trim());
+  return `<div class="ali-t">Su cuerpo</div>${aliPesoH(cli, d)}${aliGrasaH(L)}${aliCintaH(cli, d)}` + (M.length ? `<div class="ali-t">En la máquina</div>` + M.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 12).map(x => { const par = (a, b, t) => aliNum(x[a]) || aliNum(x[b]) ? t + ' ' + [aliNum(x[a]) ? coma(x[a]) + ' %' : '', aliNum(x[b]) ? coma(x[b]) + ' kg' : ''].filter(Boolean).join(', ') : '';
+  return dato(`<span class="nw">${fc(x.fecha)}</span>` + (x.maquina ? `<br><span class="sm">${esc(x.maquina)}</span>` : ''), esc([aliNum(x.peso) ? coma(x.peso) + ' kg' : '', par('grasa_pct', 'grasa_kg', 'grasa'), par('musculo_pct', 'musculo_kg', 'músculo')].filter(Boolean).join(' · '))); }).join('') : L.length ? '' : '<p class="sm">No apuntó ninguna medida. Es opcional.</p>'); };
 /* La sección de la ficha. Sin abrir, sólo en qué va; lo que contestó se pide al tocar. */
 function vAliFicha(p){
   if(!C.ali || p.sinApp) return '';
@@ -2248,7 +2828,7 @@ function vAliFicha(p){
     : `<div style="height:12px"></div>${ALI.leyendo ? '<p class="sm" role="status">Leyendo…</p>' : ALI.err ? `<p class="sm" role="status">No se pudo actualizar: ${esc(ALI.err)}</p>` : ''}<div class="ali-2"><div>${R ? aliArriba(R, d.plan, d.respuestas.cambio, d.respuestas.sin) : d.respuestas ? '<p>Las respuestas guardadas no se pudieron leer.</p>' : '<p class="sm">Todavía no envió el cuestionario.</p>'}</div><div>
         ${d.plan ? aliPlanH(cli, d.plan, R) : '<p class="sm">Todavía no hay plan.</p>'}${d.plan_activo ? aliPlanH(cli, d.plan_activo, null, true) : ''}
         <div class="row" style="margin:10px 0">${btn(d.plan ? 'Pegar otro plan' : 'Pegar el plan', 'aliPega', {id: cli}, d.plan ? '' : 'pri')}</div>
-        ${R ? aliRespH(cli, d.respuestas, d.anteriores || []) : ''}${aliCuerpoH(Array.isArray(d.cuerpo) ? d.cuerpo : [])}</div></div>
+        ${R ? aliRespH(cli, d.respuestas, d.anteriores || []) : ''}${aliCuerpoH(cli, d)}</div></div>
       <div class="row" style="margin-top:12px">${btn('Cerrar', 'aliCierra', {id: cli})}</div>`;
   return sec('Alimentación', `<span class="tag ${v[2] === 'n2' ? 'v' : v[2] ? 'a' : ''}">${v[1]}</span>`, cuerpo + abierto, 'Sale del libro «SALVA - Alimentacion», que sólo abres tú. Quién ve qué, pegar y activar: lo decides tú.', 'f-ali');
 }
@@ -2494,8 +3074,25 @@ const A = {
     aliHoja({t: '¿Activar el plan de ' + nombre(cli) + '?', d: p.estado === 'plan' ? 'Verá su guía con cantidades al abrir la app.' + (aliCuenta(p) ? ' ' + aliCuenta(p) + '.' : '') : 'Verá «Salva quiere hablar contigo», sin ningún número.', extra: (d.plan_activo ? '<p class="sm">Cambia el que ve ahora.</p>' : '') + aliRevH(rv.L, p) + (L.length ? `<div class="ali-ojo"><div class="tipo">Avisos</div>${aliUl(L.map(esc))}</div>` : ''), botones: [['si', p.estado === 'plan' ? 'Sí, activar' : 'Sí, activar sin números', 'pri']],
       fn: async () => { await aliGuarda(cli, 'activar', {id: g.id}, 'Activado: ' + nombre(cli) + ' ya lo ve.'); return true; }}); },
   aliQuita(x){ const cli = x.id; aliHoja({t: '¿Desactivar el plan de ' + nombre(cli) + '?', d: 'Deja de ver su guía. Para volver a activarlo hay que pegar el plan otra vez.', botones: [['si', 'Sí, desactivar', 'r']], fn: async () => { await aliGuarda(cli, 'desactivar', {}, 'Desactivado: ' + nombre(cli) + ' ya no ve su guía.'); return true; }}); },
+  /* fase 4 (bloque D) · la propuesta del motor: «Aprobar» o «Dejar igual» (nunca se aplica sola, D1); sus medidas con cinta; grasa o músculo en la gráfica */
+  aliAjusta(x){ const cli = x.id, pr = ALI.prop[cli], d = ALI.cli === cli ? ALI.d : null, g = d && aliActivoDe(d); if(!g) return; const dej = x.x === 'dejar';
+    if(!dej && !pr) return;
+    aliHoja({t: dej ? '¿Dejar igual el plan de ' + nombre(cli) + '?' : '¿Aprobar ' + (pr.kcal < 0 ? '−' : '+') + Math.abs(pr.kcal) + ' kcal al día para ' + nombre(cli) + '?', d: dej ? 'Se apunta con la fecha de hoy. Su plan no cambia.' : 'Cambian las kcal de su plan desde que abra la app. Se apunta con la fecha de hoy y cuenta en la siguiente propuesta.',
+      botones: [['si', dej ? 'Sí, dejar igual' : 'Sí, aprobar', 'pri']],
+      fn: async () => { await aliGuarda(cli, 'ajuste', {plan: g.id, decision: dej ? 'dejar' : 'aprobar', kcal: dej ? 0 : pr.kcal, motivo: pr ? pr.motivo : 'dejar igual', id: 'aj~' + Date.now().toString(36) + '~' + Math.floor(Math.random() * 1e6).toString(36)},
+        dej ? nombre(cli) + ': plan igual.' : nombre(cli) + ': ' + (pr.kcal < 0 ? '−' : '+') + Math.abs(pr.kcal) + ' kcal al día.'); return true; }}); },
+  aliMedidas(x){ const cli = x.id, d = ALI.cli === cli ? ALI.d : null; if(!d) return; const g = aliActivoDe(d), per = aliEsO(d.persona) ? d.persona : {}, ya = Array.isArray(per.medidas) ? per.medidas : g && Array.isArray(g.json.medidas) ? g.json.medidas : ['cintura', 'cadera'];
+    aliHoja({t: 'Medidas de ' + nombre(cli), d: 'Las que ve en la figura y en «Toca medir». Con hipertrofia, brazo y tórax; y muslo y pantorrilla si entrena piernas.', campos: [{k: 'm', l: 'Tiene', tipo: 'personas', ops: Object.keys(ALI_CINT).map(k => ({cliente: k, nombre: ALI_CINT[k]})), v: ya}],
+      botones: [['si', 'Guardar', 'pri'], ['plan', 'Las de su plan']],
+      fn: async r => { await aliGuarda(cli, 'medidas', {medidas: r._ === 'plan' ? null : r.m}, nombre(cli) + ': medidas guardadas.'); return true; }}); },
+  aliGm(x){ ALI.gm = x.x; pinta(); },
   /* más */
   solFil(x){ U.sol = x.x; pinta(); },
+  avFoto(x){ return verArchivo(x.id, x.x, 'avf|' + x.x); },   // v5.85 (D-404): la foto del gimnasio de un viaje
+  avApp(x){ const a = (C.avApp || []).find(y => String(y.ID) === x.id); if(!a || String(a.ESTADO || '') === (x.x || '')) return; const antes = String(a.ESTADO || ''); a.ESTADO = x.x || ''; pinta();   // v5.85 (D-388)
+    toast('Guardando…', null, ESPERA);
+    return escribe(async () => { try{ await crmPide('aviso', {id: a.ID, estado: a.ESTADO}); toast(nombre(a.CLIENTE) + ': ' + (a.ESTADO === 'ajustado' ? 'plan ajustado' : a.ESTADO === 'visto' ? 'visto' : 'sin mirar') + '.', () => A.avApp({id: a.ID, x: antes})); }
+      catch(e){ a.ESTADO = antes; toast('No se ha podido cambiar: ' + (e.message || e)); } }); },
   soliEst(x){ const s = (C.soli || []).find(y => y.id === x.id); if(!s || s.estado === x.x) return; const antes = s.estado; s.estado = x.x; pinta();
     toast('Guardando…', null, ESPERA);
     return escribe(async () => { try{ await crmPide('solicitud', {id: s.id, estado: x.x}); toast(s.nombre + ': ' + x.x + '.', () => A.soliEst({id: s.id, x: antes})); }catch(e){ s.estado = antes; toast('No se ha podido cambiar: ' + (e.message || e)); } }); },
@@ -2521,7 +3118,7 @@ const masMin = (h, n) => { const m = +h.slice(0, 2) * 60 + +h.slice(3) + n; retu
 const CAMPOS_SUELTO = () => [{k: 'q', l: 'Qué', v: ''}, {k: 'n', l: 'Importe de cada una', tipo: 'importe', v: ''}, {k: 'm', l: 'Moneda', ops: MONEDAS, v: 'EUR'}, {k: 't', l: 'Tipo', ops: [['suelto', 'Cosa suelta, por cobrar'], ['devolucion', 'Devolución (ya hecha)']], v: 'suelto'}, {k: 'v', l: 'Que lo pague antes del (o fecha de la devolución)', tipo: 'date', v: mas(HOY(), 14)}];
 /* lista: en «sólo bandeja» se quedan los nombres, sin nada dentro; si no, habría que pedir la bandeja entera (el iPhone la cortaba). */
 function borraLeido(lista){ const L = lista && C.modo !== 'crm' && S.datos ? S.datos.map(c => ({cliente: c.cliente, nombre: c.nombre, items: [], mensajes: [], sinLeer: 1})) : null, ent = LS.get('entera', 0);
-  ['cache', 'crm', 'res', 'com', 'entera', 'modo'].forEach(LS.quita); S.datos = L; if(L){ guarda(); LS.set('entera', ent); } aliOlvida(); C.ali = null; C.marcas = null; C.fallos = {}; C.fallosT = {}; C.personas = []; C.crm = CRM0(); C.res = {}; C.vivo = {}; C.soli = null; C.extra = {}; C.dinero = false; C.modo = ''; C.t = 0; S.com.datos = null; S.com.t = 0; S.fotos = {}; }
+  ['cache', 'crm', 'res', 'com', 'entera', 'modo'].forEach(LS.quita); S.datos = L; if(L){ guarda(); LS.set('entera', ent); } aliOlvida(); C.ali = null; C.avApp = null; C.marcas = null; C.fallos = {}; C.fallosT = {}; C.personas = []; C.crm = CRM0(); C.res = {}; C.vivo = {}; C.soli = null; C.extra = {}; C.dinero = false; C.modo = ''; C.t = 0; S.com.datos = null; S.com.t = 0; S.fotos = {}; }
 
 /* ===================== PINTAR ===================== */
 const ICO = {hoy: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/>', preguntas: '<path d="M4 5.500h16v11H10.500L6 20v-3.500H4z"/><path d="M8 9.700h8M8 12.700h5"/>', personas: '<circle cx="9" cy="8" r="3.400"/><path d="M2.800 20c.5-3.600 3-5.600 6.200-5.600s5.700 2 6.200 5.600M16 5.200a3.200 3.200 0 0 1 0 6M18 14.800c1.900.8 3 2.600 3.300 5.200"/>', entrenos: '<path d="M2.500 12h2M19.500 12h2M5 8.500v7M19 8.500v7M8 6v12M16 6v12M8 12h8"/>', cobros: '<rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h3"/>', mas: '<circle cx="5.500" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18.500" cy="12" r="1.300"/>'};
