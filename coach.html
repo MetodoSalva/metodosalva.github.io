@@ -148,6 +148,12 @@ body.fuentes .fuente{display:block}
 .reac button{flex:1;min-width:0;font-size:22px;padding:8px 0;border:1px solid var(--linea);border-radius:12px;background:var(--sup2);min-height:44px}
 .resp{margin-top:10px;border-left:3px solid var(--verde-c);padding-left:10px;color:var(--txt2);white-space:pre-line;overflow-wrap:anywhere}
 .resp.emo{font-size:26px}
+.btn.ic{padding:8px 11px;display:inline-grid;place-items:center} .btn.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.adj-l{width:100%;display:grid;gap:6px;margin-bottom:8px}
+.adj-f{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--sup2);border-radius:10px;padding:6px 10px;margin-top:6px;min-width:0;min-height:44px}
+.adj-f>span{min-width:0;overflow-wrap:anywhere} .adj-f img{width:56px;height:56px;object-fit:cover;border-radius:8px} .adj-f audio{flex:1;min-width:0;height:40px}
+.adj-m{display:block;width:100%;max-width:420px;border-radius:10px;margin-top:8px} audio.adj-m{height:44px}
+.adj-g .gr{flex:1;display:flex;align-items:center;gap:8px} .adj-g .gr i{width:11px;height:11px;border-radius:50%;background:var(--rojo)}
 .msj{border:1px solid var(--linea);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--sup);overflow-wrap:anywhere}
 .msj.cliente{background:var(--sup2)}
 .msj.cliente .sm,.msj.cliente .cita{color:var(--txt2)}
@@ -586,7 +592,7 @@ const FOTO_ET = id => /^progreso~/.test(id) ? ['Foto de progreso', 'Tu foto de p
 const limpia = c => { (c.items || []).forEach(i => { if(i && i.tipo === 'video' && esImagenIt(i)) i.tipo = 'foto'; }); c.items = (c.items || []).filter(i => i && !/^fotos~/.test(i.id) && !/prueba/i.test(i.id)).map((i, n) => [i, n]).sort((a, b) => { const x = llego(a[0]) || String(a[0].fecha || ''), y = llego(b[0]) || String(b[0].fecha || ''); return x < y ? 1 : x > y ? -1 : a[1] - b[1]; }).map(x => x[0]); return c; };
 async function pide(extra){
   const r = await red(API + '?bandeja=1&dias=30&k=' + encodeURIComponent(S.k) + extra);
-  const j = await r.json(); if(j.error) throw new Error(j.error);
+  const j = await r.json(); if(j.error) throw new Error(j.error); if(j.version && !C.version) C.version = j.version;
   return (j.BANDEJA || []).map(limpia);
 }
 async function crmPide(accion, datos){
@@ -800,16 +806,17 @@ function todasPend(datos, v){
 /* Lo que quedaba a medio escribir en una tarjeta que se va: pasa a «Aviso suelto», no se pierde de vista. */
 const borrador = kb => { const e = campo(kb); return String(e ? e.value : BORR[kb] || '').trim(); };
 function aSuelto(cli, id){
-  const kb = cli + '|' + id, t = borrador(kb), s = cli + '|suelto'; if(!t) return false;
+  const kb = cli + '|' + id, t = borrador(kb), s = cli + '|suelto'; if(!t && !hayFil(kb)) return false;
+  if(hayFil(kb)){ FIL[s] = (FIL[s] || []).concat(FIL[kb]); delete FIL[kb]; } if(!t) return true;
   BORR[s] = BORR[s] ? BORR[s] + '\n' + t : t; delete BORR[kb]; guardaBorr(); return true;
 }
 function yaEsta(cli, id){
   const c = bandejaDe(cli), it = itemDe(cli, id), kb = cli + '|' + id; if(!c || !it) return;
-  if(borrador(kb) && !confirm('Lo que escribiste no se manda: se queda en «Aviso suelto». ¿Dar por visto?')) return;
+  if((borrador(kb) || hayFil(kb)) && !confirm('Lo que preparaste no se manda: se queda en «Aviso suelto». ¿Dar por visto?')) return;
   const el = campo(kb); if(el && document.activeElement === el) el.blur();      // con el teclado abierto tambien se quita
   const q = aSuelto(cli, id);
   const v = vistos(); v[cli + '|' + id] = 1; LS.set('vistos', v); it.visto = true; quitaTarjeta(cli, id); mandaVistos(cli, [it.id]);
-  if(q) toast('Visto. Tu texto queda en «Aviso suelto» de ' + nombre(cli) + '.');
+  if(q) toast('Visto. Lo tuyo queda en «Aviso suelto» de ' + nombre(cli) + '.');
 }
 function todoVisto(cli){
   const c = bandejaDe(cli); if(!c || !puedeEscribir(cli)) return;
@@ -817,11 +824,16 @@ function todoVisto(cli){
   const v = vistos(), ids = pendItems(c).map(i => i.id); ids.forEach(id => { v[cli + '|' + id] = 1; aSuelto(cli, id); }); LS.set('vistos', v); pinta(); mandaVistos(cli, ids);
 }
 /* Manda un mensaje tuyo. Lanza si el puente dice que no. */
-async function enviaMensaje(cli, para, texto, cita){
-  const d = new Date(), m = {id: 'ms~' + d.getTime(), fecha: ahoraTx(d), de: 'salva', para: para || '', texto: texto, cita: cita || ''};
-  const r = await red(API, CUERPO({cliente: cli, token: S.k, mensajes: [m]}, true));
-  const j = await r.json(); if(j.error) throw new Error(j.error);
+/* fil (v4.25): un archivo {b, tipo, extra}; su mensaje va en el mismo envío. La ID se queda en él: si falla y se repite, no se duplica. */
+async function enviaMensaje(cli, para, texto, cita, fil){
+  const d = new Date(), m = {id: (fil && fil.mid) || 'ms~' + d.getTime(), fecha: ahoraTx(d), de: 'salva', para: para || '', texto: texto, cita: cita || ''};
+  const o = {cliente: cli, token: S.k, mensajes: [m]}; let que = '';
+  if(fil){ fil.mid = m.id; que = ['CHAT', fil.tipo].concat(fil.extra ? [fil.extra] : []).join(' · '); const mi = adjMime(fil.b);
+    o.video = {id: 'adj~' + m.id, tipo: 'chat', fecha: HOY(), que: que, mime: mi, nombre: fil.tipo === 'documento' ? fil.extra : fil.tipo + '-' + HOY() + (ADJ_EXT[mi] || ''), datos: await adjB64(fil.b)}; }
+  const r = await red(API, CUERPO(o, true));
+  const j = await r.json(); if(j.error || (fil && !j.adjunto)) throw new Error(j.error || 'el puente no guardó el archivo');
   const c = bandejaDe(cli), f = {ID: m.id, FECHA: m.fecha, DE: 'salva', PARA: m.para, CITA: m.cita, TEXTO: m.texto};
+  if(fil){ f.ADJ = {id: 'adj~' + m.id, que: que, enlace: ''}; S.fotos['adj|' + cli + '|' + f.ADJ.id] = {src: fil.url}; }
   S.enviados.push({t: Date.now(), cli: cli, id: para || '', m: f}); LS.set('enviados', S.enviados);
   if(c){ (c.mensajes = c.mensajes || []).push(f); const it = para ? itemDe(cli, para) : null; if(it) it.respondido = true; guarda(); }
   return m;
@@ -831,18 +843,21 @@ async function responder(cli, id, emo){
   const it = id ? itemDe(cli, id) : null; if(id && !it) return;
   const kb = cli + '|' + (id || 'suelto'), el = campo(kb);
   if(it && it.respondido && !confirm('Esa ya está respondida (quizá en otro aparato). ¿Mandar otra respuesta?')){ pinta(); return; }
-  let tx = emo || borrador(kb), junto = !emo; if(!tx){ toast('Escribe algo primero'); return; }
+  let tx = emo || borrador(kb), junto = !emo; const F = emo ? [] : (FIL[kb] || []).slice(); if(!tx && !F.length){ toast('Escribe algo primero'); return; }
+  if(S.graba && S.graba.kb === kb){ toast('Termina primero el audio.'); return; }
   if(emo && borrador(kb)){                                             // una reaccion con algo escrito en la misma tarjeta
     if(confirm('¿Mandar también lo que escribiste? Si no, va sólo la reacción y tu texto queda en «Aviso suelto».')){ tx = emo + ' ' + borrador(kb); junto = true; }
   }
   const sobre = it ? null : S.sobre[cli];
-  const clave = cli + '|' + (it ? it.id : '') + '|' + tx;            // 30 nov: un segundo toque mientras sale no lo manda otra vez
-  if(S.mandando[clave]){ toast('Ya se está enviando…'); return; } S.mandando[clave] = 1; toast('Enviando…', null, ESPERA);
+  const clave = cli + '|' + (it ? it.id : '') + '|' + (F.length ? 'archivos' : tx);            // 30 nov: un segundo toque mientras sale no lo manda otra vez
+  if(S.mandando[clave]){ toast('Ya se está enviando…'); return; } S.mandando[clave] = 1; toast(F.length ? 'Enviando el archivo…' : 'Enviando…', null, F.length ? 15 * 6e4 : ESPERA);
   const cita = sobre ? sobre.cita : it ? (it.tipo === 'foto' ? FOTO_ET(String(it.id || ''))[1] : (TIPO_CITA[it.tipo] || '')) + (it.que && it.tipo !== 'mensaje' ? ' · ' + it.que : '') + ' · ' + fecha(it.fecha) + '\n«' + String(it.texto || '').slice(0, 280) + '»' : '';
   if(el){ if(document.activeElement === el) el.blur(); el.disabled = true; }
   try{
-    await enviaMensaje(cli, it ? it.id : '', tx, cita);
-    if(junto || !borrador(kb)){ delete BORR[kb]; guardaBorr(); } else if(it) aSuelto(cli, it.id);
+    for(let i = 0; i < F.length; i++){ await enviaMensaje(cli, it ? it.id : '', adjEt(F[i]) + (tx ? '\n' + tx : ''), i ? '' : cita, F[i]);   // lo escrito, con el primero
+      tx = ''; delete BORR[kb]; guardaBorr(); FIL[kb] = (FIL[kb] || []).filter(x => x !== F[i]); }
+    if(!F.length) await enviaMensaje(cli, it ? it.id : '', tx, cita);
+    if(junto || !(borrador(kb) || hayFil(kb))){ delete BORR[kb]; guardaBorr(); } else if(it) aSuelto(cli, it.id);
     if(sobre){ delete S.sobre[cli]; if(sobre.k) ponMolVista(sobre.k); }
     toast(emo && !junto ? 'Reacción enviada ' + emo : 'Enviado. Lo verá en «Mensajes».');
     if(it) quitaTarjeta(cli, it.id); else { const e2 = campo(kb); if(e2){ e2.value = ''; e2.disabled = false; } pintaLuego(); }
@@ -872,6 +887,93 @@ async function verFoto(cli, id){
   await verArchivo(cli, it.id, k);
   if(S.fotos[k] && S.fotos[k].src && !S.fotos[k].video && it.tipo === 'video'){ it.tipo = 'foto'; pintaLuego(); }
 }
+
+/* ===================== ARCHIVOS Y AUDIOS (Salva, 21 dic) =====================
+   Foto, vídeo, documento o audio, de los dos lados. Un archivo es un mensaje más (TEXTO «📷 Foto» y debajo lo que se escriba) y su
+   fila de VIDEOS, adj~<ID del mensaje>, que dice qué es («CHAT · foto», «CHAT · documento · informe.pdf», «CHAT · audio · 0:42»).
+   Van juntos en un envío (video.tipo 'chat', puente v4.25); la app de ella usa lo mismo. Aquí lo elegido vive en FIL, por caja
+   (cliente|tarjeta), sólo mientras el panel está abierto. Repetir un envío no lo duplica: va con la misma ID. */
+const FIL = {}, ADJ_MB = 35, ADJ_VARIOS = 5, ADJ_SEG = 300;
+const ADJ_T = {foto: ['📷', 'Foto'], video: ['🎥', 'Vídeo'], documento: ['📄', 'Documento'], audio: ['🎤', 'Audio']};
+const adjSabe = () => { const m = /v(\d+)\.(\d+)/.exec(C.version || ''); return !!m && (+m[1] > 4 || (+m[1] === 4 && +m[2] >= 25)); };
+const adjPartes = a => { const p = String((a && a.que) || '').split(' · '); return p[0] === 'CHAT' && ADJ_T[p[1]] ? {tipo: p[1], extra: p.slice(2).join(' · ')} : null; };
+const adjEt = x => ADJ_T[x.tipo][0] + ' ' + (x.tipo === 'documento' && x.extra ? x.extra : ADJ_T[x.tipo][1] + (x.tipo === 'audio' && x.extra ? ' (' + x.extra + ')' : ''));
+const adjResto = t => String(t || '').split('\n').slice(1).join('\n').trim();
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const ADJ_EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'video/mp4': '.mp4', 'video/quicktime': '.mov', 'video/webm': '.webm', 'audio/mp4': '.m4a', 'audio/webm': '.webm', 'audio/mpeg': '.mp3'};
+const adjMime = b => String((b && b.type) || '').split(';')[0].toLowerCase();
+const hayFil = kb => !!(FIL[kb] && FIL[kb].length);
+const adjB64 = b => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = mal; r.readAsDataURL(b); });
+const adjBytes = t => { const s = atob(String(t).replace(/[^A-Za-z0-9+/=]/g, '')), u = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+/* Lo que pesa la foto: 1600 px y JPEG, como en su app; y sin la ubicación. */
+const fotoChica = f => new Promise((ok, mal) => { const u = URL.createObjectURL(f), i = new Image(); i.onerror = () => { URL.revokeObjectURL(u); mal(new Error('foto')); };
+  i.onload = () => { const e = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * e); c.height = Math.round(i.naturalHeight * e);
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? ok(b) : mal(new Error('foto')), 'image/jpeg', 0.82); }; i.src = u; });
+function adjElige(kb){
+  const v = $('adj_in'); if(v) v.remove(); const i = document.createElement('input'); i.type = 'file'; i.id = 'adj_in'; i.multiple = true; i.style.display = 'none';
+  i.onchange = () => { const L = Array.from(i.files || []); i.remove(); adjPon(kb, L); }; document.body.appendChild(i); i.click();
+}
+async function adjPon(kb, L){
+  const F = FIL[kb] = FIL[kb] || [];
+  if(F.length + L.length > ADJ_VARIOS) toast('Como mucho, cinco archivos a la vez.');
+  for(const f of L.slice(0, Math.max(0, ADJ_VARIOS - F.length))){
+    const n = String(f.name || ''), t = String(f.type || ''), x = {b: f, extra: '', tipo: /^image\//.test(t) || /\.(hei[cf]|jpe?g|png|webp|gif)$/i.test(n) ? 'foto' : /^video\//.test(t) || /\.(mov|mp4|m4v)$/i.test(n) ? 'video' : /^audio\//.test(t) || /\.(m4a|mp3|wav|opus|ogg|aac)$/i.test(n) ? 'audio' : 'documento'};
+    if(x.tipo === 'foto') try{ x.b = await fotoChica(f); }catch(e){ x.tipo = 'documento'; }
+    if(x.b.size > ADJ_MB * 1048576){ toast('«' + n + '» pesa ' + Math.round(x.b.size / 1048576) + ' MB y el máximo son 35.'); continue; }
+    if(!x.b.size) continue;
+    if(x.tipo === 'documento') x.extra = (n || 'documento').replace(/\s*·\s*/g, ' - ').slice(-80);
+    x.url = URL.createObjectURL(x.b); F.push(x);
+  }
+  pinta();
+}
+/* Las filas de botones: elegir y grabar, lo elegido y, mientras graba, sólo eso. bt: el botón de enviar de siempre. */
+function filaEnvio(kb, bt){
+  if(!adjSabe()) return bt; const G = S.graba, k = at({x: kb});
+  if(G && G.kb === kb) return `<div class="row adj-g">${G.t0 ? `<button type="button" class="btn" data-a="grabaTira">Borrar</button><span class="gr" role="status"><i></i><b id="gra_t">${mmss((Date.now() - G.t0) / 1000)}</b> Grabando…</span><button type="button" class="btn pri" data-a="grabaListo">Listo</button>` : '<span class="sm">Abriendo el micrófono…</span>'}</div>`;
+  const F = FIL[kb] || [];
+  return `${F.length ? `<div class="adj-l">${F.map((x, i) => `<div class="adj-f">${x.tipo === 'foto' ? `<img src="${esc(x.url)}" alt="Foto">` : x.tipo === 'audio' ? `<audio src="${esc(x.url)}" controls preload="metadata"></audio>` : `<span>${esc(adjEt(x))}</span>`}<button type="button" class="pos"${at({a: 'adjQuita', x: kb, i})}>Quitar</button></div>`).join('')}</div>` : ''}
+    ${bt}<button type="button" class="btn ic" data-a="adjElige"${k} aria-label="Adjuntar foto, vídeo o documento" title="Adjuntar foto, vídeo o documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-8.200 8.200a5 5 0 0 1-7.100-7.100l8.600-8.600a3.400 3.400 0 0 1 4.800 4.800l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.800-7.800"/></svg></button>${window.MediaRecorder && navigator.mediaDevices ? `<button type="button" class="btn ic" data-a="graba"${k} aria-label="Grabar un audio" title="Grabar un audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>` : ''}`;
+}
+/* Grabar: al acabar se queda en la caja, para oírlo antes de mandarlo. Cinco minutos como mucho. */
+async function grabaIni(kb){
+  if(S.graba){ toast('Ya hay un audio grabándose.'); return; } const G = S.graba = {kb}; pinta(); let st;
+  try{ st = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  catch(e){ S.graba = null; pinta(); toast(e && e.name === 'NotAllowedError' ? 'El micrófono no tiene permiso. Actívalo en los ajustes del teléfono o del navegador.' : 'No se pudo abrir el micrófono.'); return; }
+  const apaga = () => st.getTracks().forEach(t => t.stop());
+  const mt = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => { try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } }); let mr;
+  try{ mr = new MediaRecorder(st, Object.assign({audioBitsPerSecond: 48000}, mt ? {mimeType: mt} : {})); mr.start(); }catch(e){ apaga(); S.graba = null; pinta(); toast('No se pudo abrir el micrófono.'); return; }
+  Object.assign(G, {mr, t0: Date.now(), L: []}); mr.ondataavailable = e => { if(e.data && e.data.size) G.L.push(e.data); };
+  mr.onstop = () => { clearInterval(G.reloj); apaga(); if(S.graba === G) S.graba = null; const s = G.dur || (Date.now() - G.t0) / 1000, b = new Blob(G.L, {type: String(mr.mimeType || mt || 'audio/mp4').split(';')[0]});
+    if(!G.tira){ if(s < 1 || !b.size) toast('Muy corto.'); else (FIL[kb] = FIL[kb] || []).push({b, tipo: 'audio', extra: mmss(s), url: URL.createObjectURL(b)}); } pinta(); };
+  G.reloj = setInterval(() => { const s = (Date.now() - G.t0) / 1000, e = $('gra_t'); if(e) e.textContent = mmss(s); if(s >= ADJ_SEG || !e || document.hidden) grabaFin(false); }, 250);
+  pinta();
+}
+function grabaFin(tira){ const G = S.graba; if(!G || !G.mr || G.dur) return; G.dur = (Date.now() - G.t0) / 1000; G.tira = tira; try{ G.mr.stop(); }catch(e){ S.graba = null; pinta(); } }
+/* Lo que llegó (o mandaste): la foto y el audio se traen solos en la conversación abierta; el vídeo, al tocarlo; el documento, en Drive. */
+async function adjTrae(cli, a){
+  const k = 'adj|' + cli + '|' + a.id, p = adjPartes(a); if(!p || (S.fotos[k] && (S.fotos[k].src || S.fotos[k].cargando))) return; S.fotos[k] = {cargando: true}; pintaLuego();
+  try{
+    const pide = async n => { const r = await red(API + '?archivo=' + encodeURIComponent(a.id) + '&cliente=' + encodeURIComponent(cli) + '&parte=' + n + '&k=' + encodeURIComponent(S.k)), j = await r.json(); if(j.error || !j.ARCHIVO || !j.ARCHIVO.DATOS) throw new Error(j.error || 'no está el archivo'); return j.ARCHIVO; };
+    const z = await pide(1), n = +z.PARTES || 1, P = [adjBytes(z.DATOS)]; for(let i = 2; i <= n; i += 3) await Promise.all([i, i + 1, i + 2].filter(x => x <= n).map(async x => { P[x - 1] = adjBytes((await pide(x)).DATOS); }));
+    S.fotos[k] = {src: URL.createObjectURL(new Blob(P, {type: String(z.MIME || '')}))};
+  }catch(e){ S.fotos[k] = {err: 'No se ha podido cargar: ' + (e.message || e)}; }
+  pintaLuego();
+}
+function vAdj(cli, a){
+  const p = adjPartes(a); if(!p) return ''; const f = S.fotos['adj|' + cli + '|' + a.id] || {}, enl = urlOk(a.enlace), dr = enl ? `<a href="${esc(enl)}" target="_blank" rel="noopener noreferrer" class="ln">${p.tipo === 'documento' ? 'Abrir en Drive' : 'o en Drive'}</a>` : '';
+  if(p.tipo === 'documento') return `<div class="adj-f"><span>${esc(adjEt(p))}</span>${dr || '<span class="sm">Se abre en Drive cuando actualices.</span>'}</div>`;
+  if(f.src) return p.tipo === 'foto' ? `<img class="adj-m" src="${esc(f.src)}" alt="Foto">` : p.tipo === 'video' ? `<video class="adj-m" src="${esc(f.src)}" controls playsinline></video>` : `<audio class="adj-m" src="${esc(f.src)}" controls preload="metadata"></audio>`;
+  return `<div class="row" style="margin-top:8px">${f.cargando ? `<span class="sm">Cargando ${p.tipo === 'foto' ? 'la foto' : p.tipo === 'video' ? 'el vídeo' : 'el audio'}…</span>` : `${f.err ? `<span class="sm">${esc(f.err)}</span>` : ''}<button type="button" class="btn peq"${at({a: 'adjVer', id: cli, x: a.id})}>${p.tipo === 'foto' ? 'Ver la foto' : p.tipo === 'video' ? 'Ver el vídeo' : 'Escuchar · ' + esc(p.extra)}</button>${dr}`}</div>`;
+}
+const adjTexto = (a, t) => adjPartes(a) ? adjResto(t) : String(t || '');
+/* En la conversación abierta: las fotos y los audios más nuevos, hasta seis, de uno en uno */
+let adjAutoYa = false;
+async function adjAuto(){
+  const r = ruta(), c = r.a === 'preguntas' && r.b === 'p' ? bandejaDe(r.c) : null; if(!c || adjAutoYa) return; adjAutoYa = true;
+  try{ const L = (S.filtro === 'pend' ? pendItems(c) : c.items || []).map(i => i.adj).concat(S.filtro === 'hist' ? (c.mensajes || []).slice().sort((a, b) => String(b.FECHA).localeCompare(String(a.FECHA))).map(m => m.ADJ) : []).filter(a => { const p = adjPartes(a); return p && (p.tipo === 'foto' || p.tipo === 'audio') && urlOk(a.enlace) && !S.fotos['adj|' + c.cliente + '|' + a.id]; }).slice(0, 6);
+    for(const a of L){ if(ruta().c !== c.cliente) break; await adjTrae(c.cliente, a); } }finally{ adjAutoYa = false; }
+}
+const sonando = () => Array.from(document.querySelectorAll('#app audio,#app video')).some(e => !e.paused && !e.ended);
 
 /* ===================== AVISOS: quien necesita algo de ti (criterio nuestro: los plazos no salen del metodo) ===================== */
 const PLAZO = {cobro: 14, bloque: 14, anota: 5, anotaMal: 10, comp: 21, viaje: 21, vieja: 48, molestia: 7, papeles: 5};
@@ -980,7 +1082,7 @@ function vItem(c, it, o){
     ${o.nombre ? `<div style="margin-bottom:4px"><a class="lk" href="${href('preguntas/p/' + c.cliente)}">${esc(c.nombre || c.cliente)}</a></div>` : ''}
     <div class="tipo">${esc(tipoDe(it))} · ${esc(txCuando(it))}</div>
     ${it.que ? (it.tipo === 'mensaje' ? `<div class="cita" style="margin-top:4px">${esc(it.que)}</div>` : `<div class="que">${esc(it.que)}</div>`) : ''}
-    <div class="tx">${esc(it.texto || '(sin texto)')}</div>
+    ${it.adj ? vAdj(c.cliente, it.adj) : ''}${it.adj && !adjTexto(it.adj, it.texto) ? '' : `<div class="tx">${esc(it.adj ? adjTexto(it.adj, it.texto) : it.texto || '(sin texto)')}</div>`}
     ${it.tipo === 'foto' ? `<div style="margin:8px 0 0">${ft.src ? `<img src="${esc(ft.src)}" alt="${esc(tipoDe(it))}" style="width:100%;border-radius:10px">` : ft.cargando ? '<p class="sm">Cargando la foto…</p>'
         : `${ft.err ? `<p class="sm">${esc(ft.err)}</p>` : ''}<button type="button" class="btn" data-a="verFoto"${d}>Ver la foto aquí</button>${enl ? ` <a href="${esc(enl)}" target="_blank" rel="noopener noreferrer" class="ln">o en Drive</a>` : ''}`}</div>`
       : it.tipo === 'video' ? `<div style="margin:8px 0 0">${ft.src ? (ft.video ? `<video src="${esc(ft.src)}" controls playsinline style="width:100%;border-radius:10px"></video>` : `<img src="${esc(ft.src)}" alt="Foto" style="width:100%;border-radius:10px">`)
@@ -990,8 +1092,8 @@ function vItem(c, it, o){
       : (it.respuesta ? `<div class="resp">${esc(it.respuesta)}</div>` : it.visto ? '<div class="resp"><span class="sm">✓ Ya está</span></div>' : '')}
     ${it.respondido || o.sinResp ? '' : `<div class="reac">${REACCIONES.map(e => `<button type="button" data-a="reac" data-e="${e}"${d} aria-label="Reaccionar ${e} a ${esc(c.nombre || c.cliente)}">${e}</button>`).join('')}</div>
       ${caja(k, 'O escríbele', 'Responder a ' + (c.nombre || c.cliente))}
-      <div class="row" style="margin-top:8px"><button type="button" class="btn pri" data-a="responder"${d}>Responder</button>
-      ${o.pend ? `<button type="button" class="btn" data-a="yaEsta"${d}>Ya está</button>` : ''}</div>`}
+      <div class="row" style="margin-top:8px">${filaEnvio(k, `<button type="button" class="btn pri" data-a="responder"${d}>Responder</button>`)}
+      ${o.pend && !(S.graba && S.graba.kb === k) ? `<button type="button" class="btn" data-a="yaEsta"${d}>Ya está</button>` : ''}</div>`}
   </div>`;
 }
 /* Quita la tarjeta al momento, sin repintar (puedes estar escribiendo en otra). */
@@ -1112,6 +1214,7 @@ function vAvisoApp(a){
       <div class="que mut">${esc(a.RESUMEN || '')}</div>
       <div class="sm">${[cuando, a.ENVIADO ? 'llegó ' + hace(a.ENVIADO) : ''].filter(Boolean).map(esc).join(' · ')}</div>
       ${a.RESPUESTA ? `<div class="sm">Le dijiste: ${esc(a.RESPUESTA)}</div>` : ''}
+      ${cli ? plega('avr~' + id, a.RESPUESTA ? 'Cambiar lo que le dijiste' : 'Contestarle aquí', `${caja('av|' + id, 'Lo ve en su aviso, en «Avisar a Salva»', 'Contestar al aviso de ' + nombre(cli), 'maxlength="1000"')}<div class="row" style="margin:8px 0 4px">${btn('Enviar', 'avResp', {id}, 'pri')}</div>`, false) : ''}
       ${ficha ? plega('avf~' + id, 'Ver ficha', `<div style="margin:2px 0 4px">${ficha}</div>`, false) : ''}</div>
     <div class="ac">${bt}${cli && g.o === 0 ? btn('Escribirle', 'escribir', {id: cli}) : ''}</div></article>`;
 }
@@ -1164,12 +1267,12 @@ function vConversacion(c){
       <h2 style="margin:0;flex:1;min-width:0">${esc(c.nombre || cli)}</h2>${conCrm() && pers(cli) ? `<a class="btn peq" href="${href('p/' + cli)}">Ficha</a>` : ''}</div>
     ${puedeEscribir(cli) ? `<div class="card"><b>Aviso suelto</b><p class="sm">Le aparece en su app como mensaje tuyo, ${S.sobre[cli] ? 'con esta cita.' : 'sin cita.'}</p>${S.sobre[cli] ? `<div class="sobre">${esc(S.sobre[cli].cita)}</div><button type="button" class="pos" style="padding:6px 0"${at({a: 'quitaSobre', c: cli})}>Quitar la cita</button>` : ''}
       ${caja(cli + '|suelto', 'Por ejemplo: estás anotando mal el RIR…', 'Aviso suelto para ' + (c.nombre || cli))}
-      <button type="button" class="btn pri" style="margin-top:8px" data-a="avisoSuelto"${at({c: cli})}>Enviar</button></div>` : `<div class="card"><p class="mut">No está en activo: desde aquí no se le puede escribir.</p></div>`}
+      <div class="row" style="margin-top:8px">${filaEnvio(cli + '|suelto', `<button type="button" class="btn pri" data-a="avisoSuelto"${at({c: cli})}>Enviar</button>`)}</div></div>` : `<div class="card"><p class="mut">No está en activo: desde aquí no se le puede escribir.</p></div>`}
     ${filtros([['pend', 'Sin responder'], ['todo', 'Todo'], ['hist', 'Conversación']], S.filtro, 'filtro', 'Qué ver')}
     ${S.filtro === 'pend' && pd.length > 3 && puedeEscribir(cli) ? `<p class="sm" style="margin:-4px 0 10px">«Ya está» lo quita sin escribirle. <button type="button" class="pos" style="padding:6px 0;color:var(--verde)" data-a="todoVisto"${at({c: cli})}>Dar todo por visto</button></p>` : ''}
     ${S.filtro === 'hist'
       ? (hist.length ? hist.map(m => `<div class="msj ${m.DE === 'cliente' ? 'cliente' : ''}">
-          ${m.CITA ? `<div class="cita">${esc(m.CITA)}</div>` : ''}<div style="white-space:pre-line">${esc(m.TEXTO)}</div>
+          ${m.CITA ? `<div class="cita">${esc(m.CITA)}</div>` : ''}${m.ADJ ? vAdj(cli, m.ADJ) : ''}<div style="white-space:pre-line">${esc(adjTexto(m.ADJ, m.TEXTO))}</div>
           <div class="sm" style="margin-top:4px">${m.DE === 'cliente' ? esc(c.nombre || 'Ella') : 'Tú'} · ${esc(m.DE === 'cliente' ? txCuando({id: m.ID, fecha: m.FECHA}) : fecha(m.FECHA))}${m.DE === 'salva' ? (m.LEIDO ? ' · leído ' + esc(m.LEIDO) : ' · sin leer') : ''}</div></div>`).join('')
         : '<div class="card"><p class="mut">Todavía no hay mensajes.</p></div>')
       : (items.length ? items.map(it => vItem(c, it, o)).join('') : '<div class="card"><p class="mut">Nada sin responder.</p></div>')}`;
@@ -2605,7 +2708,9 @@ function aliCompara(p, R, avisos){
   if(!aliEsO(p) || p.estado !== 'plan') return {mal, ojo};
   if(!aliEsO(R)){ ojo.push('No hay respuestas suyas con las que compararlo.'); return {mal, ojo}; }
   const t = aliEsO(R.tu) ? R.tu : {}, no = aliEsO(R.no) ? R.no : {}, b = aliEsO(p.base) ? p.base : {}, q = aliEsO(p.quita) ? p.quita : {}, d = aliEsO(p.datos) ? p.datos : {}, m = aliMira(R);
-  const dif = [['edad', 'años'], ['altura', 'cm'], ['peso', 'kg']].filter(x => aliNum(d[x[0]]) && aliNum(t[x[0]]) && d[x[0]] !== t[x[0]]).map(x => coma(d[x[0]]) + ' ' + x[1] + ' y contestó ' + coma(t[x[0]]));
+  const enLb = aliNum(t.peso) && aliNum(d.peso) && t.peso !== d.peso && Math.abs(t.peso * 0.45359237 - d.peso) < 0.5;   // contestó en libras: no es otra persona
+  if(enLb) ojo.push('Contestó ' + coma(t.peso) + ' de peso: son libras (' + coma(d.peso) + ' kg), y el plan usa los kg.');
+  const dif = [['edad', 'años'], ['altura', 'cm'], ['peso', 'kg']].filter(x => !(x[0] === 'peso' && enLb) && aliNum(d[x[0]]) && aliNum(t[x[0]]) && d[x[0]] !== t[x[0]]).map(x => coma(d[x[0]]) + ' ' + x[1] + ' y contestó ' + coma(t[x[0]]));
   if((b.sexo === 'M' || b.sexo === 'H') && t.sexo && b.sexo !== t.sexo) dif.unshift((b.sexo === 'M' ? 'mujer' : 'hombre') + ' y contestó ' + (t.sexo === 'M' ? 'mujer' : 'hombre'));
   if(dif.length) ojo.push('Puede ser de otra persona, o de respuestas viejas: el plan dice ' + dif.join('; ') + '.');
   const ya = aliL(q.alergia), falta = aliL(no.alergias).filter(x => ALI_ALER[pl(x)] && ya.indexOf(ALI_ALER[pl(x)]) < 0);
@@ -2983,6 +3088,8 @@ const A = {
   releer(x){ if(C.leyendo[x.id]) return; leeUno(x.id).then(ok => { toast(ok ? nombre(x.id) + ': al día.' : 'No se pudo leer: ' + (C.fallos[x.id] || '')); pintaLuego(); }); pinta(); },
   /* bandeja */
   responder(x){ responder(x.c, x.i); }, reac(x){ responder(x.c, x.i, x.e); }, avisoSuelto(x){ responder(x.c, ''); }, yaEsta(x){ yaEsta(x.c, x.i); }, todoVisto(x){ todoVisto(x.c); }, verFoto(x){ verFoto(x.c, x.i); },
+  adjElige(x){ adjElige(x.x); }, adjQuita(x){ const z = (FIL[x.x] || []).splice(+x.i, 1)[0]; if(z) URL.revokeObjectURL(z.url); pinta(); }, adjVer(x){ const [t, m] = [x.x, String(x.x).slice(4)], c = bandejaDe(x.id), i = c && ((c.items || []).find(y => y.id === m) || {}).adj, g = c && ((c.mensajes || []).find(y => y.ID === m) || {}).ADJ; if(i || g) return adjTrae(x.id, i || g); },
+  graba(x){ grabaIni(x.x); }, grabaListo(){ grabaFin(false); }, grabaTira(){ grabaFin(true); },
   filtro(x){ S.filtro = x.x; pinta(); }, masTodas(){ U.nTodas += 40; pinta(); },
   /* personas y entrenos */
   salta(x){ const e = $(x.x); if(e) e.scrollIntoView({block: 'start'}); },
@@ -3093,6 +3200,11 @@ const A = {
     toast('Guardando…', null, ESPERA);
     return escribe(async () => { try{ await crmPide('aviso', {id: a.ID, estado: a.ESTADO}); toast(nombre(a.CLIENTE) + ': ' + (a.ESTADO === 'ajustado' ? 'plan ajustado' : a.ESTADO === 'visto' ? 'visto' : 'sin mirar') + '.', () => A.avApp({id: a.ID, x: antes})); }
       catch(e){ a.ESTADO = antes; toast('No se ha podido cambiar: ' + (e.message || e)); } }); },
+  /* v4.24 ya lo admitía: la respuesta al aviso, que ella ve en su ficha («Salva te dice»). Un aviso sin mirar pasa a visto. */
+  avResp(x){ const a = (C.avApp || []).find(y => String(y.ID) === x.id), kb = 'av|' + x.id, tx = borrador(kb); if(!a) return; if(!tx){ toast('Escribe algo primero'); return; }
+    const est = String(a.ESTADO || '') || 'visto'; toast('Enviando…', null, ESPERA);
+    return escribe(async () => { try{ await crmPide('aviso', {id: a.ID, estado: est, respuesta: tx}); a.ESTADO = est; a.RESPUESTA = tx; delete BORR[kb]; guardaBorr(); U.abre['avr~' + x.id] = false; const e = campo(kb); if(e && document.activeElement === e) e.blur(); toast('Enviado. ' + nombre(a.CLIENTE) + ' lo ve en su aviso.'); pinta(); }
+      catch(e){ toast('No se ha podido enviar: ' + (e.message || e)); } }); },
   soliEst(x){ const s = (C.soli || []).find(y => y.id === x.id); if(!s || s.estado === x.x) return; const antes = s.estado; s.estado = x.x; pinta();
     toast('Guardando…', null, ESPERA);
     return escribe(async () => { try{ await crmPide('solicitud', {id: s.id, estado: x.x}); toast(s.nombre + ': ' + x.x + '.', () => A.soliEst({id: s.id, x: antes})); }catch(e){ s.estado = antes; toast('No se ha podido cambiar: ' + (e.message || e)); } }); },
@@ -3177,14 +3289,14 @@ function pinta(sola){
     else if(e.dataset.scr === 'cua'){ const th = e.querySelector('th.hoyc'); if(th) e.scrollLeft = Math.max(0, th.offsetLeft + th.offsetWidth - e.clientWidth + 12); }      // hoy, a la vista
     else if(e.classList.contains('fil')){ const on = e.querySelector('button.on'); if(on && e.scrollWidth > e.clientWidth) e.scrollLeft = Math.max(0, on.offsetLeft - 60); } });
   rutaAntes = location.hash;
-  reponFoco(foco); reancla(anc);
+  reponFoco(foco); reancla(anc); setTimeout(adjAuto, 300);
 }
 /* Hay texto seleccionado (para copiarlo). */
 const seleccionando = () => { try{ const s = getSelection(); return !!s && !s.isCollapsed && !!s.anchorNode && $('app').contains(s.anchorNode); }catch(e){ return false; } };
 /* Para lo que llega solo: junta cambios y espera si estas escribiendo, tocando, seleccionando o con una hoja abierta. */
 function pintaLuego(){
   pendRep = true; if(tLuego) return;
-  tLuego = setTimeout(() => { tLuego = 0; if(!pendRep) return; if(escribiendo() || tocando || hoja.open || seleccionando()){ C.av = null; pintaNav(); pintaEstado(); return; } pinta(true); }, 220);
+  tLuego = setTimeout(() => { tLuego = 0; if(!pendRep) return; if(escribiendo() || tocando || hoja.open || seleccionando() || S.graba || sonando()){ C.av = null; pintaNav(); pintaEstado(); return; } pinta(true); }, 220);
 }
 function pintaNav(){
   const nav = $('nav'); if(!S.k){ nav.innerHTML = ''; return; }
@@ -3255,6 +3367,7 @@ document.addEventListener('input', e => { const t = e.target;
 document.addEventListener('keydown', e => { if(e.target.id === 'k' && e.key === 'Enter') A.entrar(); });
 document.addEventListener('toggle', e => { const d = e.target.dataset && e.target.dataset.d; if(d) U.abre[d] = e.target.open; }, true);
 document.addEventListener('change', e => { const t = e.target; if(t.dataset.c === 'ordP'){ U.ordP = t.value; t.blur(); pinta(); } if(t.dataset.c === 'clase'){ U.clase = t.value; t.blur(); pinta(); } if(t.dataset.c === 'est'){ t.blur(); A.est({x: t.value}); } if(t.dataset.c === 'soliEst'){ t.blur(); A.soliEst({id: t.dataset.id, x: t.value}); } });
+['pause', 'ended'].forEach(n => document.addEventListener(n, () => { if(pendRep) pintaLuego(); }, true));
 document.addEventListener('focusout', () => setTimeout(() => { if(pendRep) pintaLuego(); }, 120));
 hoja.addEventListener('close', () => { if(!hoja.open){ hojaFn = null; if(pendRep) pintaLuego(); } });
 addEventListener('pointerdown', () => { tocando = true; ultToque = Date.now(); clearTimeout(tTocando); tTocando = setTimeout(() => { tocando = false; }, 4000); }, true);

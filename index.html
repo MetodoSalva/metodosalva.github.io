@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SALVA">
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzJGNkI0QSIvPjx0ZXh0IHg9IjkwIiB5PSIxMTgiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiNGNkYzRUUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNBTFZBPC90ZXh0Pjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script>
 /* Android: cada cliente instala su propio manifest, para que el icono abra
    directamente su plan y no la pagina generica. */
@@ -699,6 +699,7 @@ ul.mat li.mas{color:var(--txt3);font-size:13px}
 .msj-reac{align-self:center;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--txt2);padding:2px 4px;text-align:center}
 .msj-reac .e{font-size:20px}
 .msj-reac .f{color:var(--txt3)}
+.msj-reac .q{display:block;font-size:12.5px;color:var(--txt3);margin-top:2px;overflow-wrap:anywhere}
 .reacs{margin:2px 0 6px}
 .chat-hueco{height:64px}
 .cal-lnks{display:flex;gap:14px;flex-wrap:wrap}
@@ -725,6 +726,44 @@ nav .g{position:relative}
   display:grid;place-items:center;cursor:pointer}
 .chat-barra button svg{width:22px;height:22px}
 :root[data-estilo="deportivo"] .chat-barra button{color:#06140c}
+/* v5.86 (21 dic): fotos, vídeos, documentos y audios en el chat */
+.msj .adj-foto{display:grid;place-items:center;width:220px;max-width:100%;height:220px;padding:0;margin:0 0 4px;border:0;border-radius:11px;overflow:hidden;background:rgba(127,127,127,.16);color:inherit;cursor:pointer}
+.msj .adj-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.msj .adj-foto span{display:grid;justify-items:center;gap:6px;padding:10px;opacity:.85}.msj .adj-foto small{font-size:12.5px}
+.msj .adj-chip{display:flex;align-items:center;gap:10px;width:100%;min-width:190px;min-height:48px;text-align:left;padding:8px 10px;margin:0 0 4px;border:0;border-radius:11px;background:rgba(127,127,127,.16);color:inherit;font:inherit;cursor:pointer}
+.msj .adj-chip i{flex:0 0 22px;display:grid}.msj .adj-chip span{min-width:0}.msj .adj-chip b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.msj .adj-chip small,.msj .adj-er{font-size:12px;opacity:.82}
+.msj .adj-au{display:flex;align-items:center;gap:6px;min-width:216px}
+.msj .adj-au button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+.msj .adj-au .p{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(127,127,127,.2);display:grid;place-items:center}
+.msj .adj-au .b{flex:1;height:44px;min-width:60px;display:flex;align-items:center;position:relative}
+.msj .adj-au .b::before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:4px;background:currentColor;opacity:.28}
+.msj .adj-au .b i{position:relative;height:4px;border-radius:4px;background:currentColor;display:block}
+.msj .adj-au .t{font-size:12px;font-family:var(--m);min-width:32px;text-align:right}.msj .adj-au .v{font-size:12px;font-weight:700;min-width:38px;height:44px}
+.gira{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:giraAdj .8s linear infinite;display:block}
+@keyframes giraAdj{to{transform:rotate(360deg)}}
+.adj-fallo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12.5px}.adj-fallo span{flex:1 1 100%}
+.adj-fallo button{border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-weight:600;min-height:36px;padding:4px 14px;cursor:pointer}
+:root .chat-barra .in button.sec{background:none;color:var(--txt2)}
+.chat-barra.conmic .env,.chat-barra:not(.conmic) .mic-b{display:none}
+.adj-tira{max-width:640px;margin:0 auto 8px;display:flex;gap:8px;overflow-x:auto;padding:6px 6px 0 0}
+.adj-tira .adj-p{position:relative;flex:0 0 auto;height:64px;min-width:64px;max-width:170px;border-radius:11px;background:var(--sup2);border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-size:12.5px;color:var(--txt2)}
+.adj-tira .adj-p.f{padding:0}.adj-tira .adj-p img{width:64px;height:62px;object-fit:cover;border-radius:10px;display:block}
+.adj-tira .adj-p small{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;padding-right:12px}
+:root .chat-barra .adj-tira button.x{position:absolute;top:-6px;right:-6px;width:28px;height:28px;flex:none;background:var(--tinta);color:var(--papel);font-size:13px;border:2px solid var(--papel)}
+.adj-menu{max-width:640px;margin:0 auto 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+:root .chat-barra .adj-menu button{width:auto;height:auto;flex:none;border-radius:12px;background:var(--sup2);border:1px solid var(--linea);color:var(--tinta);display:grid;justify-items:center;gap:4px;padding:10px 4px;font:inherit;font-size:12.5px;line-height:1.2;cursor:pointer}
+.adj-menu button svg{color:var(--verde)}
+.chat-barra .graba{align-items:center}.chat-barra .graba .gr{flex:1;display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.chat-barra .graba .gr i{width:11px;height:11px;border-radius:50%;background:#E5484D;animation:latAdj 1.1s ease-in-out infinite}.chat-barra .graba .gr b{font-family:var(--m)}
+@keyframes latAdj{50%{opacity:.25}}
+.adj-visor{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.adj-visor .vb{display:flex;justify-content:space-between;gap:10px;padding:8px 10px}.adj-visor .vb button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;min-height:44px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.adj-visor .vc{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;padding:4px}
+.adj-visor img,.adj-visor video{max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom}
+.adj-visor .vd{display:grid;justify-items:center;gap:14px;text-align:center;padding:20px;overflow-wrap:anywhere}
+.adj-visor .vd .btn{min-width:200px;text-align:center}.adj-visor .vd a.btn{color:#fff;background:none;border-color:rgba(255,255,255,.4)}
+body.con-visor{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.gira,.chat-barra .graba .gr i{animation:none}}
 body.escribiendo nav{display:none}
 body.escribiendo .chat-barra{bottom:var(--teclado,0px)}
 /* v5.84 (D-393): iOS 26 deja la pantalla corrida al cerrarse el teclado; lo fijo se corre con ella (ajustaFijos). Sólo mientras dura: translate crea bloque contenedor */
@@ -1180,7 +1219,7 @@ html.teclado-ios nav,html.teclado-ios .crono,html.teclado-ios .vuelta{visibility
 
 const API = 'https://script.google.com/macros/s/AKfycbyfsTcjZeECd0Pj3ClrJUqGulma3RBEMcOksb_CAqGIOlGUhNoNfCKDzY35hU73ItDX/exec';
 
-const VERSION = 'v5.85';   // v5.85 (11 dic, D-399, D-388, D-400 y D-404; sin publicar, va en la actualización acumulada con la v5.84, que tampoco salió): Alimentación, fase 4 (D-382 a D-402; app/alimentacion/monta_fase4.py): motor nuevo (diaPara de la fase 2, platos de la fase 3: aceite con tope, segunda grasa, pescado azul, legumbre y calcio), «¿Cuántas comidas hoy? 3 · 4 · 5» con media mañana, «Hacerlo simple» y «Volver al plato original», «Prepara tu semana» con tres botones para rellenar y «Completos | Más simples», «La compra» con «Cocinar y guardar», el cuestionario nuevo (libras, país, horas de trabajo, actividades fijas, cuántas comidas, embarazo y regla sólo a mujeres, alcohol y tabaco, cómo seguir el peso), «Cómo va tu cuerpo» con el peso de hoy, su gráfica, «Toca medir», la silueta con sus medidas y grasa y músculo, y en el seguimiento del domingo el peso (C1) y la cintura y la cadera (C6) ya puestos (puente v4.24 con alimentacion.gs de la fase 4) · todas con la interfaz nueva y sin presentaciones ni instrucciones (fuera «la de siempre», «Ver la presentación otra vez», «Antes de empezar», Novedades, las presentaciones de Sesión libre, Comunidad y Alimentación y las dos pistas del panel de series) y sin «Fácil de leer» (pasa a Claro); los avisos de Hoy se esconden (seguimiento hasta el siguiente que falte, fotos hasta la tanda siguiente o «No quiero fotos», pago dos días, sesiones sin anotar «Ignorar»); «Tu cambio» (fotos de progreso rehechas: antes y ahora deslizando o lado a lado, la tira, todas las tandas e imagen 1080 × 1350 para guardar o compartir); foto del gimnasio en la ficha de viaje; «Avisar a Salva» en el menú, con siete fichas (viaje, fiesta, molestia o dolor, horario, gimnasio o material, competencia, pausa; varios viajes y varias fiestas) y «Lo que ya me contaste» con lo que Salva ya vio; la pregunta fija del seguimiento «¿Viene algo en las próximas 2 semanas…?», que abre las fichas al enviar; y en Hoy, lo de los próximos 14 días (puente v4.24, pestaña AVISOS del CRM) · un ejercicio sin carga (bird dog, dead bug, gato-camello, almeja o «sin peso» en REGISTRO) no pide kilos, sólo reps y RIR; y en un plan por sesiones la etiqueta distingue A, B y C («FUL A», no «FUL») · v5.84 (10 dic, D-393): en iPhone (iOS 26), al cerrarse el teclado la pantalla se quedaba corrida y la cabecera, las pestañas y el descanso, a media pantalla el resto de la sesión (cliente); ahora lo fijo se corre con la pantalla y, con el teclado abierto, las pestañas y el descanso se esconden · v5.83 (4 dic): en Alimentación, «Suplementos recomendados» en la guía (debajo de Agua, plegable: sugerencias según su plan, con su dosis; lo que ya toma, sólo en la ficha de suplementos del panel), su proteína en polvo con los números de su etiqueta (el batido, con agua si no toma leche ni bebida de soya), en «Cambiar» la línea «El cardio a elegir va aparte: no cuenta para la comida.» cuando se le restan sus minutos, y en el cuestionario «Suplementos o batidos que tomas, y cada cuánto» con un ejemplo; en Hoy, el aviso de pago (desde el día que vence hasta que Salva lo marca cobrado; «Entendido» lo quita hasta el día siguiente) (puente v4.23) · v5.82 (3 dic): en Alimentación, «Prepara tu semana» (siete días desde mañana, en cada comida sus cinco opciones, «Como fuera» o «Sin planear», y «Rellenar con la primera opción») y la lista de la compra de lo planeado, con la medida casera y los gramos también al copiarla; se guarda en el teléfono y en el puente (v4.22), que la devuelve en otro teléfono; en la guía, la que planeaste sale marcada («Ir a la que planeaste»; si ese día ya no está entre las opciones, va primera, rehecha para ese día, o «no cuadra»), lo que no se puede quitar dice por qué («Hace falta…») y en almuerzo y cena se puede quitar uno de dos carbohidratos; motor de alimentación al día (el postre de la cena, con la proteína de la merienda y avena si cabe; «Rodaje largo» cuenta como tirada; la arepa y la tortilla de maíz, sólo con lo que se les pone) · v5.81 (2 dic): en la guía de alimentación, las kcal de la comida, iguales en las cinco opciones; «¿Sueles merendar?» en el cuestionario (puente v4.21) y, en la guía, «Hoy no meriendo» (sólo ese día y se puede deshacer) con «¿Ya almorzaste?»: si no, lo de la merienda va al almuerzo y a la cena; si sí, la mitad va a la cena, en un plato más grande o de postre (lácteo o batido de proteína con avena, sin fruta), y arriba, bajo las kcal del plan, «Hoy, sin merienda: unas N kcal»; con un plan de tres comidas, «Hoy sí meriendo»; el cardio a elegir ya no cuenta para la comida (en un día mixto, sus minutos se restan de los de la sesión; el día que sólo trae eso dice «Este cardio no cambia tu comida»); el día de la tirada larga, sin déficit si el plan lo lleva (puente v4.21); en el panel, las señales marcadas en el plan como que no aplican ya no impiden guardar (y se dicen); en la sesión, el calentamiento con formato fijo sale en lista, con el nombre de cada ejercicio enlazado a «Ver cómo se hace» · v5.80 (2 dic): motor de alimentación al día (lo que se escribe a mano y las sesiones por partes, tercera vuelta) y, en el plan flexible, «Tienes sesiones sin registrar» ya no pregunta por las de la semana en curso hasta que termina; el móvil ya no vuelve a mandar las series que ya llegaron (pantalla bloqueada entre series, puente lento, guardar otra vez lo mismo en series, carrera, estaciones, registros o notas; si falla la comunidad, el registro sale igual) y al abrir la app da por enviado lo que la hoja ya tiene igual · v5.79 (1 dic): motor de alimentación al día: si la carrera de la sesión es intensa lo dice el motor (nombre, color y filas), dosis que no entendía (45 minutos, 1 h 15, km y metros), y en «Cambiar por», desayuno y merienda sólo entre alimentos de la misma clase, con el título según lo que queda en el plato (si entra una legumbre, con su arroz, papa o quinoa); al decir «No» al cardio a elegir con la dosis en km, se quitan los minutos que ocupaba (puente v4.20) · v5.78 (1 dic): motor de alimentación corregido (alergias, verduras que no come, freno de fibra y carbohidrato sin la fibra), las sesiones mixtas por partes (fuerza, carrera, estaciones, bici…) y arreglos de la guía; el cuestionario, con una comida por pantalla, verduras, dietas anteriores y Atrás a la pantalla anterior (puente v4.20); «Lo nuevo en el Método» en la pantalla de pausa y en la de plan terminado. v5.77 ALIMENTACIÓN v1 (Salva, 1 dic, D-335): «Alimentación» en el menú de todos; «Muy pronto», cuestionario, guía y «Cómo va tu cuerpo» según lo que diga el puente (v4.19, quién ve qué lo decide él), y las kcal de la sesión bajo el mapa con plan activo · v5.76 «Guardar y enviar» celebra al momento y lo manda por detrás; Comunidad: «Publicar» de un toque, en automático se publica sola en el mismo envío (también con bandera de revisión) y marcarlo publica la de hoy (Salva, 1 dic) · v5.75 «Entrenamientos hechos» en el menú: todo lo anotado, se ve y se corrige aunque cambie el plan (Salva, 30 nov, cliente) · v5.74 la PREGUNTA DE LA SEMANA se ve en todas las apps, una por línea (Salva, 30 nov, D-324); una sesión con series anuladas en la hoja ya no sale como hecha (cliente); los seguimientos de después de la última semana ya no se pisan (cliente, cliente); pantalla de «Terminaste tu plan» y de pausa por salud; enlaces y documentos (cartas) en Mensajes; estaciones escritas en líneas; un mensaje repetido sale una vez; «series,reps,…» en REGISTRO se anota serie por serie (cliente, 24 nov); la Comunidad del Método: 5.ª pestaña, unirse con alias y foto, muro de 30 días con reacciones, compartir desde la celebración (a mano o «Compartir siempre») y desde «Ya hechas» (Salva, 23 nov, D-284); clientas en pausa: pantalla «Tu plan está en pausa» con el mensaje de Salva y sin el plan guardado (D-286); en la vista de uno en uno salen también las filas sin series (avisos, «Hoy hay test», cabeceras de circuito), encima del ejercicio que va detrás (cliente, 26 nov); en cola, el seguimiento no se ofrece antes de que empiece la primera semana (cliente, 27 nov); en iPhone, las pestañas de abajo y el descanso ya no se quedan a media pantalla al guardar una serie con el teclado abierto (cliente, 27 nov); en cola, una semana 00 que no es opcional se enseña sola, con el día en que empieza el plan, y sin la cola ni el seguimiento (cliente, 27 nov) · v5.73 celebración al «Guardar y enviar»: confeti que explota y cae, la frase del día por perfil, 100 en español y 100 en inglés (revisadas por Salva el 24 nov, sin cambios), récords de la sesión «antes → hoy», series, kilos, semana y racha (Salva, 23 nov); «Tu calendario» con suiche Semanal | Mensual, desde la tira de Hoy y desde Progreso, con racha y días del mes; las fechas que llegan de la hoja ya no se corren un día en América y corregir una serie vieja no la cambia de día; «Fácil de leer» con el celular en modo oscuro ya no deja los títulos en blanco sobre blanco; Mensajes pasa a la barra de abajo en lugar de Registro y, con una sesión empezada, botón «Volver a tu sesión»; desde el calendario «Editar» y «Ponerme al día» (Salva, 24 nov) · v5.72 el ritmo o esfuerzo que ya va dentro de MAIN SET no se repite al lado (cliente, 16 nov); «cola_desde» en la ficha: la cola empieza en esa semana y lo de antes es historia (cliente, 19 nov); los mensajes que no salieron por falta de cobertura se reenvían al cargar (21 nov); si el primer extra es una fila info, su título y su texto hacen de cabecera de «Si te sobran minutos» (cliente, 23 nov); un vídeo o una foto que no se envía deja aviso fijo con el motivo y el tope baja a 35 MB (cliente, 23 nov); Mensajes como un chat: barra fija abajo para escribir, crece con el texto, sube con el teclado y se abre por lo último (Salva, 23 nov) · v5.71 «Sesión libre» siempre a mano junto a las del plan: running, fuerza con sus series, pádel, tenis y lo que sea, fuera del plan (Salva, 18 nov); «− serie / + serie» y el aviso de mancuernas ya no van pegados al borde de la tarjeta; presentación de dos pantallas al abrir (Salva, 18 nov); lo que Salva anula en la hoja no revive al tocarlo, la libre no manda el seguimiento a medias y quitar un añadido vacía su nota · v5.70 no propone subir si la última vez dejó 2 o más repeticiones menos en la recámara de las que pide hoy (cliente, 17 nov) · v5.69 el descanso arranca solo al marcar la serie (Salva, 17 nov) y el mapa del cuerpo cuenta «Circuito de abdomen» como core (D-245, 17 nov) · v5.68 pesos de la rutina anterior como «La última vez», sin contar como entreno (cliente, 17 nov) · v5.67 responder a un mensaje de Salva y al mensaje de la semana, con su cita; en Hoy el mensaje entero (15 nov); la FRASE del día también en «Te quedan» (perfil flexible, cliente) · v5.66 subida de carga en % según el rango, con peso de ejemplo (14 nov) · v5.65 «+ Añadir ejercicio» al final de la sesión: lo añade y registra sus series; al borrar series el panel vuelve a la que queda libre (14 nov) · v5.64 «Guardar serie N» con aviso verde de guardado, series hechas a la vista, doble toque no duplica y el peso se escribe a mano (14 nov) · hueco renombrado («Movilidad 2») deja grabar vídeo y escribir el nombre no se come el toque (cliente, 13 nov) · v5.63 en cola: «Ya hechas» en Hoy y todas las semanas se abren en Mi plan (9 nov) · v5.62 en cola, una sesión a medias no sale de la lista (cliente, 9 nov) · v5.61 v5.61 «vas N semanas por detrás» y mover el plan (fijo y flexible), clientas nuevas con la interfaz nueva, el año de cada semana (dic -> ene) (9 nov) · v5.60 planchas sin panel kg/reps, fechas en hora local, tira y textos en inglés (6 nov) · v5.59 «Cambiar ejercicio» arriba, junto al nombre (6 nov) · D-244 huecos: series, reps y intensidad 1-10 en blanco (v5.57-58) · D-243 previas de la semana 00 en cola · v5.55 tira para todos (6 nov)
+const VERSION = 'v5.86';   // v5.86 (21 dic, D-443, D-436, D-416): fotos, vídeos, documentos y audios en el chat, de los dos lados (puente v4.25), un tema por sesión con la nota debajo de cada reacción, «Te sobró» en la serie siguiente, «Lo que tenemos en cuenta» sólo con la clave de entrenador, el cuestionario que puede bloquear la app, MuscleWiki con 352 ejercicios, los nombres de los alimentos en el plato, la pregunta del hueso y el icono del iPhone. v5.85 (11 dic, D-399, D-388, D-400 y D-404; sin publicar, va en la actualización acumulada con la v5.84, que tampoco salió): Alimentación, fase 4 (D-382 a D-402; app/alimentacion/monta_fase4.py): motor nuevo (diaPara de la fase 2, platos de la fase 3: aceite con tope, segunda grasa, pescado azul, legumbre y calcio), «¿Cuántas comidas hoy? 3 · 4 · 5» con media mañana, «Hacerlo simple» y «Volver al plato original», «Prepara tu semana» con tres botones para rellenar y «Completos | Más simples», «La compra» con «Cocinar y guardar», el cuestionario nuevo (libras, país, horas de trabajo, actividades fijas, cuántas comidas, embarazo y regla sólo a mujeres, alcohol y tabaco, cómo seguir el peso), «Cómo va tu cuerpo» con el peso de hoy, su gráfica, «Toca medir», la silueta con sus medidas y grasa y músculo, y en el seguimiento del domingo el peso (C1) y la cintura y la cadera (C6) ya puestos (puente v4.24 con alimentacion.gs de la fase 4) · todas con la interfaz nueva y sin presentaciones ni instrucciones (fuera «la de siempre», «Ver la presentación otra vez», «Antes de empezar», Novedades, las presentaciones de Sesión libre, Comunidad y Alimentación y las dos pistas del panel de series) y sin «Fácil de leer» (pasa a Claro); los avisos de Hoy se esconden (seguimiento hasta el siguiente que falte, fotos hasta la tanda siguiente o «No quiero fotos», pago dos días, sesiones sin anotar «Ignorar»); «Tu cambio» (fotos de progreso rehechas: antes y ahora deslizando o lado a lado, la tira, todas las tandas e imagen 1080 × 1350 para guardar o compartir); foto del gimnasio en la ficha de viaje; «Avisar a Salva» en el menú, con siete fichas (viaje, fiesta, molestia o dolor, horario, gimnasio o material, competencia, pausa; varios viajes y varias fiestas) y «Lo que ya me contaste» con lo que Salva ya vio; la pregunta fija del seguimiento «¿Viene algo en las próximas 2 semanas…?», que abre las fichas al enviar; y en Hoy, lo de los próximos 14 días (puente v4.24, pestaña AVISOS del CRM) · un ejercicio sin carga (bird dog, dead bug, gato-camello, almeja o «sin peso» en REGISTRO) no pide kilos, sólo reps y RIR; y en un plan por sesiones la etiqueta distingue A, B y C («FUL A», no «FUL») · v5.84 (10 dic, D-393): en iPhone (iOS 26), al cerrarse el teclado la pantalla se quedaba corrida y la cabecera, las pestañas y el descanso, a media pantalla el resto de la sesión (cliente); ahora lo fijo se corre con la pantalla y, con el teclado abierto, las pestañas y el descanso se esconden · v5.83 (4 dic): en Alimentación, «Suplementos recomendados» en la guía (debajo de Agua, plegable: sugerencias según su plan, con su dosis; lo que ya toma, sólo en la ficha de suplementos del panel), su proteína en polvo con los números de su etiqueta (el batido, con agua si no toma leche ni bebida de soya), en «Cambiar» la línea «El cardio a elegir va aparte: no cuenta para la comida.» cuando se le restan sus minutos, y en el cuestionario «Suplementos o batidos que tomas, y cada cuánto» con un ejemplo; en Hoy, el aviso de pago (desde el día que vence hasta que Salva lo marca cobrado; «Entendido» lo quita hasta el día siguiente) (puente v4.23) · v5.82 (3 dic): en Alimentación, «Prepara tu semana» (siete días desde mañana, en cada comida sus cinco opciones, «Como fuera» o «Sin planear», y «Rellenar con la primera opción») y la lista de la compra de lo planeado, con la medida casera y los gramos también al copiarla; se guarda en el teléfono y en el puente (v4.22), que la devuelve en otro teléfono; en la guía, la que planeaste sale marcada («Ir a la que planeaste»; si ese día ya no está entre las opciones, va primera, rehecha para ese día, o «no cuadra»), lo que no se puede quitar dice por qué («Hace falta…») y en almuerzo y cena se puede quitar uno de dos carbohidratos; motor de alimentación al día (el postre de la cena, con la proteína de la merienda y avena si cabe; «Rodaje largo» cuenta como tirada; la arepa y la tortilla de maíz, sólo con lo que se les pone) · v5.81 (2 dic): en la guía de alimentación, las kcal de la comida, iguales en las cinco opciones; «¿Sueles merendar?» en el cuestionario (puente v4.21) y, en la guía, «Hoy no meriendo» (sólo ese día y se puede deshacer) con «¿Ya almorzaste?»: si no, lo de la merienda va al almuerzo y a la cena; si sí, la mitad va a la cena, en un plato más grande o de postre (lácteo o batido de proteína con avena, sin fruta), y arriba, bajo las kcal del plan, «Hoy, sin merienda: unas N kcal»; con un plan de tres comidas, «Hoy sí meriendo»; el cardio a elegir ya no cuenta para la comida (en un día mixto, sus minutos se restan de los de la sesión; el día que sólo trae eso dice «Este cardio no cambia tu comida»); el día de la tirada larga, sin déficit si el plan lo lleva (puente v4.21); en el panel, las señales marcadas en el plan como que no aplican ya no impiden guardar (y se dicen); en la sesión, el calentamiento con formato fijo sale en lista, con el nombre de cada ejercicio enlazado a «Ver cómo se hace» · v5.80 (2 dic): motor de alimentación al día (lo que se escribe a mano y las sesiones por partes, tercera vuelta) y, en el plan flexible, «Tienes sesiones sin registrar» ya no pregunta por las de la semana en curso hasta que termina; el móvil ya no vuelve a mandar las series que ya llegaron (pantalla bloqueada entre series, puente lento, guardar otra vez lo mismo en series, carrera, estaciones, registros o notas; si falla la comunidad, el registro sale igual) y al abrir la app da por enviado lo que la hoja ya tiene igual · v5.79 (1 dic): motor de alimentación al día: si la carrera de la sesión es intensa lo dice el motor (nombre, color y filas), dosis que no entendía (45 minutos, 1 h 15, km y metros), y en «Cambiar por», desayuno y merienda sólo entre alimentos de la misma clase, con el título según lo que queda en el plato (si entra una legumbre, con su arroz, papa o quinoa); al decir «No» al cardio a elegir con la dosis en km, se quitan los minutos que ocupaba (puente v4.20) · v5.78 (1 dic): motor de alimentación corregido (alergias, verduras que no come, freno de fibra y carbohidrato sin la fibra), las sesiones mixtas por partes (fuerza, carrera, estaciones, bici…) y arreglos de la guía; el cuestionario, con una comida por pantalla, verduras, dietas anteriores y Atrás a la pantalla anterior (puente v4.20); «Lo nuevo en el Método» en la pantalla de pausa y en la de plan terminado. v5.77 ALIMENTACIÓN v1 (Salva, 1 dic, D-335): «Alimentación» en el menú de todos; «Muy pronto», cuestionario, guía y «Cómo va tu cuerpo» según lo que diga el puente (v4.19, quién ve qué lo decide él), y las kcal de la sesión bajo el mapa con plan activo · v5.76 «Guardar y enviar» celebra al momento y lo manda por detrás; Comunidad: «Publicar» de un toque, en automático se publica sola en el mismo envío (también con bandera de revisión) y marcarlo publica la de hoy (Salva, 1 dic) · v5.75 «Entrenamientos hechos» en el menú: todo lo anotado, se ve y se corrige aunque cambie el plan (Salva, 30 nov, cliente) · v5.74 la PREGUNTA DE LA SEMANA se ve en todas las apps, una por línea (Salva, 30 nov, D-324); una sesión con series anuladas en la hoja ya no sale como hecha (cliente); los seguimientos de después de la última semana ya no se pisan (cliente, cliente); pantalla de «Terminaste tu plan» y de pausa por salud; enlaces y documentos (cartas) en Mensajes; estaciones escritas en líneas; un mensaje repetido sale una vez; «series,reps,…» en REGISTRO se anota serie por serie (cliente, 24 nov); la Comunidad del Método: 5.ª pestaña, unirse con alias y foto, muro de 30 días con reacciones, compartir desde la celebración (a mano o «Compartir siempre») y desde «Ya hechas» (Salva, 23 nov, D-284); clientas en pausa: pantalla «Tu plan está en pausa» con el mensaje de Salva y sin el plan guardado (D-286); en la vista de uno en uno salen también las filas sin series (avisos, «Hoy hay test», cabeceras de circuito), encima del ejercicio que va detrás (cliente, 26 nov); en cola, el seguimiento no se ofrece antes de que empiece la primera semana (cliente, 27 nov); en iPhone, las pestañas de abajo y el descanso ya no se quedan a media pantalla al guardar una serie con el teclado abierto (cliente, 27 nov); en cola, una semana 00 que no es opcional se enseña sola, con el día en que empieza el plan, y sin la cola ni el seguimiento (cliente, 27 nov) · v5.73 celebración al «Guardar y enviar»: confeti que explota y cae, la frase del día por perfil, 100 en español y 100 en inglés (revisadas por Salva el 24 nov, sin cambios), récords de la sesión «antes → hoy», series, kilos, semana y racha (Salva, 23 nov); «Tu calendario» con suiche Semanal | Mensual, desde la tira de Hoy y desde Progreso, con racha y días del mes; las fechas que llegan de la hoja ya no se corren un día en América y corregir una serie vieja no la cambia de día; «Fácil de leer» con el celular en modo oscuro ya no deja los títulos en blanco sobre blanco; Mensajes pasa a la barra de abajo en lugar de Registro y, con una sesión empezada, botón «Volver a tu sesión»; desde el calendario «Editar» y «Ponerme al día» (Salva, 24 nov) · v5.72 el ritmo o esfuerzo que ya va dentro de MAIN SET no se repite al lado (cliente, 16 nov); «cola_desde» en la ficha: la cola empieza en esa semana y lo de antes es historia (cliente, 19 nov); los mensajes que no salieron por falta de cobertura se reenvían al cargar (21 nov); si el primer extra es una fila info, su título y su texto hacen de cabecera de «Si te sobran minutos» (cliente, 23 nov); un vídeo o una foto que no se envía deja aviso fijo con el motivo y el tope baja a 35 MB (cliente, 23 nov); Mensajes como un chat: barra fija abajo para escribir, crece con el texto, sube con el teclado y se abre por lo último (Salva, 23 nov) · v5.71 «Sesión libre» siempre a mano junto a las del plan: running, fuerza con sus series, pádel, tenis y lo que sea, fuera del plan (Salva, 18 nov); «− serie / + serie» y el aviso de mancuernas ya no van pegados al borde de la tarjeta; presentación de dos pantallas al abrir (Salva, 18 nov); lo que Salva anula en la hoja no revive al tocarlo, la libre no manda el seguimiento a medias y quitar un añadido vacía su nota · v5.70 no propone subir si la última vez dejó 2 o más repeticiones menos en la recámara de las que pide hoy (cliente, 17 nov) · v5.69 el descanso arranca solo al marcar la serie (Salva, 17 nov) y el mapa del cuerpo cuenta «Circuito de abdomen» como core (D-245, 17 nov) · v5.68 pesos de la rutina anterior como «La última vez», sin contar como entreno (cliente, 17 nov) · v5.67 responder a un mensaje de Salva y al mensaje de la semana, con su cita; en Hoy el mensaje entero (15 nov); la FRASE del día también en «Te quedan» (perfil flexible, cliente) · v5.66 subida de carga en % según el rango, con peso de ejemplo (14 nov) · v5.65 «+ Añadir ejercicio» al final de la sesión: lo añade y registra sus series; al borrar series el panel vuelve a la que queda libre (14 nov) · v5.64 «Guardar serie N» con aviso verde de guardado, series hechas a la vista, doble toque no duplica y el peso se escribe a mano (14 nov) · hueco renombrado («Movilidad 2») deja grabar vídeo y escribir el nombre no se come el toque (cliente, 13 nov) · v5.63 en cola: «Ya hechas» en Hoy y todas las semanas se abren en Mi plan (9 nov) · v5.62 en cola, una sesión a medias no sale de la lista (cliente, 9 nov) · v5.61 v5.61 «vas N semanas por detrás» y mover el plan (fijo y flexible), clientas nuevas con la interfaz nueva, el año de cada semana (dic -> ene) (9 nov) · v5.60 planchas sin panel kg/reps, fechas en hora local, tira y textos en inglés (6 nov) · v5.59 «Cambiar ejercicio» arriba, junto al nombre (6 nov) · D-244 huecos: series, reps y intensidad 1-10 en blanco (v5.57-58) · D-243 previas de la semana 00 en cola · v5.55 tira para todos (6 nov)
 /* v5.39 (22 oct, D-213): a una mano, unilateral o "con mancuerna" (una sola) no se anota la suma: una mancuerna, y el salto es de 1 kg. */
 const UNA_MANO = /una mano|un brazo|unilateral|\/ ?lado|por lado|single arm|one arm/;
 const UNA_MANC = x => UNA_MANO.test(x) || (/\bmancuerna\b/.test(x) && !/mancuernas/.test(x));   // "con mancuerna": una sola
@@ -2293,7 +2332,7 @@ const EN = {
   "¿Has tenido o tienes una relación difícil con la comida, el peso o contar calorías?": "Have you had, or do you have, a difficult relationship with food, weight or counting calories?",
   "Prefiero hablarlo": "I'd rather talk about it",
   "En los últimos meses, ¿has tenido mareos, desmayos o un cansancio que no se va?": "In recent months, have you had dizziness, fainting or tiredness that won't go away?",
-  "¿Has tenido alguna fractura o lesión de hueso por estrés (por entrenar)?": "Have you ever had a stress fracture or bone stress injury (from training)?",
+  "¿Has tenido alguna fractura por estrés? Es la que sale por entrenar o correr mucho, sin caída ni golpe.": "Have you ever had a stress fracture? It's the kind that comes from training or running a lot, not from a fall or a blow.",
   "Acepto que Salva use estos datos para preparar mis recomendaciones.": "I agree to Salva using these details to prepare my recommendations.",
   "Cómo va tu cuerpo": "How your body is doing",
   "Peso, grasa, músculo y fotos. Todo es opcional.": "Weight, fat, muscle and photos. It's all optional.",
@@ -2792,6 +2831,7 @@ const EN = {
   "la siguiente kettlebell": "the next kettlebell up", "o hasta": "or up to", "si te ves fuerte": "if you feel strong",
   "Intenta las mismas repeticiones con el peso nuevo; si no salen, quédate en el rango y ve subiendo.": "Try the same reps with the new weight; if they don't come, stay in the range and build back up.",
   "Hiciste": "You did", "en todas: toca subir.": "in every set: time to go up.", "sube un": "go up", "unos": "about", "Con un": "With", "más deberías volver a unas": "more you should drop back to about", "repeticiones.": "reps.", "Pon el peso más cercano que tenga tu máquina o tus discos.": "Use the closest weight your machine or plates allow.", "Si el siguiente peso es demasiado salto, haz una o dos repeticiones más antes de subir.": "If the next weight up is too big a jump, do one or two more reps before going up.",
+  "Te sobró. En esta, sube un": "You had reps to spare. This set, go up", "Sólo si la técnica salió limpia y sin molestia.": "Only if your technique was clean and nothing hurt.",
   "el menor salto de peso que tengas": "the smallest weight jump you have", "Hasta llegar a": "Until you reach",
   "en todas las series.": "in every set.", "una repetición más": "one more rep",
   "Con el mismo RIR. Cuando hagas el techo en todas, sube.": "Same RIR. When you hit the top in every set, go up.", "Ahora toca correr": "Now it's time to run", "Ahora toca fuerza": "Now it's strength time", "Cada estación": "Each station", "Peso de cada estación": "Weight for each station",
@@ -3095,7 +3135,11 @@ const EN = {
   /* v5.85 (D-406): el chat */
   "Tu entrenador": "Your coach", "Respondiendo a": "Replying to", "Responder a este mensaje": "Reply to this message", "Visto": "Seen", "Quitar la cita": "Remove the quote",
   /* v5.85 (D-406): Chat | Temas */
-  "Chat": "Chat", "Temas": "Topics", "← Temas": "← Topics", "Otras cosas": "Other things", "Todo": "All", "Sesiones": "Sessions", "Seguimiento": "Check-in", "Vídeos": "Videos", "Avisos": "Notices", "Filtrar": "Filter", "Nada por aquí todavía.": "Nothing here yet.", "Nota del ejercicio": "Exercise note", "Vídeo": "Video", "Foto de progreso": "Progress photo", "Foto del gimnasio": "Gym photo", "Foto del reloj": "Watch photo", "Mensaje de la semana": "Message of the week"
+  "Chat": "Chat", "Temas": "Topics", "← Temas": "← Topics", "Otras cosas": "Other things", "Todo": "All", "Sesiones": "Sessions", "Seguimiento": "Check-in", "Vídeos": "Videos", "Avisos": "Notices", "Filtrar": "Filter", "Nada por aquí todavía.": "Nothing here yet.", "Nota del ejercicio": "Exercise note", "Vídeo": "Video", "Foto de progreso": "Progress photo", "Foto del gimnasio": "Gym photo", "Foto del reloj": "Watch photo", "Mensaje de la semana": "Message of the week",
+  /* v5.86 (21 dic): archivos y audios en el chat */
+  "No se pudo cargar. Toca para probar otra vez.": "It couldn't load. Tap to try again.", "Ver la foto": "See the photo", "Foto": "Photo", "Documento": "Document", "Audio": "Voice message", "Toca para ver la foto": "Tap to see the photo", "Cargando…": "Loading…", "Toca para verlo": "Tap to watch", "Toca para abrirlo": "Tap to open", "Pausar": "Pause", "Escuchar": "Play", "Ir a otro momento del audio": "Jump to another point", "Velocidad": "Speed", "No se envió, y el archivo ya no está en este teléfono. Vuelve a elegirlo.": "It wasn't sent, and the file is no longer on this phone. Pick it again.", "No se envió.": "Not sent.", "Guardar o compartir": "Save or share", "Abrir o guardar": "Open or save", "Verlo aquí": "View it here", "No se pudo cargar. Revisa la conexión y vuelve a probar.": "It couldn't load. Check your connection and try again.", "Como mucho, cinco archivos a la vez.": "Five files at a time at most.", "Ese vídeo pesa demasiado. El máximo son 35 MB: recórtalo o grábalo más corto.": "That video is too heavy. The limit is 35 MB: trim it or record a shorter one.", "Ese archivo pesa demasiado. El máximo son 35 MB.": "That file is too heavy. The limit is 35 MB.", "El micrófono no tiene permiso. Actívalo en los ajustes del teléfono, en la app o el navegador donde la abres.": "The microphone isn't allowed. Turn it on in your phone settings, for the app or browser you use to open this.", "No se pudo abrir el micrófono.": "The microphone couldn't be opened.", "Muy corto: toca el micrófono, habla y luego toca enviar.": "Too short: tap the microphone, talk, then tap send.", "Borrar el audio": "Delete the voice message", "Grabando…": "Recording…", "Hacer foto": "Take a photo", "Grabar vídeo": "Record a video", "Fotos y vídeos": "Photos and videos", "Adjuntar foto, vídeo o documento": "Attach a photo, video or document", "Grabar un audio": "Record a voice message",
+  /* v5.86 (D-416): el cuestionario que bloquea la app */
+  "(opcional)": "(optional)", "Falta esta respuesta.": "This one is missing.", "Te faltan respuestas obligatorias:": "Some required answers are missing:", "Enviando…": "Sending…", "Se guarda mientras escribes. Si pierdes la conexión, no se borra.": "It saves as you type. If you lose your connection, nothing is lost.", "No se pudo enviar. Revisa la conexión y vuelve a tocar el botón: tus respuestas siguen guardadas.": "It couldn't be sent. Check your connection and tap the button again: your answers are still saved.", "Ir a mi app": "Go to my app", "Vista de Salva": "Salva's view", "Así lo ve ella al abrir la app: no puede usar nada más hasta enviarlo. Tú no lo puedes enviar.": "This is what she sees when she opens the app: she can't use anything else until she sends it. You can't send it.", "Saltar (sólo tú)": "Skip (only you)", "Tu respuesta": "Your answer", "Enviar a Salva": "Send to Salva",
 };
 /* El idioma sale de la ficha del cliente. Antes de que llegue su plan no
    hay ficha, asi que se mira el enlace (&lang=en) y lo que se guardo la
@@ -3485,6 +3529,45 @@ function ultimaSesionSeries(bl, dia, nombre){
   return ult;
 }
 const fmtKg = x => String(Math.round(x*100)/100).replace('.', enIngles() ? '.' : ',');
+/* tipo de carga por el nombre: lo usan «Hoy intenta» y el aviso de la serie siguiente (v5.86) */
+const RX_CARGA = {
+  MANC: /mancuerna|dumbbell|\bdb\b/, BARRA: /barra|barbell|smith|trap bar|hexagonal/,
+  MAQ: /maquina|machine|polea|cable|prensa|press de piernas|leg press|jalon|pulldown|pec deck|extension de|curl femoral|leg curl|leg extension/,
+  KB: /kettlebell|\bkb\b|pesa rusa/
+};
+const RX_RANGO = /(\d+)\s*[-–]\s*(\d+)(?!\s*(m|metros|s|seg|sec|min|km|''|"|%)\b)(?![\d.,])/;   // rango de repeticiones (no de metros ni segundos)
+/* v5.86 (18 dic, motor, con el si de Salva; METODO/programar.md §5, fila «Le sobra»): al guardar una
+   serie con 2 repeticiones o más por encima del techo, o 2 o más de RIR sobre el objetivo (habiendo
+   llegado al suelo del rango), la serie siguiente sale con «Te sobró»: un 3 % por cada una que sobra
+   (si se dan las dos, la mayor), tope 12 %, con el peso de ejemplo redondeado como «Hoy intenta».
+   Con una de más, nada (doble progresión normal). No sale en la última serie, sin carga, en asistidas
+   ni kettlebell, con RIR 0, ni con una nota de molestia en ese ejercicio. Se vuelve a mirar en cada serie.
+   Criterio nuestro: «le sobran 2 o más de margen» = RIR anotado ≥ objetivo + 2; con un objetivo «1-2»,
+   cuenta el 2. */
+const RX_FIJA = /^\s*(\d+)\b(?!\s*[-–\/])(?!\s*(?:m|metros|s|seg|sec|min|km|''|"|%|x|×)(?![a-z]))(?![\d.,])/i;   // «10», «8 por pierna»; no «30 s», «200 m», «3 x 10» ni el «20» de «20-30 s»
+const MOLESTIA_RX = /dol[oi]|duel|molest|pinch|tir[oó]n|hurt|pain|\bache|\bsore\b/i;
+function subeSiguiente(p, c, r, rir){
+  /* dosis fija («10», «8 por pierna») = rango 10-10: «sobre lo escrito» (motor, 18 dic; criterio nuestro) */
+  const f = p.f || {}, dosis = String(f['REPS / DOSIS'] || ''), m = dosis.match(RX_RANGO), m1 = m ? null : dosis.match(RX_FIJA); if(!m && !m1) return null;
+  const lo = parseInt(m ? m[1] : m1[1]), hi = parseInt(m ? m[2] : m1[1]); if(hi < lo || p.k >= p.n - 1) return null;
+  const carga = parseFloat(String(c || '').replace(',', '.')), reps = parseInt(r, 10);
+  if(!(carga > 0) || !(reps > 0)) return null;
+  const al = alternativasDe(f), nm = norm((al ? al[0].txt : p.nom) + ' ' + dosis);
+  if(ASISTIDA.test(nm) || RX_CARGA.KB.test(nm)) return null;
+  const rr = parseFloat(String(rir == null ? '' : rir).replace(',', '.'));
+  if(rr === 0) return null;
+  if(MOLESTIA_RX.test(textoNota(idNota(p.bl, p.dia, p.orig)) + ' ' + textoNota(idNota(p.bl, p.dia, p.nom)))) return null;
+  const objs = (String(rirObjetivo(f) || '').match(/\d+(?:[.,]\d+)?/g) || []).map(x=>parseFloat(x.replace(',', '.'))).filter(x=>x >= 0 && x <= 5);
+  const obj = objs.length ? Math.max(...objs) : NaN;
+  const porReps = reps - hi, porRir = (!isNaN(rr) && !isNaN(obj) && reps >= lo) ? rr - obj : 0;
+  const sobra = Math.max(porReps >= 2 ? porReps : 0, porRir >= 2 ? porRir : 0);
+  if(sobra < 2) return null;
+  const pct = Math.min(12, 3 * sobra), lb = unidadDe(slug(p.nom)) === 'lb';
+  const barra = RX_CARGA.BARRA.test(nm), manc = RX_CARGA.MANC.test(nm) && !RX_CARGA.MAQ.test(nm) && !barra;
+  const paso = manc ? (lb ? 5 : 2) : (lb ? 5 : 2.5);
+  const ej = Math.max(carga + paso, Math.round(carga * (1 + pct/100) / paso) * paso);
+  return {pct: pct, ej: ej, uni: lb ? 'lb' : 'kg'};
+}
 function sugerencia(bl, dia, f){
   const nombre = f['EJERCICIO / ELEMENTO'] || '', dosis = String(f['REPS / DOSIS'] || '');
   const m = dosis.match(/(\d+)\s*[-–]\s*(\d+)(?!\s*(m|metros|s|seg|sec|min|km|''|"|%)\b)(?![\d.,])/); if(!m) return '';   // rango de repeticiones (no de metros ni segundos)
@@ -3504,9 +3587,7 @@ function sugerencia(bl, dia, f){
   const corto = !fallo && rirs.length && !isNaN(objetivo) && rirs.some(x=>x <= objetivo - 2);
   const al = alternativasDe(f);                       // "A (o B)": cuenta solo el elegido
   const n = norm((al ? al[0].txt : nombre) + ' ' + dosis);
-  const MANC = /mancuerna|dumbbell|\bdb\b/, BARRA = /barra|barbell|smith|trap bar|hexagonal/,
-        MAQ = /maquina|machine|polea|cable|prensa|press de piernas|leg press|jalon|pulldown|pec deck|extension de|curl femoral|leg curl|leg extension/,
-        KB = /kettlebell|\bkb\b|pesa rusa/,
+  const {MANC, BARRA, MAQ, KB} = RX_CARGA,
         INF = /sentadilla|squat|peso muerto|deadlift|hip thrust|zancada|lunge|bulgar|rdl|rumano|romanian|buenos dias|good morning|step|prensa/;
   const ult = `${tr('La última vez')}: ${carga ? fmtKg(carga)+' '+uni+' × ' : ''}${reps.map(x=>fmtKg(x)).join(' / ')}`;
   let hoy = '', por = '', ejemplo = 0;
@@ -4567,6 +4648,8 @@ function pinta(){
   if(S.pausada){ app.innerHTML = vPausa(); return; }   // v5.74 (D-286)
   if(S.err && !S.d){ app.innerHTML = vErr(); return; }
   if(!S.d){ app.innerHTML = '<div class="load"><div class="spin"></div>'+tr("Cargando tu plan…")+'</div>'; return; }
+  if(S.cqGracias){ app.innerHTML = vCuestGracias(); return; }   // v5.86 (D-416): el cuestionario que bloquea la app
+  { const cq = cuestPend(); if(cq){ app.innerHTML = vCuest(cq); return; } }
   const v = {hoy:vHoy, mensajes:vMensajes, novedades:vNovedades, resumen:vResumen, plan:vPlan, semana:vSemana, sesion:vSesion, libre:vLibre, progreso:vProgreso, seguimiento:vSeg, guias:vGuias, fotos:vFotos, comparar:vComparar, calendario:vCalendario, comunidad:vComunidad, documento:vDocumento, hechos:vHechos, alimentacion:vAlimentacion, alicuerpo:vAliCuerpo, avisos:vAvisos, aviso:vAviso, fcompartir:vFcomparte, ftanda:vFtanda}[S.vista] || vHoy;   // v5.85: Avisar a Salva (D-388)
   app.innerHTML = cabecera() + '<main>' + v() + '</main>' + (S.vista === 'mensajes' && chatConBarra() ? barraChat() : '') + barraVuelta() + nav() + (S.menu ? vMenu() : '') + (S.listaSem ? vListaSem() : '') + introNueva() + presentaLibre() + presentaCom() + presentaAli();
   if(S.vista === 'mensajes'){ const b = document.querySelector('.chat-barra'), n = document.querySelector('nav'); if(b && n) b.style.setProperty('--sobre-nav', n.offsetHeight + 'px');   // v5.72: la barra, justo encima de las pestañas
@@ -4615,6 +4698,119 @@ function vErr(){
   <p style="margin-top:8px;font-size:14px">${esc(S.err)}</p>
   <p style="margin-top:8px;font-size:14px">${tr("Suele arreglarse volviendo a intentarlo. Si acabas de registrar series, siguen guardadas en el móvil.")}</p>
   <button class="btn big" style="margin-top:14px" onclick="cargar()">${tr("Reintentar")}</button></div></main>`;
+}
+/* v5.86 (D-416, 14 dic): EL CUESTIONARIO QUE BLOQUEA LA APP.
+   Salva (11 dic, sesión de Justine): «me gustaría mandarle esto como un cuestionario que no le deje utilizar la
+   app hasta que lo rellene». Sirve para cualquiera sin tocar código: el cuestionario es un dato de su hoja.
+   - TEXTOS, CLAVE «cuestionario» (o «cuestionario_…»), CONTENIDO = el JSON: {id, titulo, intro,
+     secciones: [{titulo, preguntas: [{id, tipo: una | varias | escala (0-10) | texto | fecha, obligatoria,
+     texto, opciones}]}], aviso_final, boton, gracias}. Si el JSON no se lee, no sale (nunca la deja sin app).
+   - Mientras no lo envíe, sale a pantalla completa: ni sesiones, ni menú, ni mensajes. Lo que va
+     contestando se guarda en el teléfono al momento (cq_<id>) y sigue ahí si se corta.
+   - Al enviar, las obligatorias tienen que estar. Va UNA fila a CHECKIN: ID cq~<id>, SEMANA «cuestionario
+     <id>», CATEGORÍA el título y RESPUESTA todas las preguntas con su respuesta. Salva la ve en su bandeja
+     (Preguntas) como cualquier seguimiento, y se lee por el puente.
+   - No vuelve a salir: el teléfono lo recuerda (cuest_enviados) y la hoja también (MIS_SEMANAS_CHECKIN
+     trae «cuestionario <id>»), así que tampoco sale en otro teléfono.
+   - En la vista de Salva (rol coach) sale igual, con «Saltar (sólo tú)» y sin poder enviarlo. */
+let CQ_CACHE = {t: null, q: null};
+function cuestDe(t){
+  if(CQ_CACHE.t === t) return CQ_CACHE.q;
+  let q = null;
+  try{ q = JSON.parse(t); if(!q || !q.id || !Array.isArray(q.secciones)) q = null; }catch(e){ q = null; }
+  CQ_CACHE = {t: t, q: q}; return q;
+}
+const cqId = q => String(q.id).trim();
+function cuestEnviado(q){
+  const id = cqId(q);
+  if(LS.get('cuest_enviados', []).indexOf(id) > -1) return true;
+  return ((S.d && S.d.MIS_SEMANAS_CHECKIN) || []).map(String).indexOf('cuestionario ' + id) > -1;
+}
+function cuestPend(){
+  if(!S.d || S.pausada) return null;
+  const ts = (S.d.TEXTOS || []).filter(t=>norm(t.CLAVE).startsWith('cuestionario'));
+  for(const t of ts){ const q = cuestDe(String(t.CONTENIDO || '')); if(q && !cuestEnviado(q) && S.cqSalta !== cqId(q)) return q; }
+  return null;
+}
+const cqLista = q => (q.secciones || []).reduce((a, s)=>a.concat(s.preguntas || []), []);
+const cqResp = q => LS.get('cq_' + cqId(q), {});
+const cqVacio = v => v === undefined || v === null || (Array.isArray(v) ? !v.length : String(v).trim() === '');
+const esCoachVista = () => !!(S.d && S.d.rol === 'coach');
+function cqGuarda(k, val, sinPintar){
+  const q = cuestPend(); if(!q) return;
+  const p = cqLista(q)[k]; if(!p) return;
+  const r = cqResp(q); r[p.id] = val; LS.set('cq_' + cqId(q), r);
+  if(S.cqFaltan && !cqVacio(val)) S.cqFaltan = S.cqFaltan.filter(x=>x !== p.id);
+  if(!sinPintar) pinta();
+}
+function cqElige(k, i){
+  const q = cuestPend(); if(!q) return;
+  const p = cqLista(q)[k]; if(!p) return;
+  const r = cqResp(q), v = r[p.id];
+  if(p.tipo === 'escala') return cqGuarda(k, i);
+  const o = (p.opciones || [])[i]; if(o === undefined) return;
+  if(p.tipo === 'varias'){ const l = Array.isArray(v) ? v.slice() : []; const j = l.indexOf(o); if(j > -1) l.splice(j, 1); else l.push(o); return cqGuarda(k, l); }
+  cqGuarda(k, v === o ? '' : o);   // una: otro toque la quita
+}
+function cqPregunta(p, k, r){
+  const id = 'cq_' + k, v = r[p.id], falta = (S.cqFaltan || []).indexOf(p.id) > -1;
+  let campo;
+  if(p.tipo === 'una' || p.tipo === 'varias' || p.tipo === 'escala'){
+    const ops = p.tipo === 'escala' ? [0,1,2,3,4,5,6,7,8,9,10] : (p.opciones || []);
+    campo = `<div class="ch" role="group" aria-labelledby="${id}_q">${ops.map((o, i)=>{
+      const on = p.tipo === 'varias' ? (Array.isArray(v) && v.indexOf(o) > -1) : (p.tipo === 'escala' ? v === o : v === o);
+      return `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" onclick="cqElige(${k},${i})">${esc(o)}</button>`; }).join('')}</div>`;
+  } else if(p.tipo === 'fecha'){
+    campo = `<input type="date" id="${id}" value="${esc(v || '')}" onchange="cqGuarda(${k},this.value,1)" aria-labelledby="${id}_q">`;
+  } else {
+    campo = `<textarea id="${id}" oninput="cqGuarda(${k},this.value,1)" placeholder="${tr('Tu respuesta')}" aria-labelledby="${id}_q">${esc(v || '')}</textarea>`;
+  }
+  return `<div id="${id}_w"><p class="preg" id="${id}_q">${esc(p.texto)}${p.obligatoria ? '' : ` <span class="sm">${tr('(opcional)')}</span>`}</p>${campo}${falta ? `<p class="ff">${tr('Falta esta respuesta.')}</p>` : ''}</div>`;
+}
+function vCuest(q){
+  const r = cqResp(q), coach = esCoachVista(); let k = 0;
+  return `<div class="top"><div class="rowt"><div><div class="wm">SALVA</div><div class="nm">${esc(campo('nombre') || S.d.NOMBRE || '')}</div></div></div></div>
+  <main><div class="ali1">
+    ${coach ? `<div class="aviso"><b>${tr('Vista de Salva')}</b><p class="sm" style="margin-top:4px">${tr('Así lo ve ella al abrir la app: no puede usar nada más hasta enviarlo. Tú no lo puedes enviar.')}</p>
+      <button class="bt b" onclick="S.cqSalta='${esc(cqId(q))}';pinta()">${tr('Saltar (sólo tú)')}</button></div>` : ''}
+    <div class="card"><h2>${esc(q.titulo || '')}</h2>${q.intro ? `<p class="sm">${esc(q.intro)}</p>` : ''}</div>
+    ${(q.secciones || []).map(s=>`<div class="card">${s.titulo ? `<h3>${esc(s.titulo)}</h3>` : ''}${(s.preguntas || []).map(p=>cqPregunta(p, k++, r)).join('')}</div>`).join('')}
+    ${q.aviso_final ? `<div class="aviso">${esc(q.aviso_final)}</div>` : ''}
+    <div class="card">${S.cqErr ? `<p class="ff" style="margin-top:0">${esc(S.cqErr)}</p>` : ''}
+      <button class="bt" onclick="cqEnvia()"${coach || S.cqEnviando ? ' disabled' : ''}>${S.cqEnviando ? tr('Enviando…') : esc(q.boton || tr('Enviar a Salva'))}</button>
+      <p class="sm" style="margin-top:8px">${tr('Se guarda mientras escribes. Si pierdes la conexión, no se borra.')}</p></div>
+  </div></main>`;
+}
+function vCuestGracias(){
+  const q = S.cqGracias || {};
+  return `<div class="top"><div class="rowt"><div><div class="wm">SALVA</div><div class="nm">${esc(campo('nombre') || (S.d && S.d.NOMBRE) || '')}</div></div></div></div>
+  <main><div class="ali1"><div class="card"><h2>${esc(q.titulo || '')}</h2><p style="margin-top:6px">${esc(q.gracias || tr('Enviado. Salva ya lo tiene.'))}</p>
+    <button class="bt" onclick="S.cqGracias=null;S.vista='hoy';window.scrollTo(0,0);pinta()">${tr('Ir a mi app')}</button></div></div></main>`;
+}
+async function cqEnvia(){
+  const q = cuestPend(); if(!q || S.cqEnviando || esCoachVista()) return;
+  const r = cqResp(q), ps = cqLista(q);
+  S.cqFaltan = ps.filter(p=>p.obligatoria && cqVacio(r[p.id])).map(p=>p.id);
+  if(S.cqFaltan.length){
+    S.cqErr = tr('Te faltan respuestas obligatorias:') + ' ' + S.cqFaltan.length; pinta();
+    const k = ps.findIndex(p=>p.id === S.cqFaltan[0]), el = document.getElementById('cq_' + k + '_w');
+    if(el) el.scrollIntoView({block: 'center', behavior: 'smooth'});
+    return;
+  }
+  const txt = (q.secciones || []).map(s=>(s.titulo ? s.titulo.toUpperCase() + '\n' : '') + (s.preguntas || []).map(p=>{
+    const v = r[p.id]; return '- ' + p.texto + '\n  → ' + (cqVacio(v) ? '—' : Array.isArray(v) ? v.join(', ') : String(v).trim()); }).join('\n')).join('\n\n');
+  const fila = {id: 'cq~' + cqId(q), fecha: hoyISO(), semana: 'cuestionario ' + cqId(q), npregunta: 'cuestionario', categoria: q.titulo || 'Cuestionario', respuesta: txt};
+  S.cqErr = ''; S.cqEnviando = true; pinta();
+  try{
+    const res = await fetch(API, {method: 'POST', redirect: 'follow', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({cliente: CID, token: KEY, checkin: [fila]})});
+    const d = await res.json();
+    if(d.error) throw new Error(d.error);
+    if(!d.ok || ((d.nuevas || 0) + (d.corregidas || 0)) < 1) throw new Error('La hoja no ha recibido todo');
+    const l = LS.get('cuest_enviados', []); if(l.indexOf(cqId(q)) < 0){ l.push(cqId(q)); LS.set('cuest_enviados', l); }
+    S.cqGracias = q; S.cqFaltan = null;
+  }catch(e){ S.cqErr = tr('No se pudo enviar. Revisa la conexión y vuelve a tocar el botón: tus respuestas siguen guardadas.'); }
+  S.cqEnviando = false; window.scrollTo(0, 0); pinta();
 }
 function cabecera(){
   const s = S.semana;
@@ -4720,7 +4916,7 @@ function irTab(v){
   S.pila = []; S.mirando = null; S.listaSem = false; S.menu = false; S.soloVer = false;
   S.vista = v; if(v!=='sesion') S.dia = null; S.video = null;
   pinta(); const y = S.altura[v] || 0; window.scrollTo(0, y); requestAnimationFrame(()=>window.scrollTo(0, y));
-  if(v === 'mensajes') S.chatTema = null;   // v5.85: Temas se abre por la lista
+  S.adjMenu = false; if(v === 'mensajes') S.chatTema = null;   // v5.85: Temas se abre por la lista
   if(v === 'mensajes' && chatTab() === 'chat') alFinal();      // como un chat, por lo último (en Temas, arriba)
   if(v === 'comunidad') comRefresca(true);   // v5.73: se ve lo guardado y se pone al día por detrás
 }
@@ -5416,7 +5612,9 @@ function introDe(bl){
 
 /* ---------- MI PLAN ---------- */
 function vPlan(){
-  const objetivo=campo('objetivo'), codigo=campo('codigo'), banderas=campo('banderas'),
+  /* v5.86 (18 dic, motor, con el si de Salva): «Lo que tenemos en cuenta» es texto interno (TM, SF, MSK,
+     «cribado no hecho»…): sólo lo ve Salva, con su clave. La clienta no ve la tarjeta. */
+  const objetivo=campo('objetivo'), codigo=campo('codigo'), banderas=esCoachVista() ? campo('banderas') : null,
         datos=campo('datos'), evento=campo('evento'), leyenda=campo('semaforo_leyenda'),
         prioridad=campo('prioridad'), lema=campo('lema'), leycod=campo('codigo_leyenda');
   const bl = bloqueDe(S.semana);
@@ -6119,12 +6317,13 @@ function panelSerie(bl, dia, f){
   const c = sp ? '' : v.c || ant.c || (sg ? sg[1].replace(',', '.') : '') || u.carga || '', r = v.r || ant.r || (sgR ? sgR[1] : '') || u.reps || rDosis;
   const manc = /mancuerna|dumbbell|\bdb\b/i.test(nom), paso = manc ? 1 : 2.5;
   const obj = rirObjetivo(f), rir = v.rir || ant.rir || ((String(obj).match(/\d+/)||[''])[0]);
-  S.pf = {id: id, c: c, r: r, rir: rir, paso: paso, k: k, nom: nom};
+  S.pf = {id: id, c: c, r: r, rir: rir, paso: paso, k: k, nom: nom, n: n, bl: bl, dia: dia, orig: orig, f: f};
   /* v5.64 (14 nov, Salva): que se vea que la serie se guardo. Algunos tocaban «Serie hecha»
      varias veces creyendo que no hacia nada, y cada toque guardaba otra serie. */
   const ok = S.pfOk && S.pfOk.nom === nom && Date.now() - S.pfOk.t < 6000 ? S.pfOk : null;
+  const sube = S.pfSube && S.pfSube.id === id ? S.pfSube : null;   // v5.86: «Te sobró», hasta guardar esta serie
   const hechas = []; for(let i=0;i<k;i++){ const x = LOG[idSerie(bl,dia,nom,i)] || {}; hechas.push(`<span>✓ ${i+1}: ${esc(x.c ? x.c + ' × ' : '')}${esc(x.r||'')}</span>`); }
-  return `<div class="panelf">${ok ? `<div class="pfok">✓ ${tr('Serie')} ${ok.k+1} ${tr('guardada')}${ok.txt ? ' · ' + esc(ok.txt) : ''}</div>` : ''}<div class="lbl">${tr('Serie')} ${k+1} ${deN()} ${n}${u.carga ? ` · <span class="sm">${tr('La última vez')}: ${esc(u.carga)}${u.reps ? ' × ' + esc(u.reps) : ' ' + esc(u.u || 'kg')}</span>` : ''}</div>
+  return `<div class="panelf">${ok ? `<div class="pfok">✓ ${tr('Serie')} ${ok.k+1} ${tr('guardada')}${ok.txt ? ' · ' + esc(ok.txt) : ''}</div>` : ''}${sube ? `<div class="sug" style="margin:0 0 10px"><b>${tr('Te sobró. En esta, sube un')} ${sube.pct} % (${tr('unos')} ${fmtKg(sube.ej)} ${sube.uni})</b><small>${tr('Sólo si la técnica salió limpia y sin molestia.')}</small></div>` : ''}<div class="lbl">${tr('Serie')} ${k+1} ${deN()} ${n}${u.carga ? ` · <span class="sm">${tr('La última vez')}: ${esc(u.carga)}${u.reps ? ' × ' + esc(u.reps) : ' ' + esc(u.u || 'kg')}</span>` : ''}</div>
     <div class="pf2${sp ? ' sp' : ''}">
       ${sp ? '' : `<div><small>${esc(unidadDe(slug(nom)))}</small><div class="pv"><button onclick="pasoF('c',-1)" aria-label="${tr('Menos peso')}">−</button><input id="pf_c" type="text" inputmode="decimal" value="${esc(c)}" placeholder="—" oninput="escribeF('c',this.value)" onfocus="this.select()" aria-label="${tr('Peso')}"><button onclick="pasoF('c',1)" aria-label="${tr('Más peso')}">+</button></div></div>`}
       <div><small>reps</small><div class="pv"><button onclick="pasoF('r',-1)" aria-label="${tr('Menos repeticiones')}">−</button><input id="pf_r" type="text" inputmode="numeric" value="${esc(r)}" placeholder="—" oninput="escribeF('r',this.value)" onfocus="this.select()" aria-label="reps"><button onclick="pasoF('r',1)" aria-label="${tr('Más repeticiones')}">+</button></div></div></div>
@@ -6168,6 +6367,9 @@ function serieHechaF(){
   if(!r || !r.value.trim()){ toast(tr('Pon las repeticiones con el + o en la casilla.')); return; }
   confirmar(p.id, true);   // este botón nunca desmarca
   S.pfOk = {nom: p.nom, k: p.k, t: Date.now(), txt: (c && c.value.trim() ? c.value.trim() + ' × ' : '') + r.value.trim()};
+  /* v5.86: ¿le sobró? Se mira en cada serie; si no, el aviso se va */
+  let sb = null; try{ sb = subeSiguiente(p, c ? c.value.trim() : p.c, r.value.trim(), ir ? ir.value.trim() : p.rir); }catch(e){}
+  S.pfSube = sb ? Object.assign(sb, {id: idSerie(p.bl, p.dia, p.nom, p.k + 1)}) : null;
   try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
   const a = document.activeElement; if(a && /^pf_/.test(a.id || '')) a.blur();   // cliente, 27 nov: el teclado se cierra antes de repintar
   setTimeout(pinta, 60);
@@ -6313,9 +6515,12 @@ async function comparteDoc(){
 const REAC = {'❤️':'Le gustó', '💪':'¡Bien hecho!', '🔥':'¡Brutal!', '😂':'Le hizo gracia', '👍':'De acuerdo', '😢':'Lo siente'};  // 😂 desde el 9 oct; 👍 y 😢 desde el 20 oct
 const esReac = m => !!m && m.DE === 'salva' && !!REAC[String(m.TEXTO||'').trim()];
 const sobreReac = m => { const l = String(m.CITA||'').split('\n')[0].split(' · ');
+  if(/~obs$/.test(String(m.PARA || ''))) return nombreSesionTema(String(m.PARA).split('~').slice(-4, -1));   // v5.86: el comentario de una sesión llegaba como «s05-la-semana-grande sesion-4»: ahora, el nombre de la sesión
   return l.length > 2 ? l[1] : ''; };
 const textoReac = m => { const e = String(m.TEXTO).trim(), s = sobreReac(m);
   return `${tr('Salva reaccionó con')} ${e} ${s ? tr('a tu nota de') + ' ' + s : tr('a lo que le contaste')}`; };
+/* v5.86 (Salva, 11 dic): a qué reaccionó, no sólo de qué ejercicio: lo que ella escribió, que el panel manda en la segunda línea de la cita */
+const citaReac = m => { const c = String(m.CITA || ''), i = c.indexOf('\n'), q = i < 0 ? '' : c.slice(i + 1).trim().replace(/^«\s*|\s*»$/g, '').replace(/\s+/g, ' ').trim(); return q.length > 160 ? q.slice(0, 158).replace(/\s+\S*$/, '') + '…' : q; };
 const reacDe = id => misMensajes().filter(m=>esReac(m) && m.PARA === id).map(m=>
   `<span class="reac-chip" title="${esc(tr(REAC[String(m.TEXTO).trim()]))}">${esc(String(m.TEXTO).trim())} Salva</span>`).join('');
 const noLeidos = () => { const l = LS.get('msj_leidos', {});
@@ -6324,11 +6529,11 @@ function avisoMensajes(){
   const n = noLeidos().length; if(!n) return '';
   if(noLeidos().every(esReac)) return `<div class="card aviso-msj"><div class="row sp" style="gap:10px;align-items:center">
     <div><b>${esc(noLeidos().map(m=>String(m.TEXTO).trim()).join(' '))} ${tr(REAC[String(noLeidos()[n-1].TEXTO).trim()])}</b>
-      <p class="sm" style="margin-top:3px">${esc(textoReac(noLeidos()[n-1]))}</p></div>
+      <p class="sm" style="margin-top:3px">${esc(textoReac(noLeidos()[n-1]))}${citaReac(noLeidos()[n-1]) ? `: «${esc(citaReac(noLeidos()[n-1]))}»` : ''}</p></div>
     <button class="btn sm2" onclick="ir('mensajes')">${tr('Leer')}</button></div></div>`;
   /* v5.67 (15 nov, Salvador): el ultimo mensaje se lee entero aqui y se le
      contesta sin salir de Hoy. Si acaba en pregunta, se dice. */
-  const ult = noLeidos().filter(m=>!esReac(m)).pop(), tx = String(ult.TEXTO||'');
+  const ult = noLeidos().filter(m=>!esReac(m)).pop(), tx = txMsj(ult);
   const corto = tx.length > 420 ? tx.slice(0, 400).replace(/\s+\S*$/, '') + '…' : tx;
   return `<div class="card aviso-msj">
     <b>${tr(esPregunta(tx) ? 'Salva te ha hecho una pregunta' : (n === 1 ? 'Tienes un mensaje de Salva' : 'Tienes mensajes de Salva'))}</b>
@@ -6390,6 +6595,10 @@ function diaChat(f){
   return calFecha(f, {day: 'numeric', month: 'long'}) + (f.slice(0, 4) !== h.slice(0, 4) ? ' ' + f.slice(0, 4) : '');
 }
 /* La cita: la primera línea dice de dónde viene (la sesión y el ejercicio, el seguimiento, el vídeo, «Salva · 3 dic»), el resto, lo citado */
+/* v5.86: «Tu comentario de la sesión · s05-la-semana-grande sesion-4 · 18 dic» → el nombre de la sesión */
+const citaLimpia = m => { const c = String(m.CITA || ''); if(!/~obs$/.test(String(m.PARA || ''))) return c;
+  const i = c.indexOf('\n'), l = (i < 0 ? c : c.slice(0, i)).split(' · '); if(l.length > 2) l.splice(1, 1, ...[nombreSesionTema(String(m.PARA).split('~').slice(-4, -1))].filter(Boolean));
+  return i < 0 ? (l.length > 1 ? l.join(' · ') : c) : l.join(' · ') + c.slice(i); };
 function citaChat(c){
   const t = String(c || '').trim(); if(!t) return '';
   const i = t.indexOf('\n'), tit = i > -1 ? t.slice(0, i).trim() : '', tx = i > -1 ? t.slice(i + 1).trim() : t;
@@ -6406,11 +6615,12 @@ function burbujasChat(lista, todos){
   lista.forEach(m=>{
     if(esReac(m) && m.PARA && ids[m.PARA]) return;
     const d = diaMsjChat(m); if(d && d !== dia){ dia = d; h += `<div class="msj-dia">${esc(diaChat(d))}</div>`; }
-    if(esReac(m)){ h += `<div class="msj-reac"><span class="e">${esc(String(m.TEXTO).trim())}</span><span>${esc(textoReac(m))}<span class="f"> · ${esc(horaMsjChat(m))}</span></span></div>`; return; }
+    if(esReac(m)){ const q = citaReac(m); h += `<div class="msj-reac"><span class="e">${esc(String(m.TEXTO).trim())}</span><span>${esc(textoReac(m))}<span class="f"> · ${esc(horaMsjChat(m))}</span>${q ? `<span class="q">«${esc(q)}»</span>` : ''}</span></div>`; return; }
     const sal = m.DE === 'salva', rs = reacs[m.ID] || [], sel = sal && S.respA === m.ID;
-    const est = sal ? '' : m.pendiente ? ' · ' + tr('enviando…') : vistoPorSalva(m, todos) ? ' <span class="vv" aria-label="' + tr('Visto') + '">✓✓</span>' : ' <span aria-label="' + tr('Enviado') + '">✓</span>';
+    const a = adjDe(m), tx = a ? adjResto(m) : String(m.TEXTO || '');   // v5.86: con archivo, primero el archivo y debajo lo que escribió
+    const est = sal || m.fallo ? '' : m.pendiente ? ' · ' + tr('enviando…') : vistoPorSalva(m, todos) ? ' <span class="vv" aria-label="' + tr('Visto') + '">✓✓</span>' : ' <span aria-label="' + tr('Enviado') + '">✓</span>';
     h += `<div class="msj ${sal ? 'salva' : 'mio'}${sel ? ' sel' : ''}${rs.length ? ' con-r' : ''}"${sal ? ` role="button" tabindex="0" aria-pressed="${sel}" aria-label="${esc(tr('Responder a este mensaje'))}" onclick="eligeResp(event,'${esc(m.ID)}')" onkeydown="if(event.key==='Enter')eligeResp(event,'${esc(m.ID)}')"` : ''}>
-      ${citaChat(m.CITA)}<div class="tx">${sal ? conEnlaces(m.TEXTO) : esc(m.TEXTO || '').replace(/\n/g, '<br>')}</div>
+      ${citaChat(citaLimpia(m))}${a ? vAdj(m, a) : ''}${tx || !a ? `<div class="tx">${sal ? conEnlaces(tx) : esc(tx).replace(/\n/g, '<br>')}</div>` : ''}${adjFallo(m)}
       <span class="h">${esc(horaMsjChat(m))}${est}</span>${rs.length ? `<span class="rb" aria-label="${esc(rs.map(e=>tr(REAC[e] || '')).join(', '))}">${esc(rs.join(''))}</span>` : ''}</div>`;
   });
   return h;
@@ -6418,8 +6628,8 @@ function burbujasChat(lista, todos){
 /* ---------- v5.85 (D-406, Salva 11 dic: «que en chat sea como WhatsApp pero que tenga la opción de ir a temas y verlo todo por temas»)
    «Chat | Temas». Un tema sale de a qué contesta cada mensaje (PARA), no del texto:
      - Salva contesta o reacciona a algo suyo: PARA es la ID de eso (de su panel, responder(): ~nota, ~obs, ~extra, chk~sN~…, ~vid,
-       ~foto, progreso~, gym~) y la cita dice qué es («Tu nota · Sentadilla goblet · 3 dic»). La nota de un ejercicio, por ejercicio y
-       sesión (la ID sin ~nota); el seguimiento, por semana; un vídeo o una foto, por archivo.
+       ~foto, progreso~, gym~) y la cita dice qué es («Tu nota · Sentadilla goblet · 3 dic»). Lo de una sesión, junto (v5.86);
+       el seguimiento, por semana; un vídeo o una foto, por archivo.
      - Ella contesta a un mensaje (PARA ms~…) o Salva a uno de ella (PARA mc~…): el tema de ese mensaje, siguiendo la cadena.
      - Lo demás (sin PARA, o a un mensaje que ya no está): «Otras cosas». La respuesta al mensaje de la semana (aviso~…), su propio tema.
    Y los avisos de «Avisar a Salva» (D-388), con su estado. La pestaña elegida se recuerda en el teléfono (LS chat_tab). */
@@ -6427,10 +6637,19 @@ const chatTab = () => LS.get('chat_tab', 'chat') === 'temas' ? 'temas' : 'chat';
 const chatConBarra = () => chatTab() === 'chat' || !!S.chatTema;
 const TEMA_SVG = {sesiones: '<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>', seguimiento: '<path d="M8 4h8l1 2h2v14H5V6h2z"/><path d="M9 11h6M9 15h4"/>',
   videos: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', otras: ICO.mensajes};
+/* El nombre de la sesión de una ID (semana~bloque~día), del plan de hoy; si ya no está, '' y vale el de la cita */
+function nombreSesionTema(z){
+  if(z[1] === 'sesion-libre') return tr('Sesión libre');
+  const x = ((S.d && S.d.SEMANA) || []).find(r=>slug(r.BLOQUE) === z[1] && slug(r['DÍA']) === z[2]); return x && !esDescanso(x) ? partir(x['SESIÓN']).t : '';
+}
 function origenTema(id, cita){
   const p = String(id || ''), l1 = String(cita || '').split('\n')[0].trim(), pz = l1.split(' · ').map(x=>x.trim()).filter(Boolean);
   const que = pz.length > 2 ? pz.slice(1, -1).join(' · ') : (pz[1] || ''), fecha = pz.length > 2 ? pz[pz.length - 1] : '';
   const con = (a, b) => [a, b].filter(Boolean).join(' · ');
+  /* v5.86 (Salva, 11 dic: «un tema por sesión»): las notas de sus ejercicios, el comentario, sus entrenos extra y las reacciones de una
+     sesión, en un solo tema con el nombre de la sesión (los tres primeros trozos de la ID: semana, bloque y día) */
+  if(/~(nota|obs|extra)$/.test(p) && p.split('~').length > 3){ const z = p.split('~').slice(0, 3);
+    return {k: z.join('~'), cat: 'sesiones', tit: con(nombreSesionTema(z) || (/~extra$/.test(p) ? que : '') || tr('Sesión'), fecha)}; }
   if(/~nota$/.test(p)) return {k: p.replace(/~nota$/, ''), cat: 'sesiones', tit: con(que || tr('Nota del ejercicio'), fecha)};
   if(/~(obs|extra)$/.test(p)) return {k: p, cat: 'sesiones', tit: con(que || tr('Sesión'), fecha)};
   const w = /^chk~s([^~]+)~/.exec(p); if(w) return {k: 'chk~s' + w[1], cat: 'seguimiento', tit: tr('Seguimiento') + ' · ' + tr('semana') + ' ' + w[1].replace('-', '+')};
@@ -6461,7 +6680,7 @@ const FILTROS_CHAT = [['todo', 'Todo'], ['sesiones', 'Sesiones'], ['seguimiento'
 function vTemas(T){
   const f = S.chatFiltro || 'todo', svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const filas = T.map(t=>{ const u = t.ms.filter(m=>!esReac(m)).pop() || t.ms[t.ms.length - 1];
-      const sn = esReac(u) ? textoReac(u) : (u.DE === 'salva' ? 'Salva' : tr('Tú')) + ': ' + String(u.TEXTO || '').replace(/\s+/g, ' ').trim();
+      const sn = esReac(u) ? textoReac(u) + (citaReac(u) ? ': «' + citaReac(u) + '»' : '') : (u.DE === 'salva' ? 'Salva' : tr('Tú')) + ': ' + txMsj(u).replace(/\s+/g, ' ').trim();
       return {t: t.t, cat: t.cat, h: `<button type="button" class="chat-ti" onclick="abreTema('${esc(t.k)}')"><i aria-hidden="true">${svg(TEMA_SVG[t.cat] || TEMA_SVG.otras)}</i>
         <span class="tx"><b>${esc(t.tit)}</b><small>${esc(sn)}</small></span>${t.nuevo.length ? `<span class="nv">${tr('Nuevo')}</span>` : `<span class="dd">${esc(diaCorto(fLocal(new Date(t.t))))}</span>`}</button>`}; })
     .concat(avVisibles().map(a=>{ const e = avEstado(a), tt = a.te || Date.parse(String(a.enviado || '').replace(' ', 'T')) || a.t || 0;
@@ -6482,6 +6701,7 @@ function vMensajes(){
     ${tema ? `<div class="chat-tcab"><button type="button" class="atras-b" onclick="cierraTema()">${tr('← Temas')}</button><b>${esc(tema.tit)}</b></div>` : ''}</div>`;
   if(tab === 'temas' && !tema) return cab + vTemas(T);
   const lista = tema ? tema.ms : ms;
+  if(ms.some(m=>adjDe(m))) setTimeout(adjAuto, 350);   // v5.86: las fotos y los audios de lo último
   return `${cab}
   ${lista.length ? `<div class="msjs">${burbujasChat(lista, ms)}</div>` : `<p class="sm" style="text-align:center;margin:28px 0">${tr('Todavía no hay mensajes.')}</p>`}
   <div class="chat-hueco"></div>`;
@@ -6501,6 +6721,7 @@ function eligeResp(ev, id){
 const respChat = () => S.vista === 'mensajes' && S.respA && misMensajes().find(m=>m.ID === S.respA && m.DE === 'salva' && !esReac(m));
 /* La barra: con un mensaje elegido, sale como respuesta a él, igual que desde la caja de respuesta (enviaRespuesta) */
 function enviaChat(){
+  if(S.adjPrep) return; if((S.adj || []).length) return adjManda();   // v5.86: con archivos, lo escrito va con el primero
   const r = respChat(); if(!r) return enviaMensaje();
   const t = document.getElementById('msj_txt'), tx = t ? t.value.trim() : '';
   if(!tx){ toast(tr('Escribe algo primero.')); return; }
@@ -6519,12 +6740,20 @@ function vueltaChat(){
    (main se anima con transform y un fixed dentro se moveria con el). Con el teclado abierto se
    esconden las pestanas y la barra se pega encima del teclado (visualViewport). */
 function barraChat(){
-  const r = respChat(), q = r ? String(r.TEXTO || '').replace(/\s+/g, ' ').trim() : '';
-  return `<div class="chat-barra">${r ? `<div class="chat-resp"><span>${tr('Respondiendo a')} <b>Salva</b>: «${esc(q.length > 70 ? q.slice(0, 68).replace(/\s+\S*$/, '') + '…' : q)}»</span>
-    <button type="button" class="x" onclick="cierraRespuesta()" aria-label="${tr('Quitar la cita')}">✕</button></div>` : ''}<div class="in">
+  const r = respChat(), q = r ? txMsj(r).replace(/\s+/g, ' ').trim() : '', A = S.adj || [], puede = adjPuede(), mic = grabaPuede() && !A.length && !String(LS.get('msj_borrador', '') || '').trim();
+  const resp = r ? `<div class="chat-resp"><span>${tr('Respondiendo a')} <b>Salva</b>: «${esc(q.length > 70 ? q.slice(0, 68).replace(/\s+\S*$/, '') + '…' : q)}»</span>
+    <button type="button" class="x" onclick="cierraRespuesta()" aria-label="${tr('Quitar la cita')}">✕</button></div>` : '';
+  const env = f => `<button type="button" class="env" onclick="${f}" aria-label="${tr('Enviar')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>`;
+  if(S.graba && S.graba.est === 'graba') return `<div class="chat-barra">${resp}<div class="in graba"><button type="button" class="sec" onclick="grabaTira()" aria-label="${tr('Borrar el audio')}">${adjSvg('basura')}</button>
+    <span class="gr" role="status"><i></i><b id="graba_t">${mmss(S.graba.seg())}</b> ${tr('Grabando…')}</span>${env('grabaFin(true)')}</div></div>`;
+  const tira = A.length || S.adjPrep ? `<div class="adj-tira">${A.map((x, i)=>`<span class="adj-p${x.tipo === 'foto' ? ' f' : ''}">${x.tipo === 'foto' ? `<img src="${esc(x.url)}" alt="${tr('Foto')}">` : `<span aria-hidden="true">${ADJ_T[x.tipo][0]}</span><small>${esc(x.extra || tr(ADJ_T[x.tipo][1]))}</small>`}
+    <button type="button" class="x" onclick="adjQuita(${i})" aria-label="${tr('Quitar')}">✕</button></span>`).join('')}${S.adjPrep ? `<span class="adj-p"><i class="gira"></i></span>` : ''}</div>` : '';
+  const menu = S.adjMenu && puede ? `<div class="adj-menu">${[['camara', 'camara', 'Hacer foto'], ['graba', 'graba', 'Grabar vídeo'], ['galeria', 'galeria', 'Fotos y vídeos'], ['doc', 'doc', 'Documento']].map(([k, s, n])=>`<button type="button" onclick="adjElige('${k}')">${adjSvg(s, 24)}${tr(n)}</button>`).join('')}</div>` : '';
+  return `<div class="chat-barra${mic ? ' conmic' : ''}">${resp}${menu}${tira}<div class="in">
+    ${puede ? `<button type="button" class="sec" onclick="adjMenu()" aria-expanded="${!!S.adjMenu}" aria-label="${tr('Adjuntar foto, vídeo o documento')}">${adjSvg('clip', 24)}</button>` : ''}
     <textarea id="msj_txt" rows="1" aria-label="${tr('Escribir a Salva')}" placeholder="${tr('Escribe a Salva…')}">${esc(LS.get('msj_borrador',''))}</textarea>
-    <button onclick="enviaChat()" aria-label="${tr('Enviar')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div></div>`;
+    ${grabaPuede() ? `<button type="button" class="mic-b" onclick="grabaIni()" aria-label="${tr('Grabar un audio')}">${adjSvg('mic')}</button>` : ''}${env('enviaChat()')}</div></div>`;
 }
 /* el botón de volver a la sesión va justo encima de las pestañas, o de la barra del chat */
 function colocaVuelta(){
@@ -6586,7 +6815,8 @@ if(esIOS) (function(){
   document.addEventListener('focusout', ()=>{ tecladoSale = Date.now() + 600; [0, 150, 400, 700].forEach(t=>setTimeout(ajustaFijos, t)); });
   setInterval(()=>{ if(!document.hidden) ajustaFijos(); }, 1000);   // por si WebKit no avisa de nada
 })();
-document.addEventListener('input', e=>{ if(e.target && e.target.id === 'msj_txt'){ LS.set('msj_borrador', e.target.value); creceChat(e.target); }
+document.addEventListener('input', e=>{ if(e.target && e.target.id === 'msj_txt'){ LS.set('msj_borrador', e.target.value); creceChat(e.target);
+    const b = e.target.closest('.chat-barra'); if(b) b.classList.toggle('conmic', grabaPuede() && !(S.adj || []).length && !e.target.value.trim()); }
   if(e.target && e.target.id === 'resp_txt') LS.set('resp_borrador~' + e.target.dataset.id, e.target.value); });
 async function marcaLeidos(solo){
   const nl = noLeidos().filter(m=>!solo || (Array.isArray(solo) ? solo.indexOf(m.ID) > -1 : m.ID === solo)); if(!nl.length) return;   // v5.85: también una lista (un tema)
@@ -6618,9 +6848,10 @@ async function enviaMensaje(txR, para, cita){
 async function reenviaMensajes(){
   const srv = (S.d && S.d.MIS_MENSAJES) || [], ls = LS.get('msj_mios', []);
   let cambia = false;
-  ls.forEach(x=>{ if(x.pendiente && srv.some(s=>s.ID===x.ID)){ delete x.pendiente; cambia = true; } });   // llego, pero no la respuesta
+  ls.forEach(x=>{ if((x.pendiente || x.fallo) && srv.some(s=>s.ID===x.ID)){ delete x.pendiente; delete x.fallo; cambia = true; } });   // llego, pero no la respuesta
   if(cambia) LS.set('msj_mios', ls);
-  const pend = ls.filter(x=>x.pendiente);
+  if(ls.some(x=>x.pendiente && x.ADJ)) adjPendientes();   // v5.86: los que llevan archivo salen con él, nunca el texto solo
+  const pend = ls.filter(x=>x.pendiente && !x.ADJ);
   if(!pend.length) return;
   try{
     const r = await fetch(API, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -6629,6 +6860,238 @@ async function reenviaMensajes(){
     const ids = pend.map(m=>m.ID), ya = LS.get('msj_mios', []);
     ya.forEach(x=>{ if(ids.includes(x.ID)) delete x.pendiente; }); LS.set('msj_mios', ya); pinta();
   }catch(e){}
+}
+
+/* ================= v5.86 · ARCHIVOS Y AUDIOS EN EL CHAT (Salva, 21 dic) =================
+   «La opción de subir una foto, vídeo o un documento al chat de la app, como si fuera WhatsApp… ¿y un audio?». De los dos lados:
+   ella desde aquí y Salva desde su panel. Un archivo es un mensaje más: TEXTO «📷 Foto» (y debajo lo que escriba) y, en VIDEOS,
+   la fila adj~<ID del mensaje> con lo que es en EJERCICIO («CHAT · foto», «CHAT · documento · informe.pdf», «CHAT · audio · 0:42»).
+   Van juntos en un envío (video.tipo 'chat', puente v4.25), a la carpeta privada «Archivos del chat» de su Drive; para verlo se
+   pide con su clave (?adjunto=). Sólo sale si el puente lo sabe hacer (S.d.CHAT_ADJ).
+   - La foto se reduce y pierde la ubicación (reducirFoto). Lo demás, tal cual, hasta 35 MB (el tope del puente).
+   - Lo que no sale se queda en el teléfono (caché 'salva-chat') con «Reintentar»; repetir un envío no lo duplica (va por ID).
+   - El audio: tocar el micrófono, hablar y enviar; 5 minutos como mucho. Si cambia de pantalla o bloquea el teléfono, se para y
+     queda listo para enviar: no se pierde. */
+const CHAT_MB = 35, CHAT_AUDIO_S = 300, CHAT_VARIOS = 5;
+const ADJ_T = {foto: ['📷', 'Foto'], video: ['🎥', 'Vídeo'], documento: ['📄', 'Documento'], audio: ['🎤', 'Audio']};
+const DOC_ACEPTA = '.pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx,.txt,.rtf,.pages,.numbers,.key,.gpx,.fit,.tcx,.zip,image/*,audio/*,application/pdf';
+const ADJ = {}, ADJ_SUB = {};   // por ID del mensaje: lo que ya está en el teléfono ({b, url} | {est}) y lo que está subiendo
+const adjPuede = () => !!(S.d && S.d.CHAT_ADJ);
+const adjPartes = q => { const p = String(q || '').split(' · '); return p[0] === 'CHAT' && ADJ_T[p[1]] ? {tipo: p[1], extra: p.slice(2).join(' · ')} : null; };
+const adjDe = m => { if(!m || !/^m[cs]~\d{13}$/.test(String(m.ID || ''))) return null;
+  const v = ((S.d && S.d.MIS_VIDEOS) || []).find(x=>String(x.ID) === 'adj~' + m.ID); return adjPartes(v ? v.EJERCICIO : m.ADJ); };
+const adjEt = (a, t) => { t = t || (x=>x); return ADJ_T[a.tipo][0] + ' ' + (a.tipo === 'documento' && a.extra ? a.extra : t(ADJ_T[a.tipo][1]) + (a.tipo === 'audio' && a.extra ? ' (' + a.extra + ')' : '')); };
+/* el texto de un mensaje para leerlo en una línea: con archivo, su etiqueta (en su idioma) y lo escrito */
+const adjResto = m => String(m.TEXTO || '').split('\n').slice(1).join('\n').trim();
+const txMsj = m => { const a = adjDe(m); return a ? adjEt(a, tr) + (adjResto(m) ? '\n' + adjResto(m) : '') : String((m && m.TEXTO) || ''); };
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const ADJ_EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'video/mp4': '.mp4', 'video/quicktime': '.mov', 'video/webm': '.webm', 'audio/mp4': '.m4a', 'audio/webm': '.webm', 'audio/mpeg': '.mp3', 'application/pdf': '.pdf'};
+const adjMimeDe = b => String((b && b.type) || '').split(';')[0].toLowerCase();
+const adjNombre = (a, b, id) => a.tipo === 'documento' && a.extra ? a.extra : a.tipo + '-' + fLocal(new Date(+String(id).split('~')[1] || Date.now())) + (ADJ_EXT[adjMimeDe(b)] || '');
+
+/* ---- en el teléfono: lo visto y lo que está por enviar ---- */
+const adjClave = id => location.origin + '/__chat/' + encodeURIComponent(CID + '~' + id);
+async function adjGuarda(id, b){
+  try{ if(b.size > 36 * 1024 * 1024) return; const c = await caches.open('salva-chat');
+    await c.put(adjClave(id), new Response(b, {headers: {'Content-Type': b.type || 'application/octet-stream'}}));
+    const ks = await c.keys(), pend = {}; LS.get('msj_mios', []).forEach(m=>{ if(m.ADJ && (m.pendiente || m.fallo)) pend[adjClave(m.ID)] = 1; });
+    ks.filter(k=>!pend[k.url]).slice(0, Math.max(0, ks.length - 60)).forEach(k=>c.delete(k));   // las 60 últimas; lo que falta por enviar no se toca
+  }catch(e){}
+}
+async function adjGuardado(id){ try{ const c = await caches.open('salva-chat'), r = await c.match(adjClave(id)); return r ? await r.blob() : null; }catch(e){ return null; } }
+function adjB64(b){ return new Promise((ok, mal)=>{ const r = new FileReader(); r.onload = ()=>ok(String(r.result).split(',')[1] || ''); r.onerror = mal; r.readAsDataURL(b); }); }
+function adjBytes(t){ const s = atob(t), n = s.length, u = new Uint8Array(n); for(let i = 0; i < n; i++) u[i] = s.charCodeAt(i); return u; }
+/* Lo trae una vez: del teléfono o, si no está, del puente (en trozos de 4 MB, de tres en tres) */
+function adjTrae(id, soloAqui){
+  const y = ADJ[id]; if(y && y.url) return Promise.resolve(y); if(y && y.prom) return y.prom;
+  const o = {est: 'carga'};
+  const listo = b => { const z = ADJ[id] = {b: b, url: URL.createObjectURL(b)}; return z; };
+  o.prom = (async ()=>{
+    const g = await adjGuardado(id); if(g && g.size) return listo(g);
+    if(soloAqui){ delete ADJ[id]; return null; }
+    const pide = async n => { const r = await fetch(API + '?adjunto=' + encodeURIComponent('adj~' + id) + '&cliente=' + encodeURIComponent(CID) + '&k=' + encodeURIComponent(KEY) + '&parte=' + n, {redirect: 'follow'});
+      const j = await r.json(); if(j.error || !j.ARCHIVO || !j.ARCHIVO.DATOS) throw new Error(j.error || 'sin archivo'); return j.ARCHIVO; };
+    const a = await pide(1), n = +a.PARTES || 1, P = [adjBytes(a.DATOS)];
+    for(let i = 2; i <= n; i += 3) await Promise.all([i, i + 1, i + 2].filter(k=>k <= n).map(async k=>{ P[k - 1] = adjBytes((await pide(k)).DATOS); }));
+    const b = new Blob(P, {type: a.MIME || ''}); adjGuarda(id, b); return listo(b);
+  })().catch(e=>{ ADJ[id] = {est: 'error'}; throw e; });
+  ADJ[id] = o; return o.prom;
+}
+/* Al abrir el chat: lo que ya está en el teléfono y, del puente, las fotos y los audios más nuevos (cuatro). El resto, al tocarlo. */
+let adjAutoYa = false;
+async function adjAuto(){
+  if(adjAutoYa || S.vista !== 'mensajes') return; adjAutoYa = true;
+  try{ let red = 4; const L = listaChat().lista.slice().reverse().filter(m=>{ const a = adjDe(m); return a && (a.tipo === 'foto' || a.tipo === 'audio') && !ADJ[m.ID]; }).slice(0, 25);
+    for(const m of L){ if(S.vista !== 'mensajes') break;
+      try{ let z = await adjTrae(m.ID, true); if(!z && red > 0 && !m.pendiente && !m.fallo){ red--; z = await adjTrae(m.ID); } if(z) pintaChat(); }catch(e){ pintaChat(); } }
+  }finally{ adjAutoYa = false; }
+}
+/* Sólo las burbujas: no cierra el teclado ni mueve la pantalla */
+function listaChat(){ const ms = misMensajes(), t = chatTab() === 'temas' && S.chatTema ? temasChat(ms).find(x=>x.k === S.chatTema) : null; return {lista: t ? t.ms : ms, ms: ms}; }
+function pintaChat(){
+  const el = S.vista === 'mensajes' && document.querySelector('.msjs'); if(!el){ if(S.vista === 'mensajes') pintaSuave(); return; }
+  const h = document.documentElement, abajo = h.scrollHeight - window.innerHeight - window.scrollY < 160, L = listaChat();
+  el.innerHTML = burbujasChat(L.lista, L.ms); if(abajo) alFinal();
+}
+
+/* ---- la burbuja ---- */
+const ADJ_SVG = {
+  clip: '<path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
+  camara: '<path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/>',
+  graba: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  galeria: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+  doc: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+  basura: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>'};
+const adjSvg = (k, n) => `<svg viewBox="0 0 24 24" width="${n || 22}" height="${n || 22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADJ_SVG[k]}</svg>`;
+function vAdj(m, a){
+  const o = ADJ[m.ID] || {}, id = esc(m.ID), est = o.est === 'carga' ? tr('Cargando…') : o.est === 'error' ? tr('No se pudo cargar. Toca para probar otra vez.') : '';
+  if(a.tipo === 'foto') return `<button type="button" class="adj-foto" onclick="adjAbre('${id}')" aria-label="${tr('Ver la foto')}">${o.url ? `<img src="${esc(o.url)}" alt="${tr('Foto')}">` : `<span>${adjSvg('galeria', 30)}<small>${est || tr('Toca para ver la foto')}</small></span>`}</button>`;
+  if(a.tipo === 'audio'){ const yo = AU.id === m.ID, s = yo && AU.el && !AU.el.paused;
+    return `<div class="adj-au" data-au="${id}"><button type="button" class="p" onclick="adjAudio('${id}')" aria-label="${tr(s ? 'Pausar' : 'Escuchar')}">${o.est === 'carga' ? '<i class="gira"></i>' : s ? AU_PAUSA : AU_PLAY}</button>
+      <button type="button" class="b" onclick="adjSalta(event,'${id}')" aria-label="${tr('Ir a otro momento del audio')}"><i style="width:${yo ? auPct() : 0}%"></i></button><span class="t">${yo && AU.el && AU.el.currentTime ? mmss(AU.el.currentTime) : esc(a.extra || '')}</span>
+      <button type="button" class="v" onclick="adjVel()" aria-label="${tr('Velocidad')}">${AU.vel}×</button></div>${o.est === 'error' ? `<small class="adj-er">${est}</small>` : ''}`; }
+  return `<button type="button" class="adj-chip" onclick="adjAbre('${id}')"><i>${adjSvg(a.tipo === 'video' ? 'graba' : 'doc')}</i><span><b>${esc(a.tipo === 'documento' && a.extra ? a.extra : tr(ADJ_T[a.tipo][1]))}</b><small>${est || tr(a.tipo === 'video' ? 'Toca para verlo' : 'Toca para abrirlo')}</small></span></button>`;
+}
+const adjFallo = m => m.fallo ? `<div class="adj-fallo"><span>⚠️ ${tr(m.fallo === 'perdido' ? 'No se envió, y el archivo ya no está en este teléfono. Vuelve a elegirlo.' : 'No se envió.')}</span>${m.fallo === 'perdido' ? '' : `<button type="button" onclick="adjReintenta('${esc(m.ID)}')">${tr('Reintentar')}</button>`}<button type="button" onclick="adjBorra('${esc(m.ID)}')">${tr('Quitar')}</button></div>` : '';
+
+/* ---- ver ---- */
+let visorId = '';
+function adjAbre(id){
+  const m = misMensajes().find(x=>x.ID === id), a = adjDe(m); if(!a) return;
+  if(a.tipo === 'audio') return adjAudio(id);
+  if(AU.el) AU.el.pause();
+  adjCierra(); visorId = id;
+  const v = document.createElement('div'); v.id = 'adj_visor'; v.className = 'adj-visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', adjEt(a, tr));
+  v.innerHTML = `<div class="vb"><button type="button" onclick="adjCierra()">✕ ${tr('Cerrar')}</button><button type="button" id="adj_comp" onclick="adjComparte()" hidden>${tr('Guardar o compartir')}</button></div><div class="vc"><p>${tr('Cargando…')}</p></div>`;
+  document.body.appendChild(v); document.body.classList.add('con-visor');
+  adjTrae(id).then(z=>{ if(visorId !== id || !document.getElementById('adj_visor')) return;
+    const c = v.querySelector('.vc'), mi = adjMimeDe(z.b), u = esc(z.url); document.getElementById('adj_comp').hidden = a.tipo === 'documento';
+    c.innerHTML = a.tipo === 'foto' ? `<img src="${u}" alt="${tr('Foto')}">` : a.tipo === 'video' ? `<video src="${u}" controls playsinline autoplay></video>`
+      : `<div class="vd">${adjSvg('doc', 54)}<b>${esc(a.extra || tr('Documento'))}</b><button type="button" class="btn pri" onclick="adjComparte()">${tr('Abrir o guardar')}</button>${mi === 'application/pdf' && !esIOS ? `<a class="btn" href="${u}" target="_blank" rel="noopener">${tr('Verlo aquí')}</a>` : ''}</div>`;
+    pintaChat();
+  }).catch(()=>{ const c = v.querySelector('.vc'); if(visorId === id && c) c.innerHTML = `<p>${tr('No se pudo cargar. Revisa la conexión y vuelve a probar.')}</p>`; pintaChat(); });
+}
+function adjCierra(){ const v = document.getElementById('adj_visor'); if(v) v.remove(); visorId = ''; document.body.classList.remove('con-visor'); }
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && visorId) adjCierra(); });
+async function adjComparte(){
+  const id = visorId, z = ADJ[id], a = adjDe(misMensajes().find(x=>x.ID === id)); if(!z || !z.b || !a) return;
+  const n = adjNombre(a, z.b, id), mi = adjMimeDe(z.b) || 'application/octet-stream';
+  try{ const f = new File([z.b], n, {type: mi}); if(/Android|iP(hone|ad|od)/.test(navigator.userAgent) || esIOS) if(navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f]}); return; } }
+  catch(e){ if(e && e.name === 'AbortError') return; }
+  const l = document.createElement('a'); l.href = z.url; l.download = n; document.body.appendChild(l); l.click(); l.remove();
+}
+
+/* ---- oír: un solo reproductor fuera del pintado, para que repintar no corte el audio ---- */
+const AU = {el: null, id: '', vel: 1};
+const AU_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', AU_PAUSA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const auSeg = t => { const p = String(t || '').split(':'); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : 0; };
+const auDur = () => { const a = adjDe(misMensajes().find(x=>x.ID === AU.id)), d = AU.el && AU.el.duration; return isFinite(d) && d > 0 ? d : auSeg(a && a.extra); };
+const auPct = () => { const d = auDur(); return AU.el && d ? Math.min(100, Math.round(AU.el.currentTime / d * 100)) : 0; };
+function auPinta(){
+  document.querySelectorAll('.adj-au').forEach(x=>{ const yo = x.dataset.au === AU.id, s = yo && AU.el && !AU.el.paused, b = x.querySelector('.p'); if(b.querySelector('.gira')) return;
+    b.innerHTML = s ? AU_PAUSA : AU_PLAY; b.setAttribute('aria-label', tr(s ? 'Pausar' : 'Escuchar')); if(!yo) return;
+    x.querySelector('.b i').style.width = auPct() + '%'; if(AU.el.currentTime) x.querySelector('.t').textContent = mmss(AU.el.currentTime); });
+}
+async function adjAudio(id){
+  if(!AU.el){ AU.el = new Audio(); ['timeupdate', 'play', 'pause'].forEach(e=>AU.el.addEventListener(e, auPinta)); AU.el.addEventListener('ended', ()=>{ AU.id = ''; pintaChat(); }); }
+  if(AU.id === id && AU.el.src){ if(AU.el.paused) AU.el.play().catch(()=>{}); else AU.el.pause(); return; }
+  AU.el.pause();
+  if(!(ADJ[id] && ADJ[id].url)){ const p = adjTrae(id); pintaChat(); try{ await p; }catch(e){ pintaChat(); return; } }
+  AU.id = id; AU.el.src = ADJ[id].url; AU.el.playbackRate = AU.vel; pintaChat();
+  try{ await AU.el.play(); }catch(e){ auPinta(); }   // iPhone: si tardó en llegar, pide otro toque
+}
+function adjSalta(ev, id){ if(AU.id !== id || !AU.el){ adjAudio(id); return; } const r = ev.currentTarget.getBoundingClientRect(), d = auDur(); if(d && isFinite(AU.el.duration)) AU.el.currentTime = d * Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)); }
+function adjVel(){ AU.vel = AU.vel === 1 ? 1.5 : AU.vel === 1.5 ? 2 : 1; if(AU.el) AU.el.playbackRate = AU.vel; document.querySelectorAll('.adj-au .v').forEach(b=>{ b.textContent = AU.vel + '×'; }); }
+
+/* ---- elegir ---- */
+function adjMenu(){ S.adjMenu = !S.adjMenu; pinta(); }
+function adjElige(q){
+  S.adjMenu = false; const v = document.getElementById('adj_in'); if(v) v.remove();
+  const i = document.createElement('input'); i.type = 'file'; i.id = 'adj_in'; i.style.display = 'none';   // fuera del pintado: si la app se repinta mientras elige, no se pierde
+  if(q === 'camara' || q === 'graba'){ i.accept = q === 'camara' ? 'image/*' : 'video/*'; i.setAttribute('capture', 'environment'); }
+  else { i.accept = q === 'galeria' ? 'image/*,video/*' : DOC_ACEPTA; i.multiple = true; }
+  i.onchange = ()=>{ const L = Array.from(i.files || []); i.remove(); adjPon(L); };
+  document.body.appendChild(i); i.click(); pinta();
+}
+async function adjPon(L){
+  if(!L.length) return; S.adj = S.adj || [];
+  const cabe = CHAT_VARIOS - S.adj.length; if(L.length > cabe) toast(tr('Como mucho, cinco archivos a la vez.'));
+  for(const f of L.slice(0, Math.max(0, cabe))){
+    const n = String(f.name || ''), t = String(f.type || '');
+    let x = {b: f, tipo: /^image\//.test(t) || /\.(hei[cf]|jpe?g|png|webp|gif)$/i.test(n) ? 'foto' : /^video\//.test(t) || /\.(mov|mp4|m4v)$/i.test(n) ? 'video' : /^audio\//.test(t) || /\.(m4a|mp3|wav|opus|ogg|aac)$/i.test(n) ? 'audio' : 'documento', extra: ''};
+    if(x.tipo === 'foto'){ S.adjPrep = true; pinta(); try{ x.b = new Blob([adjBytes(await reducirFoto(f))], {type: 'image/jpeg'}); }catch(e){ x.tipo = 'documento'; } S.adjPrep = false; }   // una foto que el teléfono no sabe abrir va como documento
+    if(x.b.size > CHAT_MB * 1024 * 1024){ toast(tr(x.tipo === 'video' ? 'Ese vídeo pesa demasiado. El máximo son 35 MB: recórtalo o grábalo más corto.' : 'Ese archivo pesa demasiado. El máximo son 35 MB.'), 5000); continue; }
+    if(!x.b.size) continue;
+    if(x.tipo === 'documento') x.extra = (n || 'documento').replace(/\s*·\s*/g, ' - ').slice(-80);
+    x.url = URL.createObjectURL(x.b); S.adj.push(x);
+  }
+  pinta();
+}
+function adjQuita(i){ const x = (S.adj || [])[i]; if(x){ URL.revokeObjectURL(x.url); S.adj.splice(i, 1); } pinta(); }
+
+/* ---- grabar ---- */
+const grabaPuede = () => adjPuede() && !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+async function grabaIni(){
+  if(S.graba) return; if(AU.el) AU.el.pause(); const G = S.graba = {est: 'pide'}; S.adjMenu = false;
+  let st; try{ st = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  catch(e){ S.graba = null; pinta(); toast(tr(e && e.name === 'NotAllowedError' ? 'El micrófono no tiene permiso. Actívalo en los ajustes del teléfono, en la app o el navegador donde la abres.' : 'No se pudo abrir el micrófono.'), 6000); return; }
+  const apaga = () => st.getTracks().forEach(t=>t.stop());
+  if(S.vista !== 'mensajes'){ apaga(); S.graba = null; return; }
+  const mt = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } });   // mp4 primero: lo oyen todos los teléfonos
+  let mr; try{ mr = new MediaRecorder(st, Object.assign({audioBitsPerSecond: 48000}, mt ? {mimeType: mt} : {})); mr.start(); }
+  catch(e){ apaga(); S.graba = null; pinta(); toast(tr('No se pudo abrir el micrófono.')); return; }
+  Object.assign(G, {est: 'graba', mr: mr, t0: Date.now(), L: [], seg: ()=>(Date.now() - G.t0) / 1000});
+  mr.ondataavailable = e=>{ if(e.data && e.data.size) G.L.push(e.data); };
+  mr.onstop = ()=>{ clearInterval(G.reloj); apaga(); if(S.graba === G) S.graba = null;
+    const s = G.dur || G.seg(), b = new Blob(G.L, {type: String(mr.mimeType || mt || 'audio/mp4').split(';')[0]});
+    if(G.tira){ pinta(); return; }
+    if(s < 1 || !b.size){ pinta(); toast(tr('Muy corto: toca el micrófono, habla y luego toca enviar.')); return; }
+    S.adj = (S.adj || []).concat({b: b, tipo: 'audio', extra: mmss(s), url: URL.createObjectURL(b)});
+    if(G.manda) adjManda(); else pinta(); };
+  const tk = st.getAudioTracks()[0]; if(tk) tk.onended = ()=>grabaFin(false);
+  G.reloj = setInterval(()=>{ const s = G.seg(), e = document.getElementById('graba_t'); if(e) e.textContent = mmss(s);
+    if(s >= CHAT_AUDIO_S || S.vista !== 'mensajes' || document.hidden) grabaFin(false); }, 250);   // el tope, otra pantalla o el teléfono bloqueado: se para y queda listo para enviar
+  pinta();
+}
+function grabaFin(manda){ const G = S.graba; if(!G || G.est !== 'graba' || G.dur) return; G.dur = G.seg(); G.manda = manda; try{ G.mr.stop(); }catch(e){ S.graba = null; pinta(); } }
+function grabaTira(){ const G = S.graba; if(!G) return; G.tira = true; G.dur = G.dur || 1; try{ G.mr.stop(); }catch(e){ S.graba = null; pinta(); } }
+
+/* ---- enviar ---- */
+function adjManda(){
+  const L = S.adj || []; if(!L.length) return;
+  const r = respChat(), t = document.getElementById('msj_txt'), tx = t ? t.value.trim() : String(LS.get('msj_borrador', '') || '').trim(), d = new Date(), t0 = d.getTime(), p = n=>String(n).padStart(2, '0'), mios = LS.get('msj_mios', []), ids = [];
+  L.forEach((x, i)=>{ const id = 'mc~' + (t0 + i); ids.push(id);
+    mios.push({ID: id, FECHA: fLocal(d) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()), DE: 'cliente', TEXTO: adjEt(x) + (i === 0 && tx ? '\n' + tx : ''), PARA: r ? r.ID : '', CITA: r && i === 0 ? citaDe(r.ID) : '',
+      pendiente: true, ADJ: ['CHAT', x.tipo].concat(x.extra ? [x.extra] : []).join(' · ')});
+    ADJ[id] = {b: x.b, url: x.url}; });
+  LS.set('msj_mios', mios); LS.set('msj_borrador', ''); S.adj = []; S.respA = S.chatTema && !S.temaSinResp && r ? r.ID : null;
+  pinta(); alFinal(); if(r) marcaLeidos(r.ID);
+  (async ()=>{ for(const id of ids) await adjGuarda(id, ADJ[id].b); for(const id of ids) await adjSube(id); })();
+}
+const adjMarca = (id, f) => { const l = LS.get('msj_mios', []); l.forEach(x=>{ if(x.ID === id) f(x); }); LS.set('msj_mios', l); };
+async function adjSube(id){
+  const m = LS.get('msj_mios', []).find(x=>x.ID === id); if(!m || ADJ_SUB[id]) return; ADJ_SUB[id] = 1;
+  adjMarca(id, x=>{ x.pendiente = true; delete x.fallo; }); pintaChat();
+  const ctrl = new AbortController(), reloj = setTimeout(()=>ctrl.abort(), 15 * 60000);
+  try{
+    const b = (ADJ[id] && ADJ[id].b) || await adjGuardado(id);
+    if(!b){ adjMarca(id, x=>{ delete x.pendiente; x.fallo = 'perdido'; }); return; }
+    const a = adjPartes(m.ADJ), datos = await adjB64(b);
+    const r = await fetch(API, {method: 'POST', redirect: 'follow', headers: {'Content-Type': 'text/plain;charset=utf-8'}, signal: ctrl.signal,
+      body: JSON.stringify({cliente: CID, token: KEY, video: {id: 'adj~' + id, tipo: 'chat', fecha: hoyISO(), que: m.ADJ, mime: adjMimeDe(b), nombre: adjNombre(a, b, id), datos: datos},
+        mensajes: [{id: id, fecha: m.FECHA, de: 'cliente', para: m.PARA || '', cita: m.CITA || '', texto: m.TEXTO}]})});
+    const j = await r.json(); if(j.error || !j.adjunto) throw new Error(j.error || 'puente');
+    adjMarca(id, x=>{ delete x.pendiente; delete x.fallo; }); toast(tr('Enviado. Salva lo verá.'));
+  }catch(e){ adjMarca(id, x=>{ delete x.pendiente; x.fallo = 'red'; }); toast(tr('No se ha podido enviar. Se queda guardado: vuelve a intentarlo luego.')); }
+  finally{ clearTimeout(reloj); delete ADJ_SUB[id]; pintaChat(); }
+}
+const adjReintenta = id => adjSube(id);
+function adjBorra(id){ LS.set('msj_mios', LS.get('msj_mios', []).filter(x=>x.ID !== id)); delete ADJ[id]; caches.open('salva-chat').then(c=>c.delete(adjClave(id))).catch(()=>{}); pinta(); }
+/* Al cargar: lo que se quedó a medio enviar (cerró la app) sale solo si pesa poco; si no, queda con «Reintentar» */
+async function adjPendientes(){
+  for(const m of LS.get('msj_mios', []).filter(x=>x.ADJ && x.pendiente && !ADJ_SUB[x.ID])){
+    const b = await adjGuardado(m.ID); if(b && b.size < 8 * 1024 * 1024) await adjSube(m.ID); else { adjMarca(m.ID, x=>{ delete x.pendiente; x.fallo = b ? 'red' : 'perdido'; }); pintaChat(); } }
 }
 
 /* ================= v5.75 · ENTRENAMIENTOS HECHOS (Salva, 30 nov; lo pidió por cliente) =================
@@ -8349,7 +8812,7 @@ function nombreBuscable(nombre){
   const conEtiqueta = /^(ronda|round|bloque|block|tramo|estaci[oó]n|station|\d+\s+[·:\-–—])/i.test(n) || /·\s*\d/.test(n) || /\d\s*(m|km|metros)\b/i.test(n);
   do { antes = n;
     n = n.replace(/^(ronda|round|bloque|block|tramo|estaci[oó]n|station)\s*\d+[a-z]?\s*[·:\-–—]\s*/i, '')
-         .replace(/^(core( [a-d])?( final)?|medida \w+|prueba de tolerancia|superset( [a-z])?|superserie[^:·]*)\s*[·:\-–—]\s*/i, '')
+         .replace(/^(core( [a-d])?( final)?|medida \w+|prueba( de tolerancia)?|test|superset( [a-z])?|superserie[^:·]*)\s*[·:\-–—]\s*/i, '')
          .replace(/^\d+[a-z]?\s+[·:\-–—]\s+/i, '');
   } while(n !== antes);
   n = n.replace(/\s+[·\-–—]\s+.*$/, '')                    // «· 500 m», «- ligero», «· paired with…»
@@ -8383,10 +8846,179 @@ function botonesBusqueda(nombre){
   return `<div class="verejs">${p.map(x =>
     `<a class="verej" href="${esc(buscarYoutube(x))}" target="_blank" rel="noopener">🔎 ${tr("Ver cómo se hace")}: ${esc(x)}</a>`).join('')}</div>`;
 }
+/* v5.86 (D-429, Salva 17 dic): «Ver cómo se hace» abre la página de MuscleWiki cuando la hay.
+   GENERADO por herramientas/musclewiki_lista.py desde su lista: no editar a mano, se regenera.
+   Así vale para todos los botones (un ejercicio, varias partes y estaciones de HYROX), porque
+   todos pasan por buscarYoutube. El vídeo propio de EJERCICIOS sigue mandando: no pasa por aquí.
+   Mujer o hombre por S.d.SEXO (figuraDe); en inglés, la página sin /es-es/. Si no hay regla o la
+   regla no tiene página (trineo, pogos…), devuelve '' y sigue YouTube, como hoy. */
+const MW_FUERA = /^(antes de|estaciones$|ejercicio$|prueba\b|los relevos|las ocho|bici|caminata|escaladora|hiit|skipping|paso largo|sprints en bici|letras|respiracion|movilidad|bajada rapida|salto adelante)/;
+const MW_REGLAS = [
+  [/hip thrust.*una pierna|single.?leg.*hip thrust/, "dumbbell-single-leg-hip-thrust"],
+  [/b.?stance/, "dumbbell-staggered-hip-thrust"],
+  [/hip thrust.*smith/, "smith-machine-hip-thrust"],
+  [/hip thrust.*maquina|machine hip thrust/, "machine-hip-thrust"],
+  [/hip thrust/, "barbell-hip-thrust"],
+  [/puente (de gluteo|isometrico) a una pierna|single.?leg glute bridge/, "single-leg-glute-bridge"],
+  [/puente de isquios/, "hamstring-bridge-with-elevated-legs-box-bilateral"],
+  [/frog pump|ranas de gluteo/, ""],
+  [/puente de gluteo|glute bridge|puente con pulsos|puente isometrico/, "glute-bridge"],
+  [/patada lateral de gluteo|abduccion a cuatro patas/, "mini-band-fire-hydrant"],
+  [/extension de cadera en maquina/, "machine-glute-kickback"],
+  [/patada de gluteo.*polea|cable kickback/, "cable-standing-glute-kickback"],
+  [/patada de gluteo/, "band-glute-kickback"],
+  [/abduccion.*polea|abduccion de cadera de pie/, "cable-standing-hip-abduction"],
+  [/abduccion.*(tumbad|de lado)|side.?lying/, "abductor-leg-raise-side-lying"],
+  [/paso lateral con (mini.?)?banda|band lateral walk|banda abduccion/, "mini-band-walking-side-to-side"],
+  [/almeja|clam/, "mini-band-clamshell"],
+  [/abduccion|abduction/, "machine-hip-abduction"],
+  [/aduccion|adduction/, "machine-hip-adduction"],
+  [/pull.?through/, "cable-pull-through"],
+  [/buenos dias|good morning/, "band-good-morning"],
+  [/extension de cadera|hip extension/, "machine-45-degree-back-extension"],
+  [/curl femoral.*(toalla|suelo)|slider/, "hamstring-curl-supine-bilateral-slider"],
+  [/curl femoral.*trx/, ""],
+  [/nordic/, "nordic-hamstring-curl"],
+  [/curl femoral (sentado o tumbado|sentada?)|curl femoral sentado|seated (or lying )?leg curl/, "machine-seated-leg-curl"],
+  [/curl femoral.*tumbad|femoral tumbad|lying leg curl/, "machine-hamstring-curl"],
+  [/curl femoral|leg curl/, "machine-seated-leg-curl"],
+  [/peso muerto.*una pierna.*mancuerna/, "dumbbell-single-leg-stiff-leg-deadlift"],
+  [/peso muerto.*una pierna|single.?leg.*(rdl|deadlift)/, "single-legged-romanian-deadlifts"],
+  [/peso muerto rumano en b/, ""],
+  [/(peso muerto rumano|romanian deadlift).*mancuerna|dumbbell romanian/, "dumbbell-romanian-deadlift"],
+  [/peso muerto rumano|romanian deadlift/, "barbell-romanian-deadlift"],
+  [/trap bar/, "trap-bar-pause-deadlift"],
+  [/prensa a una pierna/, "machine-single-leg-leg-press"],
+  [/prensa|leg press/, "machine-leg-press"],
+  [/bulgara.*(con apoyo|asistid)/, "assisted-bulgarian-split-squat"],
+  [/bulgara.*sin peso/, "bulgarian-split-squat"],
+  [/bulgara|bulgarian/, "dumbbell-bulgarian-split-squat"],
+  [/zancada en el sitio|split squat/, "split-squat"],
+  [/zancadas? con saco|sandbag/, ""],
+  [/zancadas? caminando|walking lunge/, "dumbbell-forward-lunge"],
+  [/zancadas? sin peso/, ""],
+  [/zancada (hacia )?atras|reverse lunge/, "dumbbell-reverse-lunge"],
+  [/step.?up|subida al cajon/, "dumbbell-step-up"],
+  [/bajada lenta de escalon|step.?down/, "bodyweight-step-down"],
+  [/pendulum/, "machine-pendulum-squat"],
+  [/hack/, "machine-hack-squat"],
+  [/sentadilla isometrica en la pared|wall sit/, "wall-sit"],
+  [/spanish squat/, "band-spanish-squat"],
+  [/goblet/, "dumbbell-goblet-squat"],
+  [/sentadilla a (cajon|un banco)|box squat|sentarse y levantarse/, "bodyweight-box-squat"],
+  [/sentadilla con pausa/, "barbell-pause-squat"],
+  [/smith machine squat|sentadilla en (smith|multipower)/, ""],
+  [/sentadilla trasera|sentadilla con barra|back squat/, "barbell-squat"],
+  [/cossack/, ""],
+  [/sissy/, "machine-sissy-squat"],
+  [/extension de (rodilla|cuadriceps)|leg extension/, "machine-leg-extension"],
+  [/(talon|talones|gemelo|calf).*(sentad|seated)|gemelo sentado/, "machine-seated-calf-raises"],
+  [/(talon|calf).*(una pierna|one.?leg)|one.?leg calf/, "dumbbell-single-leg-calf-raise"],
+  [/(talon|talones|gemelos?).*maquina|gemelo de pie en maquina/, "machine-standing-calf-raises"],
+  [/elevacion(es)? de (talon|talones|gemelos)|calf raise/, "calf-raises"],
+  [/tibial/, "standing-tibialis-raise"],
+  [/press inclinado.*smith|incline smith/, "smith-machine-incline-bench-press"],
+  [/press inclinado.*maquina/, "machine-plate-loaded-incline-chest-press"],
+  [/press inclinado|incline (db|dumbbell) press/, "dumbbell-incline-bench-press"],
+  [/press (de pecho en el suelo|de suelo)|floor press/, "dumbbell-floor-press"],
+  [/press (de pecho|plano|en maquina).*maquina|press de pecho (sentado )?en maquina|machine chest press|press en maquina/, "machine-chest-press"],
+  [/press (plano|horizontal) con mancuernas/, "dumbbell-bench-press"],
+  [/smith machine bench/, "smith-machine-bench-press"],
+  [/press de banca|bench press/, "barbell-bench-press"],
+  [/flexiones.*rodillas/, "bodyweight-knee-push-ups"],
+  [/pike/, "bodyweight-pike-press"],
+  [/flexiones|push.?ups?/, "push-up"],
+  [/pase de pecho|balon medicinal|medicine ball/, ""],
+  [/apertura inversa en maquina|reverse pec deck/, "machine-reverse-fly"],
+  [/pajaro.*(boca abajo|pecho apoyado)/, "dumbbell-laying-reverse-fly"],
+  [/pajaro|aperturas? inversas?|reverse fly/, "dumbbell-rear-delt-fly"],
+  [/face pull|retraccion escapular/, "cable-bar-face-pull"],
+  [/jalon.*una mano|single.?arm.*pulldown/, ""],
+  [/jalon.*neutro|neutral.?grip.*pulldown/, "neutral-pulldown"],
+  [/jalon.*supino/, "underhand-pulldown"],
+  [/jalon|lat pulldown/, "machine-pulldown"],
+  [/dominadas asistidas/, "machine-assisted-pull-up"],
+  [/dominadas|pull.?ups?/, "pull-ups"],
+  [/remo invertido/, "bodyweight-overhand-inverted-row"],
+  [/remo.*mancuernas? en banco inclinado|remo inclinado con mancuernas|dumbbell row, chest on an incline/, "dumbbell-laying-incline-row"],
+  [/remo.*pecho apoyado|chest.?supported row|remo sentado en maquina|remo en maquina/, "machine-neutral-row"],
+  [/remo (a|con mancuerna a) una mano|one.?arm.*row|single.?arm dumbbell row|bench.?supported one.?arm/, "dumbbell-single-arm-row"],
+  [/remo inclinado con mochila/, "dumbbell-row-bilateral"],
+  [/remo con barra|barbell row/, "barbell-bent-over-row"],
+  [/remo.*polea|cable row/, "machine-seated-cable-row"],
+  [/remo ergometro|rowing machine|^remo$|^[\d.]+ m de remo$|^ski.?(erg)? o remo|^ski y remo/, "cardio-row-erg-rower"],
+  [/y.?t.?w|t e y tumbado/, ""],
+  [/rotacion externa/, "cable-external-rotation"],
+  [/rotacion interna/, "cable-internal-rotation"],
+  [/banda (extension|flexion) de hombro/, ""],
+  [/elevacion(es)? lateral(es)?.*polea|cable lateral raise/, "cable-low-single-arm-lateral-raise"],
+  [/elevacion(es)? lateral(es)? en maquina/, "machine-standing-lateral-raise"],
+  [/elevacion(es)? lateral(es)?|lateral raise/, "dumbbell-lateral-raise"],
+  [/press de hombros?.*maquina|machine shoulder press/, ""],
+  [/press militar/, "barbell-overhead-press"],
+  [/press de hombros?|shoulder press/, "dumbbell-seated-overhead-press"],
+  [/curl martillo|hammer/, "dumbbell-hammer-curl"],
+  [/curl.*predicador|preacher/, "ez-bar-preacher-curl"],
+  [/curl.*barra z|ez.?bar curl/, "ez-bar-curl"],
+  [/curl.*inclinado/, "dumbbell-incline-curl"],
+  [/curl en maquina/, "machine-bicep-curl"],
+  [/curl.*polea|cable curl/, "cable-bar-curl"],
+  [/curl (de biceps )?(con )?(mancuerna|mochila)|curl de biceps (sentado|con mancuernas)|db curl|biceps curl/, "dumbbell-curl"],
+  [/extension de triceps tumbada|skull/, "dumbbell-skullcrusher"],
+  [/press frances/, "barbell-skullcrusher"],
+  [/(extension de triceps|triceps).*sobre la cabeza|overhead.*triceps|overhead triceps/, "cable-rope-overhead-tricep-extension"],
+  [/triceps.*(rope|cuerda)/, "cable-rope-pushdown"],
+  [/triceps (pushdown|en polea)/, "cable-bar-pushdown"],
+  [/extension de triceps.*cuerda/, "cable-rope-pushdown"],
+  [/extension de triceps/, "cable-bar-pushdown"],
+  [/dead bug|bicho muerto/, "dead-bug"],
+  [/bird dog|perro y pajaro/, "bird-dog"],
+  [/pallof.*rodillas/, "cable-kneeling-pallof-press"],
+  [/pallof/, "cable-pallof-press"],
+  [/plancha lateral.*(elevacion de cadera|sube)/, "side-plank-up-down"],
+  [/plancha lateral|side plank/, "elbow-side-plank"],
+  [/toques de hombro|shoulder tap/, "bodyweight-shoulder-taps"],
+  [/plancha|front plank/, "forearm-plank"],
+  [/crunch en polea|cable crunch/, "cable-rope-kneeling-crunch"],
+  [/crunch invertido|reverse crunch/, "reverse-crunch"],
+  [/crunch.*mancuerna/, "dumbbell-crunch"],
+  [/curl.?up/, ""],
+  [/crunch/, "crunch"],
+  [/sit.?ups?/, "bodyweight-situp"],
+  [/rodillas colgado|hanging knee/, "hanging-knee-raises"],
+  [/elevacion activa de pierna/, ""],
+  [/elevacion de piernas|leg raise/, "laying-leg-raises"],
+  [/ab wheel|rueda abdominal/, "barbell-roll-outs"],
+  [/suitcase|paseo con una mano/, "kettlebell-single-arm-farmers-walk"],
+  [/farmers? carry|paseo del granjero/, "kettlebell-farmers-carry"],
+  [/wall ball/, "wall-ball"],
+  [/burpee.*(broad|salto largo)/, ""],
+  [/burpee/, "burpee"],
+  [/skierg|ski.?erg|^ski\b/, "cardio-ski-erg"],
+  [/sled|trineo/, ""],
+  [/salto al cajon|box jump/, "box-jump"],
+  [/salto horizontal|broad jump/, "cardio-long-jump"],
+  [/pogo/, ""],
+  [/swing/, "kettlebell-swing"],
+  [/thoracic opener|rotacion toracica|movilidad de espalda alta/, "bodyweight-thoracic-spine-rotation"],
+  [/flexor de cadera/, "hip-flexor-stretch-kneeling-lunge-1"],
+  [/estiramiento de isquio/, "hamstring-stretch-static-standing-single-leg"],
+  [/world.?s greatest|ankle rock|rodilla a la pared|90.?90|gato.?vaca|pectoral en puerta/, ""],
+  [/equilibrio a una pierna/, "bodyweight-single-leg-balance-stable"]
+];
+function enlaceMuscleWiki(limpio){
+  const k = norm(limpio);
+  if(!k || MW_FUERA.test(k)) return '';
+  const r = MW_REGLAS.find(x => x[0].test(k));
+  if(!r || !r[1]) return '';
+  return 'https://musclewiki.com/' + (enIngles() ? '' : 'es-es/') + 'exercise/' + r[1] +
+         '?model=' + (figuraDe() === 'h' ? 'm' : 'f');
+}
 function buscarYoutube(nombre){
   const limpio = String(nombre||'').replace(/\([^)]*\)/g,' ')   // quita "(o prensa)"
                                    .replace(/[\/→>|]+/g,' ')
                                    .replace(/\s+/g,' ').trim();
+  const mw = enlaceMuscleWiki(limpio); if(mw) return mw;   // v5.86 (D-429)
   return 'https://www.youtube.com/results?search_query=' +
          encodeURIComponent(limpio + ' ' + tr('técnica'));
 }
@@ -11028,7 +11660,7 @@ function vProgreso(){
   (S.d.SESIONES||[]).forEach(f=>{ const n=f['EJERCICIO / ELEMENTO']; if(n) nombres[slug(n)] = n;
     const a = alternativasDe(f); if(a) a.forEach(x=>{ nombres[slug(x.id)] = x.id; }); });
   const nSes = Object.keys(sesiones).length;
-  const vids = (S.d.MIS_VIDEOS||[]).length;
+  const vids = (S.d.MIS_VIDEOS||[]).filter(x=>!/^adj~/.test(String(x.ID||''))).length;   // v5.86: lo del chat no son vídeos de técnica
   const hayAlgo = series > 0 || nSes > 0;
 
   /* v5.2: quien solo corre no veia nada suyo aqui. Su progreso no son las
@@ -11635,7 +12267,7 @@ function notaQ(clave,cat,n){
 function vGuias(){
   const gs = S.d['GUÍAS']||[], grupos = {};
   gs.forEach(g=>{ (grupos[g.CLAVE] = grupos[g.CLAVE] || {t:g['TÍTULO'], filas:[]}).filas.push(g); });
-  const textos = (S.d.TEXTOS||[]).filter(t=>!norm(t.CLAVE).startsWith('intro') && !norm(t.CLAVE).startsWith('doc_') && !esAvisoSemana(t.CLAVE));
+  const textos = (S.d.TEXTOS||[]).filter(t=>!norm(t.CLAVE).startsWith('intro') && !norm(t.CLAVE).startsWith('doc_') && !esAvisoSemana(t.CLAVE) && !norm(t.CLAVE).startsWith('cuestionario'));   // v5.86: el cuestionario es un dato, no un texto
   return `
   <div class="card flat"><button class="btn sm2" onclick="atras('plan')">${tr("← Mi plan")}</button></div>
   ${Object.keys(grupos).map(k=>{
@@ -11904,7 +12536,7 @@ const ALI_PASOS = [
      aliUno('cuidarte.regla', '¿Tienes la regla?', ['Sí','No, por menopausia: 12 meses o más sin regla y sin anticonceptivos hormonales','No, por un anticonceptivo','No, y no sé por qué','Hace más de 3 meses que no me viene'], {ob:true})]),
    aliUno('cuidarte.relacion_comida', '¿Has tenido o tienes una relación difícil con la comida, el peso o contar calorías?', ['No','Sí','Prefiero hablarlo'], {ob:true}),
    aliUno('cuidarte.mareos', 'En los últimos meses, ¿has tenido mareos, desmayos o un cansancio que no se va?', ['No','Sí'], {ob:true}),
-   aliUno('cuidarte.hueso', '¿Has tenido alguna fractura o lesión de hueso por estrés (por entrenar)?', ['No','Sí'], {ob:true}),
+   aliUno('cuidarte.hueso', '¿Has tenido alguna fractura por estrés? Es la que sale por entrenar o correr mucho, sin caída ni golpe.', ['No','Sí'], {ob:true}),
    aliUno('cuidarte.alcohol', 'En una semana normal, ¿cuántos tragos de alcohol tomas?', ['Nada','1 a 3','4 a 7','Más de 7'], {n:'Un trago es una cerveza, una copa de vino o una medida de ron, pisco, tequila o whisky.'}),   // fase 4: alcohol y tabaco
    aliUno('cuidarte.alcohol_dias', '¿Qué días sueles tomar?', ['Entre semana','El fin de semana','Los dos'], {cuando:['cuidarte.alcohol', ['1 a 3','4 a 7','Más de 7']]}),
    aliUno('cuidarte.tabaco', '¿Fumas o vapeas?', ['No','A veces','A diario']),
@@ -13050,15 +13682,20 @@ function algCien(v){ const t = v.reduce((a, b)=>a + b, 0), w = v.map(z=>100 * z 
 function algReparto(com, y, T){
   const A = (T || ALI_T).A, x = CA.macros(A, y.r), cs = ALI_T.C[algGcom(com)].filter(k=>ALI_T.FRUTAS.indexOf(k) < 0), ps = ALI_T.P[algGcom(com)]; let pl, cap;
   if(com === 'Almuerzo' || com === 'Cena'){
-    const w = [0, 0, 0], ap = [];
-    y.r.forEach(z=>{ const k = z[0], g = z[1] * A[k][6]; if(k === 'verdura') w[0] += g; else if(cs.indexOf(k) > -1) w[1] += g; else if(ps.indexOf(k) > -1 || k === 'clara') w[2] += g;
+    const w = [0, 0, 0], ap = [], nc = [], np = [];
+    y.r.forEach(z=>{ const k = z[0], g = z[1] * A[k][6]; if(k === 'verdura') w[0] += g; else if(cs.indexOf(k) > -1){ w[1] += g; nc.push(k); } else if(ps.indexOf(k) > -1 || k === 'clara'){ w[2] += g; np.push(k); }
       else ap.push(['fruta','aceite','aguacate'].indexOf(k) > -1 ? algArt(k) : algCorto(k)); });
-    const z = [['Verdura', w[0], 'v'], ['Carbohidrato', w[1], 'c'], ['Proteína', w[2], 'p']].filter(a=>a[1] > 0), f = algCien(z.map(a=>a[1]));
-    pl = z.map((a, i)=>[tr(a[0]), f[i], a[2]]);
+    /* v5.86 (Salva, 14 dic: «lo más acertado, práctico y con sentido… "ensalada" o cosas así dependiendo del plato»): cada trozo dice lo que es
+       en ese plato (Ensalada, Arroz, Pollo), no el grupo: la verdura también lleva carbohidrato y «Carbohidrato» confundía */
+    const nom = L => algMay(calYLista(L.map(k=>algCorto(k).replace(/\s*\([^)]*\)/g, ''))));
+    const z = [[algMay(tr(y.v >= 0 && ALI_T.VERC[y.v] ? ALI_T.VERC[y.v] : ALI_T.VGEN[1])), w[0], 'v'], [nom(nc), w[1], 'c'], [nom(np), w[2], 'p']].filter(a=>a[1] > 0), f = algCien(z.map(a=>a[1]));
+    pl = z.map((a, i)=>[a[0], f[i], a[2]]);
     cap = tr('Lo que ocupa cada cosa en el plato') + (ap.length ? '. ' + tr('Aparte') + ': ' + calYLista(ap) : '');
   } else { const f = algCien([4 * x[0], 4 * x[1], 9 * x[3]]); pl = ['Proteína','Carbohidrato','Grasa'].map((n, i)=>[tr(n), f[i], 'pcg'[i]]); cap = tr('De dónde sale la energía'); }
   return {pl, cap, P: Math.round(x[0]), C: Math.round(x[1]), G: Math.round(x[3]), k: alg10(x[4])};
 }
+/* un nombre largo («Pescado blanco», «Arroz y lentejas»), en dos o tres líneas para que quepa en su trozo */
+const algRenglones = t => String(t).split(' ').reduce((L, p)=>{ const u = L[L.length - 1]; if(u && (u + ' ' + p).length <= 12) L[L.length - 1] = u + ' ' + p; else L.push(p); return L; }, []).slice(0, 3);
 function algDibujo(o){
   let a = 0; const P = x => [(130 + 104 * Math.sin(x * 2 * Math.PI)).toFixed(2), (130 - 104 * Math.cos(x * 2 * Math.PI)).toFixed(2)];
   return `<svg class="plato" viewBox="0 0 260 260" role="img" aria-label="${esc(o.pl.map(x=>x[0] + ' ' + x[1] + ' %').join(', '))}"><circle cx="130" cy="130" r="126" class="aro"/>${o.pl.map(x=>{
@@ -13066,7 +13703,7 @@ function algDibujo(o){
     const p = P(a), q = P(a + f), mid = (a + f / 2) * 2 * Math.PI, r = f < .22 ? 72 : 60, cx = (130 + r * Math.sin(mid)).toFixed(1), cy = 130 - r * Math.cos(mid); a += f;
     const tz = f >= .999 ? '<circle cx="130" cy="130" r="104" class="t' + x[2] + '"/>' : `<path d="M130 130L${p}A104 104 0 ${f > .5 ? 1 : 0} 1 ${q}Z" class="t${x[2]}"/>`;
     return tz + `<g class="x${x[2]}" text-anchor="middle"><text x="${cx}" y="${(cy - 1).toFixed(1)}" font-weight="700" font-size="${f < .13 ? 15 : 19}">${x[1]} %</text>${
-      f < .13 ? '' : `<text x="${cx}" y="${(cy + 14).toFixed(1)}" font-weight="600" font-size="${f < .2 ? 10.5 : 12}">${esc(x[0])}</text>`}</g>`; }).join('')}</svg>`;
+      f < .13 ? '' : algRenglones(x[0]).map((l, i)=>`<text x="${cx}" y="${(cy + 14 + i * 13).toFixed(1)}" font-weight="600" font-size="${f < .2 ? 10.5 : 12}">${esc(l)}</text>`).join('')}</g>`; }).join('')}</svg>`;
 }
 
 /* ---------- tocar ---------- */

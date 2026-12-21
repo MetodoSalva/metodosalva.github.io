@@ -2,7 +2,7 @@
    Red primero: un despliegue nuevo se ve en cuanto hay cobertura.
    Cache de reserva: sin cobertura, la app abre igual con lo ultimo visto.
    Lo de fuera de este dominio (el puente de Google, las fuentes) no se toca. */
-const CACHE  = 'salva-v120';
+const CACHE  = 'salva-v121';
 const NUCLEO = ['./', './index.html', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -13,7 +13,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== CACHE; })
+    return Promise.all(ks.filter(function (k) { return k !== CACHE && k !== 'salva-chat'; })   // salva-chat (v5.86): fotos y audios del chat, y lo que falta por enviar
                          .map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
